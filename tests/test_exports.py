@@ -1,0 +1,191 @@
+"""Exportaciones reales y salida de impresión de Chromium, en archivos temporales."""
+
+from dataclasses import dataclass
+from itertools import product
+import math
+import re
+import xml.etree.ElementTree as ET
+
+import fitz
+from PIL import Image
+from playwright.sync_api import expect
+import pytest
+
+from support import KnownBaselineFailure, download, known_defect, select_region, tab, view_box
+
+PAPERS_CM = {
+    "letter": (21.59, 27.94),
+    "legal": (21.59, 33.02),
+    "uslegal": (21.59, 35.56),
+    "a4": (21.0, 29.7),
+    "custom": (23.0, 32.0),
+}
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+@dataclass(frozen=True)
+class PaperLayout:
+    width: float
+    height: float
+    map_width: float
+    map_height: float
+    dpi: int
+
+    @property
+    def pixels(self):
+        return tuple(math.floor(cm * self.dpi / 2.54 + 0.5)
+                     for cm in (self.map_width, self.map_height))
+
+
+def paper_options(page, paper, orientation, dpi, ratio, margin=1):
+    tab(page, "export-section")
+    page.locator("#paper").select_option(paper)
+    short, long = PAPERS_CM[paper]
+    if paper == "custom":
+        page.locator("#paperW").fill(str(short))
+        page.locator("#paperH").fill(str(long))
+    page.locator("#orientation").select_option(orientation)
+    page.locator("#marginCm").fill(str(margin))
+    page.locator("#sizeMode").select_option("fit")
+    page.locator("#dpi").select_option(str(dpi))
+    expect(page.locator("#printValidation")).to_contain_text("El mapa cabe")
+    w, h = (long, short) if orientation == "landscape" else (short, long)
+    map_width = min(w - 2 * margin, (h - 2 * margin) * ratio)
+    return PaperLayout(w, h, map_width, map_width / ratio, dpi)
+
+
+def svg_root(file, layout):
+    root = ET.parse(file).getroot()
+    assert root.tag == f"{SVG}svg"
+    for axis, cm in (("width", layout.map_width), ("height", layout.map_height)):
+        length = re.fullmatch(r"([\d.]+)cm", root.attrib[axis])
+        assert length and float(length[1]) == pytest.approx(cm, abs=0.001)
+    assert root.find(f".//{SVG}path") is not None
+    desc = root.findtext(f"{SVG}desc", default="")
+    assert "Natural Earth" in desc
+    return root
+
+
+def validate_png(file, layout):
+    with Image.open(file) as png:
+        assert png.format == "PNG"
+        assert png.size == layout.pixels
+        # Pillow lee pHYs y convierte píxeles/metro a DPI.
+        assert png.info["dpi"] == pytest.approx((layout.dpi, layout.dpi), abs=0.013)
+        assert any(low < 210 for low, _ in png.convert("RGB").getextrema()), "Mapa PNG vacío"
+
+
+def assert_pdf(file, layout):
+    def cm(points):
+        return points * 2.54 / 72
+
+    with fitz.open(file) as pdf:
+        assert len(pdf) == 1
+        sheet = pdf[0]
+        assert (cm(sheet.rect.width), cm(sheet.rect.height)) == pytest.approx(
+            (layout.width, layout.height), abs=0.002
+        )
+        image, = sheet.get_image_info()
+        assert (image["width"], image["height"]) == layout.pixels
+        x0, y0, x1, y1 = image["bbox"]
+        assert (cm(x1 - x0), cm(y1 - y0)) == pytest.approx(
+            (layout.map_width, layout.map_height), abs=0.002
+        )
+        left, top = (layout.width - layout.map_width) / 2, (layout.height - layout.map_height) / 2
+        assert tuple(map(cm, (x0, y0, sheet.rect.width - x1, sheet.rect.height - y1))) == pytest.approx(
+            (left, top, left, top), abs=0.002
+        )
+        assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 230
+
+
+@pytest.mark.parametrize(("paper", "orientation", "dpi"),
+                         product(PAPERS_CM, ("portrait", "landscape"), (300, 600)))
+def test_export_matrix(page, artifacts, paper, orientation, dpi):
+    layout = paper_options(page, paper, orientation, dpi, ratio=2)
+    frame = view_box(page)
+    svg = svg_root(download(page, "svg", artifacts / "map.svg"), layout)
+    assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(frame)
+    validate_png(download(page, "png", artifacts / "map.png"), layout)
+    assert_pdf(download(page, "pdfDirect", artifacts / "map.pdf"), layout)
+    assert view_box(page) == pytest.approx(frame)
+
+
+def test_preview_pdf_and_invalid_fit(page, artifacts):
+    select_region(page, "colombia")
+    layout = paper_options(page, "a4", "portrait", 300, ratio=1)
+    frame = view_box(page)
+    page.locator("#quickPreview").click()
+    expect(page.locator("#printDialog")).to_be_visible()
+    expect(page.locator("#previewDpi")).to_contain_text("300 DPI")
+    expect(page.locator("#previewFrame")).to_contain_text("Territorio completo")
+    image_size = page.locator("#printImage").evaluate(
+        "async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; }"
+    )
+    assert tuple(image_size) == layout.pixels
+    assert_pdf(download(page, "previewPDF", artifacts / "preview.pdf"), layout)
+    page.keyboard.press("Escape")
+    expect(page.locator("#printDialog")).to_be_hidden()
+    expect(page.locator("#quickPreview")).to_be_focused()
+    assert view_box(page) == pytest.approx(frame)
+
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("60")
+    expect(page.locator("#printValidation")).to_contain_text("no cabe")
+    expect(page.locator("#pdfDirect")).to_be_disabled()
+    expect(page.locator("#print")).to_be_disabled()
+    expect(page.locator("#svg")).to_be_enabled()
+    expect(page.locator("#png")).to_be_enabled()
+    page.locator("#fitPrint").click()
+    expect(page.locator("#printValidation")).to_contain_text("El mapa cabe")
+    expect(page.locator("#pdfDirect")).to_be_enabled()
+
+
+def test_auto_and_manual_svg_after_zoom(page, artifacts):
+    select_region(page, "colombia")
+    initial = view_box(page)
+    layout = paper_options(page, "a4", "landscape", 300, ratio=1)
+    page.locator("#plus").click()
+    zoomed = view_box(page)
+    assert zoomed != initial
+    automatic = svg_root(download(page, "svg", artifacts / "auto.svg"), layout)
+    assert tuple(map(float, automatic.attrib["viewBox"].split())) == pytest.approx(initial)
+    page.locator("#exportFrame").select_option("manual")
+    manual = svg_root(download(page, "svg", artifacts / "manual.svg"), layout)
+    assert tuple(map(float, manual.attrib["viewBox"].split())) == pytest.approx(zoomed)
+    assert view_box(page) == pytest.approx(zoomed)
+
+
+TWO_PAGES = known_defect("H-04: la proporción de mapa produce dos páginas en la impresión nativa")
+NATIVE_ASPECTS = [
+    pytest.param("2", id="2-1"),
+    pytest.param("1.7777777777777777", id="16-9"),
+    pytest.param("1.3333333333333333", marks=TWO_PAGES, id="4-3"),
+    pytest.param("1", marks=TWO_PAGES, id="1-1"),
+    pytest.param("0.75", marks=TWO_PAGES, id="3-4"),
+]
+
+
+@pytest.mark.parametrize("paper", ["Letter", "A4"])
+@pytest.mark.parametrize("aspect", NATIVE_ASPECTS)
+def test_native_print_single_page(page, paper, aspect):
+    page.locator("#aspect").select_option(aspect)
+    with fitz.open(stream=page.pdf(format=paper, print_background=True), filetype="pdf") as pdf:
+        if len(pdf) == 2:
+            raise KnownBaselineFailure(f"{paper}, aspecto {aspect}: se generaron dos páginas")
+        assert len(pdf) == 1
+        sheet = pdf[0]
+        expected = PAPERS_CM[paper.lower()][::-1]
+        assert tuple(v * 2.54 / 72 for v in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
+            expected, abs=0.05
+        )
+        assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
+
+
+@TWO_PAGES
+def test_native_print_colombia_default(page):
+    select_region(page, "colombia")
+    with fitz.open(stream=page.pdf(format="A4", print_background=True), filetype="pdf") as pdf:
+        if len(pdf) == 2:
+            raise KnownBaselineFailure("La vista de Colombia por defecto se imprime en dos páginas")
+        assert len(pdf) == 1
+        assert min(pdf[0].get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200

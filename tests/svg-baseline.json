@@ -1,0 +1,84 @@
+{
+  "states": {
+    "africa": {
+      "bytes": 7975030,
+      "sha256": "7be4695a13a7af2b0c5013403a892a8e80cfffeb0c0474297310f18218a22e60"
+    },
+    "antioquia": {
+      "bytes": 3539954,
+      "sha256": "7ed4ecf7df8d3fd26f36f1fecc38cf0d2f79690f82add9a3b5d5e02fd7f6e6a7"
+    },
+    "bogota": {
+      "bytes": 3325061,
+      "sha256": "f1d59a86256d028e71cc54a1aa39b1fdbc4b6563912b79bdf28f2c4665b6f8fc"
+    },
+    "colombia": {
+      "bytes": 7876089,
+      "sha256": "318b71a1c52d46845f370556f91087bb95c937c5e2c8ba372dc276ad6bbf3037"
+    },
+    "colombia-fisico": {
+      "bytes": 7876089,
+      "sha256": "6ad708583a9420181ae1482caa0bc0ea9b59f2a31987ccc8a79b08e8d3e0cc8c"
+    },
+    "eeuu": {
+      "bytes": 7975001,
+      "sha256": "37b4d758c59d97fd793d7bafe7c59a6ed894555cf4729cdf54c4f801b4f067ca"
+    },
+    "estilo-blue": {
+      "bytes": 9972881,
+      "sha256": "8e76d9c60b6f5acb8aa34dc20f9ea63fa911fff19a4f83768ced1259adc3885f"
+    },
+    "estilo-mono": {
+      "bytes": 7974892,
+      "sha256": "29ea6c9525590e1fa30c8875571938bb8329551e0847d84e6c323fc5d0082931"
+    },
+    "estilo-physical": {
+      "bytes": 11518543,
+      "sha256": "ea8724d24e815e9e68c1dc0246a890331761f9d310240887996062908fb21080"
+    },
+    "estilo-political": {
+      "bytes": 8698915,
+      "sha256": "5e525fca2cae056446bb6fcdfff9efe1e2658624966ee61a59f6aee18bcd3ef5"
+    },
+    "europa": {
+      "bytes": 7975025,
+      "sha256": "4a262084e24dc3281a9f6b53a00fd2e893756df3181d0ab439b187ab8768e502"
+    },
+    "fiyi": {
+      "bytes": 7975026,
+      "sha256": "1fbb4195596371bc7d4f148070d1b78bb00af87b42fe3e45ab92d3543e54248f"
+    },
+    "francia": {
+      "bytes": 7975010,
+      "sha256": "7a5a60605eed4c3fbbaaf766402e402fed2cdffeb4633f7e351aa657cb0ca54e"
+    },
+    "japon": {
+      "bytes": 7975020,
+      "sha256": "b7c33417c359a51313b0a29a029a0cc186a5c3d88748f4708479a6b6c1bf3a00"
+    },
+    "mundo": {
+      "bytes": 7974892,
+      "sha256": "29ea6c9525590e1fa30c8875571938bb8329551e0847d84e6c323fc5d0082931"
+    },
+    "rusia": {
+      "bytes": 7974987,
+      "sha256": "222b043dc75dfd5d8369f125585b3f604b14a16c33ebcfa7529081509915d761"
+    },
+    "san-andres": {
+      "bytes": 3277822,
+      "sha256": "66e8b8c83890c9589e892a093e470f1abc2e4b0f248eee41e63429abc9ae7af5"
+    },
+    "territorial-estandar": {
+      "bytes": 7975234,
+      "sha256": "4c1d246e52d90e47061ea6265844f14cf741e4cf3a9d2b46212c9250bdbc8dd5"
+    },
+    "territorial-historica": {
+      "bytes": 8711509,
+      "sha256": "bb56c142ca8d08c6aea7582c9e81a1889f0392c542357da59bcc11bfe25a8ae9"
+    },
+    "territorial-onu": {
+      "bytes": 8703941,
+      "sha256": "a024fffdeb02bd5c8388fe7bbf45d8c1b41fbc616a6769091aa46875d7d15e8e"
+    }
+  }
+}
