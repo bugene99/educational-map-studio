@@ -1,10 +1,10 @@
 # Decisiones del proyecto
-Aprobadas por Nicolás Rocha el 11 de diciembre de 2026.
+Aprobadas por Nicolás Rocha el 11 de diciembre de 2026. La decisión posterior de adoptar código abierto sustituye la reserva exclusiva de derechos y la visibilidad privada permanente.
 
 - Propósito: herramienta web educativa, gratuita, sin publicidad, para crear, personalizar, imprimir y exportar mapas.
-- Autor y director: Nicolás Rocha. Derechos reservados sobre el código propio. No se concede una licencia abierta. Los datos y componentes de terceros conservan sus licencias; no publicar recursos sin permiso o base de reutilización documentados.
-- Repositorio de desarrollo privado; sitio de acceso público.
-- Alojamiento elegido: GitHub Pages. Publicar desde un repositorio privado personal exige GitHub Pro; alternativa gratuita con repositorio público de distribución separado requiere aprobación explícita. No cambiar visibilidad, contratar ni desplegar sin autorización.
+- Autor y director: Nicolás Rocha. El código propio se licencia bajo GNU Affero General Public License, versión 3 (AGPL-3.0-only). Se conservan los derechos de autor y se conceden los permisos de dicha licencia. Los datos, textos, citas y componentes de terceros no quedan automáticamente relicenciados; se respetan sus condiciones y se verifica la compatibilidad y autorización antes de distribuir.
+- Repositorio privado durante el desarrollo y la auditoría de derechos. Repositorio y sitio públicos tras verificar las licencias de terceros, incluido el historial de Git, y obtener autorización expresa de Nicolás.
+- Alojamiento elegido: GitHub Pages gratuito desde el repositorio público una vez autorizado. No cambiar visibilidad, contratar ni desplegar sin autorización.
 - Criterio territorial: referencia principal a resoluciones y documentos pertinentes de la ONU, con fecha y fuente; versiones alternativas documentadas y seleccionables cuando proceda. La ONU no ofrece una única geometría oficial para todas las disputas. Distinguir estatus jurídico, reconocimiento, reclamación y control efectivo. No inferir soberanía de una geometría.
 - Rediseño profesional manteniendo todas las funciones de la versión 2.0, salvo cambios aprobados.
 - Idiomas: español e inglés; español inicial, selector visible y traducción completa de interfaz, avisos y textos exportados.
@@ -13,9 +13,9 @@ Aprobadas por Nicolás Rocha el 11 de diciembre de 2026.
 - Nicolás aprueba cada incorporación a main y la publicación. Ningún agente se atribuye autoría del proyecto.
 
 ## Pendientes antes de publicar
-- Confirmar modalidad de GitHub Pages y coste, si aplica.
+- Verificar que el repositorio completo y su historial son aptos para publicación; si hay datos no autorizados, mantener privado el historial y proponer una alternativa limpia antes de exponerlo.
 - Verificar derechos de cada fuente cartográfica, atribución y permisos de redistribución; registrar evidencia.
 - Aprobar tratamiento específico de cada territorio en disputa.
-- Aprobar versión final y créditos.
+- Aprobar versión final, créditos y disponibilidad del código fuente correspondiente, avisos AGPL y licencias de terceros. La firma y cita se conservan en el proyecto oficial; no imponer restricciones adicionales a las libertades de AGPL en derivados.
 
 Las propuestas técnicas de PLAN.md son revisables; no son decisiones adicionales de Nicolás. Registrar cambios de criterio aquí con fecha y aprobación.
