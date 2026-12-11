@@ -1,0 +1,874 @@
+{
+  "navegador": "158.0.8127.88",
+  "impresion_nativa_por_defecto": {
+    "world-Letter-formato": {
+      "pages": 1,
+      "page_cm": [
+        [
+          27.94,
+          21.59
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            27.19,
+            14.65
+          ],
+          [
+            1.02,
+            1.07,
+            26.92,
+            14.38
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.028
+      ]
+    },
+    "world-Letter-preferCSSPageSize": {
+      "pages": 1,
+      "page_cm": [
+        [
+          27.94,
+          21.59
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            27.19,
+            14.65
+          ],
+          [
+            1.02,
+            1.07,
+            26.92,
+            14.38
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.028
+      ]
+    },
+    "world-A4-formato": {
+      "pages": 1,
+      "page_cm": [
+        [
+          29.73,
+          21.02
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            28.99,
+            15.55
+          ],
+          [
+            1.02,
+            1.07,
+            28.73,
+            15.28
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0295
+      ]
+    },
+    "world-A4-preferCSSPageSize": {
+      "pages": 1,
+      "page_cm": [
+        [
+          29.73,
+          21.02
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            28.99,
+            15.55
+          ],
+          [
+            1.02,
+            1.07,
+            28.73,
+            15.28
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0295
+      ]
+    },
+    "colombia-Letter-formato": {
+      "pages": 2,
+      "page_cm": [
+        [
+          27.94,
+          21.59
+        ],
+        [
+          27.94,
+          21.59
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            27.19,
+            21.24
+          ],
+          [
+            1.02,
+            1.07,
+            26.92,
+            21.24
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.33,
+            27.19,
+            7.24
+          ],
+          [
+            1.02,
+            0.33,
+            26.92,
+            6.98
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0,
+        0.0076
+      ]
+    },
+    "colombia-Letter-preferCSSPageSize": {
+      "pages": 2,
+      "page_cm": [
+        [
+          27.94,
+          21.59
+        ],
+        [
+          27.94,
+          21.59
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            27.19,
+            21.24
+          ],
+          [
+            1.02,
+            1.07,
+            26.92,
+            21.24
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.33,
+            27.19,
+            7.24
+          ],
+          [
+            1.02,
+            0.33,
+            26.92,
+            6.98
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0,
+        0.0076
+      ]
+    },
+    "colombia-A4-formato": {
+      "pages": 2,
+      "page_cm": [
+        [
+          29.73,
+          21.02
+        ],
+        [
+          29.73,
+          21.02
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            28.99,
+            20.68
+          ],
+          [
+            1.02,
+            1.07,
+            28.73,
+            20.68
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.33,
+            28.99,
+            9.6
+          ],
+          [
+            1.02,
+            0.33,
+            28.73,
+            9.33
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0,
+        0.0122
+      ]
+    },
+    "colombia-A4-preferCSSPageSize": {
+      "pages": 2,
+      "page_cm": [
+        [
+          29.73,
+          21.02
+        ],
+        [
+          29.73,
+          21.02
+        ]
+      ],
+      "image_bbox_cm": [
+        [
+          [
+            0.75,
+            0.8,
+            28.99,
+            20.68
+          ],
+          [
+            1.02,
+            1.07,
+            28.73,
+            20.68
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.33,
+            28.99,
+            9.6
+          ],
+          [
+            1.02,
+            0.33,
+            28.73,
+            9.33
+          ]
+        ]
+      ],
+      "dark_pixel_fraction_by_page": [
+        0.0,
+        0.0122
+      ]
+    }
+  },
+  "errores_texto": [],
+  "tamano_texto_impreso_pt": {
+    "world-letter": {
+      "map_cm": [
+        25.94,
+        12.97
+      ],
+      "orientacion": "horizontal",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 5.51,
+          "ejemplo": "Indonesia"
+        },
+        "Título del mapa": {
+          "min_pt": 11.76,
+          "ejemplo": "Mapa del mundo"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 5.88,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 5.88,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "world-a4": {
+      "map_cm": [
+        27.7,
+        13.85
+      ],
+      "orientacion": "horizontal",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 5.89,
+          "ejemplo": "Indonesia"
+        },
+        "Título del mapa": {
+          "min_pt": 12.56,
+          "ejemplo": "Mapa del mundo"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 6.28,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 6.28,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "colombia-letter": {
+      "map_cm": [
+        19.59,
+        19.59
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 8.88,
+          "ejemplo": "Amazonas"
+        },
+        "Providencia y Santa Catalina · ampliación independiente": {
+          "min_pt": 4.81,
+          "ejemplo": "Ampliación · escala propia"
+        },
+        "San Andrés · ampliación independiente": {
+          "min_pt": 4.81,
+          "ejemplo": "Ampliación · escala propia"
+        },
+        "Título del mapa": {
+          "min_pt": 17.77,
+          "ejemplo": "Mapa de Colombia"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.88,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.88,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "colombia-a4": {
+      "map_cm": [
+        19,
+        19
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 8.62,
+          "ejemplo": "Amazonas"
+        },
+        "Providencia y Santa Catalina · ampliación independiente": {
+          "min_pt": 4.66,
+          "ejemplo": "Ampliación · escala propia"
+        },
+        "San Andrés · ampliación independiente": {
+          "min_pt": 4.66,
+          "ejemplo": "Ampliación · escala propia"
+        },
+        "Título del mapa": {
+          "min_pt": 17.23,
+          "ejemplo": "Mapa de Colombia"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.62,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.62,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "department-ANTIOQUIA-letter": {
+      "map_cm": [
+        19.59,
+        19.59
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 11.11,
+          "ejemplo": "Antioquia"
+        },
+        "Título del mapa": {
+          "min_pt": 17.77,
+          "ejemplo": "Mapa de Antioquia"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.88,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.88,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "department-ANTIOQUIA-a4": {
+      "map_cm": [
+        19,
+        19
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 10.77,
+          "ejemplo": "Antioquia"
+        },
+        "Título del mapa": {
+          "min_pt": 17.23,
+          "ejemplo": "Mapa de Antioquia"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.62,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.62,
+          "ejemplo": "N"
+        }
+      }
+    },
+    "country-Israel y Palestina-letter": {
+      "map_cm": [
+        19.46,
+        25.94
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 11.03,
+          "ejemplo": "Israel"
+        },
+        "Título del mapa": {
+          "min_pt": 17.65,
+          "ejemplo": "Mapa de Israel y Palestina"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.82,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.82,
+          "ejemplo": "N"
+        },
+        "territorialLegend": {
+          "min_pt": 5.51,
+          "ejemplo": "Palestina · Cisjordania y Gaza"
+        }
+      }
+    },
+    "country-Israel y Palestina-a4": {
+      "map_cm": [
+        19,
+        25.33
+      ],
+      "orientacion": "vertical",
+      "por_grupo": {
+        "labelLayer": {
+          "min_pt": 10.77,
+          "ejemplo": "Israel"
+        },
+        "Título del mapa": {
+          "min_pt": 17.23,
+          "ejemplo": "Mapa de Israel y Palestina"
+        },
+        "Escala gráfica aproximada al centro del mapa": {
+          "min_pt": 8.62,
+          "ejemplo": "Aprox. en el centro del mapa"
+        },
+        "Rosa de los vientos, orientación local": {
+          "min_pt": 8.62,
+          "ejemplo": "N"
+        },
+        "territorialLegend": {
+          "min_pt": 5.39,
+          "ejemplo": "Palestina · Cisjordania y Gaza"
+        }
+      }
+    }
+  },
+  "errores_nombres": [],
+  "nombres_y_titulos": {
+    "titulos_automaticos": {
+      "BOGOTÁ, D.C.": "Mapa de Bogotá, D.c.",
+      "NORTE DE SANTANDER": "Mapa de Norte De Santander",
+      "VALLE DEL CAUCA": "Mapa de Valle Del Cauca",
+      "ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA": "Mapa de Archipiélago De San / Andrés, Providencia Y Santa / Catalina",
+      "LA GUAJIRA": "Mapa de La Guajira"
+    },
+    "opciones_departamento_muestra": [
+      "AMAZONAS",
+      "ANTIOQUIA",
+      "ARAUCA",
+      "ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA"
+    ],
+    "nombres_pais_duplicados": [
+      [
+        "San Martín",
+        2
+      ]
+    ],
+    "nombres_seleccionados": [
+      [
+        "PSX",
+        "Palestina"
+      ],
+      [
+        "SDS",
+        "Sudán del Sur"
+      ],
+      [
+        "SOL",
+        "Somalilandia"
+      ],
+      [
+        "SAH",
+        "Sahara Occidental"
+      ],
+      [
+        "KOS",
+        "Kosovo"
+      ],
+      [
+        "CYN",
+        "República Turca del Norte de Chipre"
+      ],
+      [
+        "TWN",
+        "República de China"
+      ],
+      [
+        "FLK",
+        "Islas Malvinas"
+      ]
+    ],
+    "titulo_realista": {
+      "placa_ancho": 80.43,
+      "lineas": 2,
+      "texto_ancho_max": 67.96
+    }
+  },
+  "territorios_en_disputa": {
+    "Crimea (Simferópol)": [
+      "Rusia (RUS)"
+    ],
+    "Altos del Golán": [
+      "Israel (ISR)"
+    ],
+    "Jerusalén Oriental": [
+      "Israel (ISR)"
+    ],
+    "Cisjordania (Ramala)": [
+      "Palestina (PSX)"
+    ],
+    "Gaza": [
+      "Palestina (PSX)"
+    ],
+    "Cachemira (Srinagar)": [
+      "India (IND)"
+    ],
+    "Cachemira (Gilgit)": [
+      "Pakistán (PAK)"
+    ],
+    "Aksai Chin": [
+      "China (CHN)"
+    ],
+    "Sahara Occidental (El Aaiún)": [
+      "Marruecos (MAR)"
+    ],
+    "Malvinas (Puerto Argentino)": [
+      "Islas Malvinas (FLK)"
+    ],
+    "Esequibo": [
+      "Guyana (GUY)"
+    ],
+    "Taiwán (Taipéi)": [
+      "República de China (TWN)"
+    ],
+    "Kosovo (Pristina)": [
+      "Kosovo (KOS)"
+    ],
+    "Chipre del Norte (Kyrenia)": [
+      "República Turca del Norte de Chipre (CYN)"
+    ],
+    "Abjasia (Sujumi)": [
+      "Georgia (GEO)"
+    ],
+    "Osetia del Sur (Tsjinvali)": [
+      "Georgia (GEO)"
+    ],
+    "Transnistria (Tiraspol)": [
+      "Moldavia (MDA)"
+    ],
+    "Somalilandia (Hargeisa)": [
+      "Somalilandia (SOL)"
+    ],
+    "Islas Kuriles del sur (Iturup)": [
+      "Rusia (RUS)"
+    ],
+    "Donetsk": [
+      "Ucrania (UKR)"
+    ],
+    "Zaporiyia (ciudad)": [
+      "Ucrania (UKR)"
+    ],
+    "Nagorno Karabaj (Stepanakert)": [
+      "Azerbaiyán (AZE)"
+    ],
+    "San Andrés (Colombia)": [
+      "Colombia (COL)"
+    ],
+    "Bajo Nuevo": [],
+    "Sahara Occidental (Smara)": [
+      "Marruecos (MAR)"
+    ],
+    "Sahara Occidental (Dajla)": [],
+    "Sahara Occidental (El Aaiún, interior)": [
+      "Marruecos (MAR)"
+    ]
+  },
+  "svg_por_region": {
+    "world": {
+      "mb": 7.97,
+      "ms": 94
+    },
+    "colombia": {
+      "mb": 7.88,
+      "ms": 91
+    },
+    "department-BOGOTÁ, D.C.": {
+      "mb": 3.33,
+      "ms": 31
+    }
+  },
+  "pixeles_canvas": [
+    {
+      "region": "world",
+      "papel": "letter",
+      "dpi": 300,
+      "px": [
+        3064,
+        1532
+      ],
+      "megapixeles": 4.69,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "world",
+      "papel": "letter",
+      "dpi": 600,
+      "px": [
+        6128,
+        3064
+      ],
+      "megapixeles": 18.78,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "world",
+      "papel": "legal",
+      "dpi": 300,
+      "px": [
+        3664,
+        1832
+      ],
+      "megapixeles": 6.71,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "world",
+      "papel": "legal",
+      "dpi": 600,
+      "px": [
+        7328,
+        3664
+      ],
+      "megapixeles": 26.85,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "world",
+      "papel": "uslegal",
+      "dpi": 300,
+      "px": [
+        3964,
+        1982
+      ],
+      "megapixeles": 7.86,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "world",
+      "papel": "uslegal",
+      "dpi": 600,
+      "px": [
+        7928,
+        3964
+      ],
+      "megapixeles": 31.43,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "world",
+      "papel": "a4",
+      "dpi": 300,
+      "px": [
+        3272,
+        1636
+      ],
+      "megapixeles": 5.35,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "world",
+      "papel": "a4",
+      "dpi": 600,
+      "px": [
+        6543,
+        3272
+      ],
+      "megapixeles": 21.41,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "colombia",
+      "papel": "letter",
+      "dpi": 300,
+      "px": [
+        2314,
+        2314
+      ],
+      "megapixeles": 5.35,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "colombia",
+      "papel": "letter",
+      "dpi": 600,
+      "px": [
+        4628,
+        4628
+      ],
+      "megapixeles": 21.42,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "colombia",
+      "papel": "legal",
+      "dpi": 300,
+      "px": [
+        2314,
+        2314
+      ],
+      "megapixeles": 5.35,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "colombia",
+      "papel": "legal",
+      "dpi": 600,
+      "px": [
+        4628,
+        4628
+      ],
+      "megapixeles": 21.42,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "colombia",
+      "papel": "uslegal",
+      "dpi": 300,
+      "px": [
+        2314,
+        2314
+      ],
+      "megapixeles": 5.35,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "colombia",
+      "papel": "uslegal",
+      "dpi": 600,
+      "px": [
+        4628,
+        4628
+      ],
+      "megapixeles": 21.42,
+      "supera_16_7_MP": true
+    },
+    {
+      "region": "colombia",
+      "papel": "a4",
+      "dpi": 300,
+      "px": [
+        2244,
+        2244
+      ],
+      "megapixeles": 5.04,
+      "supera_16_7_MP": false
+    },
+    {
+      "region": "colombia",
+      "papel": "a4",
+      "dpi": 600,
+      "px": [
+        4488,
+        4488
+      ],
+      "megapixeles": 20.14,
+      "supera_16_7_MP": true
+    }
+  ],
+  "importacion_20mb": {
+    "bytes": 20011375,
+    "features": 2084,
+    "ms_total": 6195,
+    "max_frame_gap_ms": 2450,
+    "status": "Capa local: 2084 registros de líneas y 0 registros de agua superficial. Disponible durante esta sesión.",
+    "svg_paths_localRivers": 2084,
+    "heap_mb": 219.7,
+    "errores": []
+  }
+}

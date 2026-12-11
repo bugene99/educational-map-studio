@@ -1,0 +1,42 @@
+{
+ "colombia 2": {
+  "paginas": 1,
+  "pagina_cm": [
+   27.94,
+   21.59
+  ],
+  "mapframe_print": "2 / 1"
+ },
+ "colombia 1.3333333333333333": {
+  "paginas": 2,
+  "pagina_cm": [
+   27.94,
+   21.59
+  ],
+  "mapframe_print": "1.33333 / 1"
+ },
+ "colombia 1": {
+  "paginas": 2,
+  "pagina_cm": [
+   27.94,
+   21.59
+  ],
+  "mapframe_print": "1 / 1"
+ },
+ "world 1": {
+  "paginas": 2,
+  "pagina_cm": [
+   27.94,
+   21.59
+  ],
+  "mapframe_print": "1 / 1"
+ },
+ "world 0.75": {
+  "paginas": 2,
+  "pagina_cm": [
+   27.94,
+   21.59
+  ],
+  "mapframe_print": "0.75 / 1"
+ }
+}
