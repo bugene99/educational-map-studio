@@ -1,0 +1,272 @@
+{
+  "revision_codex": "3a76c116ee818a30168a1d8127672be70f6044de",
+  "blob_index_html": "ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b",
+  "comparaciones_funcionales_identicas": {
+    "exportaciones.pdf_a4": true,
+    "exportaciones.pdf_land": true,
+    "exportaciones.pdf_custom": true,
+    "exportaciones.png": true,
+    "exportaciones.invalid": true,
+    "exportaciones.fit": true,
+    "exportaciones.preview": true,
+    "exportaciones.browser_print": true,
+    "exportaciones.svg_auto": true,
+    "exportaciones.svg_manual": true,
+    "hidrografia.invalid_wgs84_local": true,
+    "hidrografia.imported_out_of_range_paths": true,
+    "hidrografia.invalid_type": true,
+    "hidrografia.previous_retained": true,
+    "hidrografia.valid": true,
+    "hidrografia.clear": true,
+    "import_departamentos": true,
+    "regiones.empty_search": true,
+    "axe.area": true,
+    "axe.style": true,
+    "axe.layers": true,
+    "axe.water-section": true,
+    "axe.export-section": true,
+    "tipografia_css_px.320.world": true,
+    "tipografia_css_px.320.colombia": true,
+    "tipografia_css_px.320.territory": true,
+    "tipografia_css_px.390.world": true,
+    "tipografia_css_px.390.colombia": true,
+    "tipografia_css_px.390.territory": true,
+    "tipografia_css_px.1440.world": true,
+    "tipografia_css_px.1440.colombia": true,
+    "tipografia_css_px.1440.territory": true,
+    "responsive_780.map": true,
+    "responsive_781.map": true,
+    "complementario.title_width": true,
+    "complementario.scale_base": true,
+    "complementario.scale_zoom": true,
+    "complementario.scope_selected.view": true,
+    "errores_consola": true
+  },
+  "total": 39,
+  "identicas": 39,
+  "rendimiento": {
+    "cpu1": {
+      "responseEnd": {
+        "claude_mediana": 483,
+        "codex_mediana": 385,
+        "claude_rango": [
+          447,
+          486
+        ],
+        "codex_rango": [
+          356,
+          420
+        ]
+      },
+      "domContentLoadedEventEnd": {
+        "claude_mediana": 997,
+        "codex_mediana": 843,
+        "claude_rango": [
+          938,
+          1012
+        ],
+        "codex_rango": [
+          794,
+          864
+        ]
+      },
+      "playwright_ms": {
+        "claude_mediana": 1358,
+        "codex_mediana": 1068,
+        "claude_rango": [
+          1310,
+          1427
+        ],
+        "codex_rango": [
+          982,
+          1099
+        ]
+      },
+      "colombia_ms": {
+        "claude_mediana": 172,
+        "codex_mediana": 145,
+        "claude_rango": [
+          139,
+          227
+        ],
+        "codex_rango": [
+          121,
+          171
+        ]
+      },
+      "JSHeapUsedSize": {
+        "claude_mediana": 27.38,
+        "codex_mediana": 41.34,
+        "claude_rango": [
+          27.36,
+          41.62
+        ],
+        "codex_rango": [
+          35.92,
+          41.34
+        ]
+      },
+      "transferSize": {
+        "claude_mediana": 12482753,
+        "codex_mediana": 12482753,
+        "claude_rango": [
+          12482753,
+          12482753
+        ],
+        "codex_rango": [
+          12482753,
+          12482753
+        ]
+      }
+    },
+    "cpu4": {
+      "responseEnd": {
+        "claude_mediana": 2081,
+        "codex_mediana": 1798,
+        "claude_rango": [
+          2046,
+          2198
+        ],
+        "codex_rango": [
+          1527,
+          2401
+        ]
+      },
+      "domContentLoadedEventEnd": {
+        "claude_mediana": 4990,
+        "codex_mediana": 3975,
+        "claude_rango": [
+          4628,
+          5314
+        ],
+        "codex_rango": [
+          3729,
+          4792
+        ]
+      },
+      "playwright_ms": {
+        "claude_mediana": 5323,
+        "codex_mediana": 4198,
+        "claude_rango": [
+          4903,
+          6096
+        ],
+        "codex_rango": [
+          3974,
+          5065
+        ]
+      },
+      "colombia_ms": {
+        "claude_mediana": 533,
+        "codex_mediana": 459,
+        "claude_rango": [
+          495,
+          571
+        ],
+        "codex_rango": [
+          438,
+          477
+        ]
+      },
+      "JSHeapUsedSize": {
+        "claude_mediana": 31.59,
+        "codex_mediana": 35.94,
+        "claude_rango": [
+          27.92,
+          36.4
+        ],
+        "codex_rango": [
+          27.37,
+          37.02
+        ]
+      },
+      "transferSize": {
+        "claude_mediana": 12482753,
+        "codex_mediana": 12482753,
+        "claude_rango": [
+          12482753,
+          12482753
+        ],
+        "codex_rango": [
+          12482753,
+          12482753
+        ]
+      }
+    },
+    "red_390_cpu4": {
+      "responseEnd": {
+        "claude_mediana": 10466,
+        "codex_mediana": 10233,
+        "claude_rango": [
+          10339,
+          10480
+        ],
+        "codex_rango": [
+          10181,
+          10356
+        ]
+      },
+      "domContentLoadedEventEnd": {
+        "claude_mediana": 12236,
+        "codex_mediana": 12035,
+        "claude_rango": [
+          12032,
+          12456
+        ],
+        "codex_rango": [
+          11990,
+          12244
+        ]
+      },
+      "playwright_ms": {
+        "claude_mediana": 12517,
+        "codex_mediana": 12281,
+        "claude_rango": [
+          12383,
+          12785
+        ],
+        "codex_rango": [
+          12256,
+          12493
+        ]
+      },
+      "colombia_ms": {
+        "claude_mediana": 799,
+        "codex_mediana": 474,
+        "claude_rango": [
+          736,
+          813
+        ],
+        "codex_rango": [
+          443,
+          602
+        ]
+      },
+      "JSHeapUsedSize": {
+        "claude_mediana": 31.49,
+        "codex_mediana": 32.6,
+        "claude_rango": [
+          31.33,
+          32.04
+        ],
+        "codex_rango": [
+          31.35,
+          35.76
+        ]
+      },
+      "transferSize": {
+        "claude_mediana": 12482753,
+        "codex_mediana": 12482753,
+        "claude_rango": [
+          12482753,
+          12482753
+        ],
+        "codex_rango": [
+          12482753,
+          12482753
+        ]
+      }
+    }
+  },
+  "nota": "Comparación de resultados de auditar.py y complementar.py de Codex ejecutados sin cambios salvo la ruta del ejecutable de Chromium. Se excluyen textos extraídos, desc y listas con geometrías."
+}

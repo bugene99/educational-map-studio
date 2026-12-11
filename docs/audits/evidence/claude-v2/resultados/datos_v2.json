@@ -1,0 +1,151 @@
+{
+  "sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
+  "bytes": 36099407,
+  "bloques": {
+    "js:countries": {
+      "bytes": 9057418,
+      "gzip6": 3429507
+    },
+    "js:localCatalog": {
+      "bytes": 5446210,
+      "gzip6": 1886296
+    },
+    "js:catalogRows": {
+      "bytes": 5446209,
+      "gzip6": 1891663
+    },
+    "svg:landLayer": {
+      "bytes": 4119822,
+      "gzip6": 1302287
+    },
+    "svg:coastLayer": {
+      "bytes": 3854221,
+      "gzip6": 1219790
+    },
+    "svg:riverLayer": {
+      "bytes": 2269605,
+      "gzip6": 765128
+    },
+    "js:embeddedDepartments": {
+      "bytes": 1652437,
+      "gzip6": 489870
+    },
+    "svg:lakeLayer": {
+      "bytes": 1273864,
+      "gzip6": 397107
+    },
+    "js:COLOMBIA_CONTEXT_PATH": {
+      "bytes": 806779,
+      "gzip6": 330217
+    },
+    "svg:borderLayer": {
+      "bytes": 723942,
+      "gzip6": 232472
+    },
+    "js:localContext": {
+      "bytes": 687978,
+      "gzip6": 279990
+    },
+    "js:embeddedNational": {
+      "bytes": 348176,
+      "gzip6": 101638
+    },
+    "js:bogotaGeometry": {
+      "bytes": 125632,
+      "gzip6": 38562
+    },
+    "js:riverLines": {
+      "bytes": 98764,
+      "gzip6": 36849
+    },
+    "js:projTable": {
+      "bytes": 49637,
+      "gzip6": 21693
+    }
+  },
+  "resto_codigo_html_css": {
+    "bytes": 138713,
+    "gzip6": 45633
+  },
+  "gzip6_total": 12482453,
+  "duplicacion": {
+    "vertices_tierra": 285887,
+    "vertices_costa": 270108,
+    "vertices_paises": 427627,
+    "costa_en_tierra_pct": 37.1,
+    "tierra_en_paises_pct": 46.5,
+    "nota": "Coordenadas redondeadas a 0,01 unidades SVG para comparar conjuntos de vértices.",
+    "catalogos_rios": {
+      "catalogRows_registros": 40,
+      "localCatalog_registros": 40,
+      "mismos_nombres": true
+    }
+  },
+  "decimales": {
+    "svg:landLayer": {
+      "1": 25540,
+      "2": 254579
+    },
+    "js:countries": {
+      "2": 2,
+      "3": 30,
+      "4": 213927
+    },
+    "js:embeddedDepartments": {
+      "1": 155,
+      "2": 1633,
+      "3": 16545,
+      "4": 165258,
+      "5": 13,
+      "6": 3,
+      "7": 1,
+      "9": 1,
+      "10": 1,
+      "13": 2,
+      "14": 24,
+      "15": 3,
+      "16": 4,
+      "17": 1
+    }
+  },
+  "simulacion_reduccion": {
+    "A_sin_duplicados": {
+      "bytes": 22679154,
+      "gzip6": 8072518,
+      "quitado": [
+        "svg:coastLayer",
+        "svg:landLayer",
+        "js:localCatalog"
+      ]
+    },
+    "B_A_mas_mundo_3_decimales": {
+      "bytes": 20438355,
+      "gzip6": 6640573
+    },
+    "C_inicial_solo_mundo": {
+      "bytes": 12421059,
+      "gzip6": 4234643,
+      "paquete_colombia_gzip6": 2397653
+    }
+  },
+  "simulacion_nota": "Estimación de orden de magnitud sobre texto. No evalúa topología, TopoJSON, niveles de detalle ni equivalencia visual; 3 decimales sólo se aplican a capas mundiales en unidades Robinson (1 unidad ≈ 20 km).",
+  "departamentos": {
+    "unidades": 33,
+    "invalidas": [],
+    "huecos_internos_en_union": 0,
+    "huecos_area_total_km2_aprox": 0.0,
+    "huecos_mayores_km2": [],
+    "nacional_no_cubierto_por_departamentos_km2": 0.0,
+    "departamentos_fuera_del_nacional_km2": 0.0,
+    "area_union_km2": 1150408,
+    "area_nacional_km2": 1150408,
+    "nota": "Áreas aproximadas en grados² × 111,32²; sirven para detectar discrepancias, no para medir superficie oficial.",
+    "propiedades": [
+      "area_km2",
+      "divipola_dep",
+      "divipola_dep_n",
+      "dpto_nombre",
+      "label_point"
+    ]
+  }
+}
