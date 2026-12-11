@@ -1,0 +1,115 @@
+{
+ "origen_sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
+ "catalogRows_derivado_de_localCatalog": {
+  "misma_estructura": true,
+  "vertices": 272039,
+  "max_diferencia_unidades": 5.527649420855596e-06,
+  "lectura": "Invertir EPSG:9377 y proyectar en Robinson reproduce catalogRows dentro del redondeo de 5 decimales."
+ },
+ "riverLines_frente_a_riverLayer_unidades": {
+  "RÍO MAGDALENA": {
+   "n": 528,
+   "p50": 0.003552,
+   "p95": 0.013639,
+   "max": 0.018849
+  },
+  "RÍO CAUCA": {
+   "n": 405,
+   "p50": 0.003666,
+   "p95": 0.014971,
+   "max": 0.018666
+  },
+  "RÍO ATRATO": {
+   "n": 246,
+   "p50": 0.003486,
+   "p95": 0.013741,
+   "max": 0.01916
+  },
+  "RÍO META": {
+   "n": 244,
+   "p50": 0.003325,
+   "p95": 0.013712,
+   "max": 0.020721
+  },
+  "RÍO PUTUMAYO": {
+   "n": 671,
+   "p50": 0.003373,
+   "p95": 0.015326,
+   "max": 0.021979
+  },
+  "RÍO CAQUETÁ": {
+   "n": 297,
+   "p50": 0.003209,
+   "p95": 0.01387,
+   "max": 0.019211
+  },
+  "RÍO VAUPÉS": {
+   "n": 259,
+   "p50": 0.003322,
+   "p95": 0.014134,
+   "max": 0.019971
+  },
+  "RÍO ORINOCO": {
+   "n": 716,
+   "p50": 0.003346,
+   "p95": 0.014879,
+   "max": 0.021051
+  },
+  "RÍO AMAZONAS": {
+   "n": 717,
+   "p50": 0.003289,
+   "p95": 0.014944,
+   "max": 0.020672
+  }
+ },
+ "SAN_ANDRES_PATH_frente_a_islandCards": {
+  "vertices": [
+   156,
+   156
+  ],
+  "max_diferencia_unidades": 8.999999977277184e-06
+ },
+ "js.localContext_extension_grados": [
+  -86.0,
+  -9.0,
+  -61.0,
+  18.0
+ ],
+ "js.localCatalog_extension_grados": [
+  -78.704,
+  -4.266,
+  -66.844,
+  11.559
+ ],
+ "COLOMBIA_CONTEXT_PATH_ventana": {
+  "ventana_unidades": [
+   440,
+   380,
+   660,
+   580
+  ],
+  "anillos": 258,
+  "anillos_fuera": 111,
+  "vertices": 40520,
+  "fraccion_vertices_dentro": 0.4983
+ },
+ "vertices_compartidos_redondeo_0_01": {
+  "costa_en_tierra": 0.9859,
+  "tierra_en_paises": 0.9332,
+  "fronteras_en_paises": 0.9728
+ },
+ "referencias_en_codigo": {
+  "label": 9,
+  "area_km2": 0,
+  "divipola_dep_n": 0,
+  "continent": 1,
+  "count": 1,
+  "anchor": 1,
+  "box": 1
+ },
+ "referencias_en_codigo_nota": "Número de accesos .atributo en el código. «label» cuenta los de departamentos (d.label); countries[].label no se lee. area_km2 y divipola_dep_n no tienen accesos.",
+ "variables_sin_referencias": {
+  "SAN_ANDRES_PATH": 0,
+  "SAN_ANDRES_BOUNDS": 0
+ }
+}
