@@ -1,0 +1,25 @@
+{
+ "entidades_html": 258,
+ "entidades_ne10m": 258,
+ "codigos_solo_html": [],
+ "codigos_solo_ne": [],
+ "nombres_distintos_de_NAME_ES": [],
+ "distancias_km_serranilla_bajo_nuevo": {
+  "SER Isla Serranilla": {
+   "punto_representativo": [
+    -78.6378,
+    15.8656
+   ],
+   "Serranilla (15°50'N 79°50'W)": 128.1,
+   "Bajo Nuevo (15°53'N 78°38'W)": 2.0
+  },
+  "BJN Bajo Nuevo": {
+   "punto_representativo": [
+    -79.9879,
+    15.7956
+   ],
+   "Serranilla (15°50'N 79°50'W)": 17.1,
+   "Bajo Nuevo (15°53'N 78°38'W)": 145.5
+  }
+ }
+}

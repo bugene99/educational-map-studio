@@ -1,0 +1,1296 @@
+{
+ "navegador": "158.0.8127.88",
+ "puntos": {
+  "Jerusalén, Ciudad Vieja": {
+   "xy": [
+    1129.249,
+    306.92
+   ],
+   "hits": [
+    "ISR Israel"
+   ],
+   "near": null
+  },
+  "Belén": {
+   "xy": [
+    1129.107,
+    307.357
+   ],
+   "hits": [
+    "PSX Palestina"
+   ],
+   "near": null
+  },
+  "Hebrón": {
+   "xy": [
+    1128.674,
+    308.421
+   ],
+   "hits": [
+    "PSX Palestina"
+   ],
+   "near": null
+  },
+  "Ramala": {
+   "xy": [
+    1129.019,
+    306.172
+   ],
+   "hits": [
+    "PSX Palestina"
+   ],
+   "near": null
+  },
+  "Gaza (ciudad)": {
+   "xy": [
+    1125.354,
+    308.603
+   ],
+   "hits": [
+    "PSX Palestina"
+   ],
+   "near": null
+  },
+  "Golán (Katzrin)": {
+   "xy": [
+    1131.007,
+    299.548
+   ],
+   "hits": [
+    "ISR Israel"
+   ],
+   "near": null
+  },
+  "Golán (Majdal Shams)": {
+   "xy": [
+    1131.277,
+    297.847
+   ],
+   "hits": [
+    "ISR Israel"
+   ],
+   "near": null
+  },
+  "Granjas de Shebaa": {
+   "xy": [
+    1131.155,
+    297.604
+   ],
+   "hits": [
+    "ISR Israel"
+   ],
+   "near": null
+  },
+  "Simferópol": {
+   "xy": [
+    1115.96,
+    227.32
+   ],
+   "hits": [
+    "RUS Rusia"
+   ],
+   "near": null
+  },
+  "Sebastopol": {
+   "xy": [
+    1113.405,
+    229.412
+   ],
+   "hits": [
+    "RUS Rusia"
+   ],
+   "near": null
+  },
+  "Donetsk": {
+   "xy": [
+    1131.257,
+    209.175
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Lugansk": {
+   "xy": [
+    1137.823,
+    205.803
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Mariúpol": {
+   "xy": [
+    1130.826,
+    214.512
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Melitópol": {
+   "xy": [
+    1120.663,
+    215.997
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Zaporiyia (ciudad)": {
+   "xy": [
+    1118.821,
+    210.123
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Jersón, orilla izquierda (Oleshky)": {
+   "xy": [
+    1108.214,
+    217.364
+   ],
+   "hits": [
+    "UKR Ucrania"
+   ],
+   "near": null
+  },
+  "Sujumi": {
+   "xy": [
+    1150.969,
+    238.998
+   ],
+   "hits": [
+    "GEO Georgia"
+   ],
+   "near": null
+  },
+  "Tsjinvali": {
+   "xy": [
+    1165.996,
+    243.623
+   ],
+   "hits": [
+    "GEO Georgia"
+   ],
+   "near": null
+  },
+  "Tiraspol": {
+   "xy": [
+    1093.369,
+    216.056
+   ],
+   "hits": [
+    "MDA Moldavia"
+   ],
+   "near": null
+  },
+  "Jankendi/Stepanakert": {
+   "xy": [
+    1181.949,
+    258.145
+   ],
+   "hits": [
+    "AZE Azerbaiyán"
+   ],
+   "near": null
+  },
+  "El Aaiún": {
+   "xy": [
+    879.468,
+    335.038
+   ],
+   "hits": [
+    "MAR Marruecos"
+   ],
+   "near": null
+  },
+  "Smara": {
+   "xy": [
+    887.35,
+    337.529
+   ],
+   "hits": [
+    "MAR Marruecos"
+   ],
+   "near": null
+  },
+  "Dajla": {
+   "xy": [
+    864.215,
+    355.999
+   ],
+   "hits": [],
+   "near": "FRA Francia @0.000"
+  },
+  "Bir Lehlu": {
+   "xy": [
+    897.964,
+    339.898
+   ],
+   "hits": [
+    "SAH Sahara Occidental"
+   ],
+   "near": null
+  },
+  "Tifariti": {
+   "xy": [
+    892.706,
+    341.113
+   ],
+   "hits": [
+    "SAH Sahara Occidental"
+   ],
+   "near": null
+  },
+  "Srinagar": {
+   "xy": [
+    1329.076,
+    292.926
+   ],
+   "hits": [
+    "IND India"
+   ],
+   "near": null
+  },
+  "Gilgit": {
+   "xy": [
+    1324.133,
+    281.878
+   ],
+   "hits": [
+    "PAK Pakistán"
+   ],
+   "near": null
+  },
+  "Muzaffarabad": {
+   "xy": [
+    1321.954,
+    291.165
+   ],
+   "hits": [
+    "PAK Pakistán"
+   ],
+   "near": null
+  },
+  "Leh": {
+   "xy": [
+    1343.086,
+    292.441
+   ],
+   "hits": [
+    "IND India"
+   ],
+   "near": null
+  },
+  "Aksai Chin": {
+   "xy": [
+    1351.221,
+    285.519
+   ],
+   "hits": [
+    "CHN China"
+   ],
+   "near": null
+  },
+  "Glaciar de Siachen": {
+   "xy": [
+    1338.953,
+    284.912
+   ],
+   "hits": [
+    "KAS Glaciar de Siachen"
+   ],
+   "near": null
+  },
+  "Itanagar (Arunachal Pradesh)": {
+   "xy": [
+    1434.387,
+    335.341
+   ],
+   "hits": [
+    "IND India"
+   ],
+   "near": null
+  },
+  "Valle de Shaksgam": {
+   "xy": [
+    1334.94,
+    280.665
+   ],
+   "hits": [
+    "CHN China"
+   ],
+   "near": null
+  },
+  "Taipéi": {
+   "xy": [
+    1582.569,
+    347.918
+   ],
+   "hits": [
+    "TWN República de China"
+   ],
+   "near": null
+  },
+  "Kinmen": {
+   "xy": [
+    1566.515,
+    351.442
+   ],
+   "hits": [
+    "TWN República de China"
+   ],
+   "near": null
+  },
+  "Iturup": {
+   "xy": [
+    1663.321,
+    227.021
+   ],
+   "hits": [
+    "RUS Rusia"
+   ],
+   "near": null
+  },
+  "Kunashir": {
+   "xy": [
+    1657.585,
+    233.002
+   ],
+   "hits": [],
+   "near": "RUS Rusia @0.000"
+  },
+  "Shikotan": {
+   "xy": [
+    1662.472,
+    234.2
+   ],
+   "hits": [
+    "RUS Rusia"
+   ],
+   "near": null
+  },
+  "Senkaku/Diaoyu (Uotsuri)": {
+   "xy": [
+    1591.584,
+    343.604
+   ],
+   "hits": [],
+   "near": "CHN China @0.000"
+  },
+  "Dokdo/Takeshima": {
+   "xy": [
+    1610.788,
+    273.753
+   ],
+   "hits": [],
+   "near": "USA Estados Unidos @0.000"
+  },
+  "Paracel (isla Woody)": {
+   "xy": [
+    1542.284,
+    397.741
+   ],
+   "hits": [
+    "CHN China"
+   ],
+   "near": null
+  },
+  "Spratly (Itu Aba)": {
+   "xy": [
+    1557.373,
+    436.931
+   ],
+   "hits": [],
+   "near": "UMI Islas ultramarinas de Estados Unidos @0.000"
+  },
+  "Scarborough (Bajo de Masinloc)": {
+   "xy": [
+    1572.423,
+    407.949
+   ],
+   "hits": [],
+   "near": "PHL Filipinas @0.000"
+  },
+  "Pristina": {
+   "xy": [
+    1054.419,
+    241.039
+   ],
+   "hits": [
+    "KOS Kosovo"
+   ],
+   "near": null
+  },
+  "Kyrenia": {
+   "xy": [
+    1117.834,
+    285.337
+   ],
+   "hits": [
+    "CYN República Turca del Norte de Chipre"
+   ],
+   "near": null
+  },
+  "Nicosia norte": {
+   "xy": [
+    1118.155,
+    286.187
+   ],
+   "hits": [
+    "CYN República Turca del Norte de Chipre"
+   ],
+   "near": null
+  },
+  "Akrotiri": {
+   "xy": [
+    1116.46,
+    289.768
+   ],
+   "hits": [
+    "WSB Akrotiri"
+   ],
+   "near": null
+  },
+  "Dekelia": {
+   "xy": [
+    1120.169,
+    287.34
+   ],
+   "hits": [
+    "ESB Dekelia"
+   ],
+   "near": null
+  },
+  "Gibraltar": {
+   "xy": [
+    922.7,
+    280.422
+   ],
+   "hits": [
+    "GIB Gibraltar"
+   ],
+   "near": null
+  },
+  "Ceuta": {
+   "xy": [
+    922.769,
+    281.939
+   ],
+   "hits": [
+    "ESP España"
+   ],
+   "near": null
+  },
+  "Melilla": {
+   "xy": [
+    934.604,
+    285.58
+   ],
+   "hits": [
+    "ESP España"
+   ],
+   "near": null
+  },
+  "Hargeisa": {
+   "xy": [
+    1182.034,
+    441.913
+   ],
+   "hits": [
+    "SOL Somalilandia"
+   ],
+   "near": null
+  },
+  "Las Anod (Sool)": {
+   "xy": [
+    1199.833,
+    448.476
+   ],
+   "hits": [
+    "SOL Somalilandia"
+   ],
+   "near": null
+  },
+  "Abyei": {
+   "xy": [
+    1098.55,
+    441.67
+   ],
+   "hits": [
+    "SDN Sudán"
+   ],
+   "near": null
+  },
+  "Halaib": {
+   "xy": [
+    1139.691,
+    365.113
+   ],
+   "hits": [
+    "EGY Egipto"
+   ],
+   "near": null
+  },
+  "Bir Tawil": {
+   "xy": [
+    1124.54,
+    367.239
+   ],
+   "hits": [
+    "BRT Bir Tawil"
+   ],
+   "near": null
+  },
+  "Triángulo de Ilemi": {
+   "xy": [
+    1136.681,
+    470.228
+   ],
+   "hits": [
+    "KEN Kenia"
+   ],
+   "near": null
+  },
+  "Mayotte": {
+   "xy": [
+    1187.283,
+    577.773
+   ],
+   "hits": [
+    "FRA Francia"
+   ],
+   "near": null
+  },
+  "Diego García (Chagos)": {
+   "xy": [
+    1334.132,
+    544.476
+   ],
+   "hits": [],
+   "near": "KIR Kiribati @0.000"
+  },
+  "Puerto Argentino/Stanley": {
+   "xy": [
+    687.823,
+    812.579
+   ],
+   "hits": [
+    "FLK Islas Malvinas"
+   ],
+   "near": null
+  },
+  "Georgias del Sur (Grytviken)": {
+   "xy": [
+    790.356,
+    827.541
+   ],
+   "hits": [],
+   "near": "SGS Islas Georgias del Sur y Sandwich del Sur @0.000"
+  },
+  "Antártida, sector reclamado (Base Esperanza)": {
+   "xy": [
+    722.288,
+    878.633
+   ],
+   "hits": [],
+   "near": "ATA Antártida @0.000"
+  },
+  "Esequibo (centro)": {
+   "xy": [
+    627.686,
+    463.544
+   ],
+   "hits": [
+    "GUY Guyana"
+   ],
+   "near": null
+  },
+  "Esequibo (Anna Regina)": {
+   "xy": [
+    633.309,
+    455.888
+   ],
+   "hits": [
+    "GUY Guyana"
+   ],
+   "near": null
+  },
+  "Isla de Aves": {
+   "xy": [
+    609.18,
+    404.789
+   ],
+   "hits": [],
+   "near": "NLD Países Bajos @0.000"
+  },
+  "San Andrés": {
+   "xy": [
+    511.279,
+    423.746
+   ],
+   "hits": [
+    "COL Colombia"
+   ],
+   "near": null
+  },
+  "Providencia": {
+   "xy": [
+    513.477,
+    418.885
+   ],
+   "hits": [
+    "COL Colombia"
+   ],
+   "near": null
+  },
+  "Serranilla (15°50'N 79°50'W)": {
+   "xy": [
+    523.225,
+    403.799
+   ],
+   "hits": [],
+   "near": "UMI Islas ultramarinas de Estados Unidos @0.000"
+  },
+  "Bajo Nuevo (15°53'N 78°38'W)": {
+   "xy": [
+    529.628,
+    403.495
+   ],
+   "hits": [],
+   "near": "UMI Islas ultramarinas de Estados Unidos @0.000"
+  },
+  "Quitasueño": {
+   "xy": [
+    515.215,
+    413.113
+   ],
+   "hits": [],
+   "near": "UMI Islas ultramarinas de Estados Unidos @0.000"
+  },
+  "Roncador": {
+   "xy": [
+    520.472,
+    417.549
+   ],
+   "hits": [],
+   "near": "COL Colombia @0.000"
+  },
+  "Serrana": {
+   "xy": [
+    519.736,
+    413.113
+   ],
+   "hits": [],
+   "near": "UMI Islas ultramarinas de Estados Unidos @0.000"
+  },
+  "Alburquerque": {
+   "xy": [
+    510.276,
+    426.116
+   ],
+   "hits": [],
+   "near": "COL Colombia @0.000"
+  },
+  "NE BJN punto representativo": {
+   "xy": [
+    522.377,
+    404.026
+   ],
+   "hits": [
+    "BJN Bajo Nuevo"
+   ],
+   "near": null
+  },
+  "NE SER punto representativo": {
+   "xy": [
+    529.591,
+    403.601
+   ],
+   "hits": [
+    "SER Isla Serranilla"
+   ],
+   "near": null
+  },
+  "Guantánamo (base)": {
+   "xy": [
+    551.057,
+    378.905
+   ],
+   "hits": [],
+   "near": "USG Base Naval de la Bahía de Guantánamo @0.000"
+  },
+  "Belice (sur, reclamación guatemalteca)": {
+   "xy": [
+    476.157,
+    399.746
+   ],
+   "hits": [
+    "BLZ Belice"
+   ],
+   "near": null
+  }
+ },
+ "continentes": {
+  "Asia": [
+   "IDN",
+   "MYS",
+   "ESB",
+   "CYP",
+   "IND",
+   "CHN",
+   "ISR",
+   "PSX",
+   "LBN",
+   "SYR",
+   "KOR",
+   "PRK",
+   "BTN",
+   "OMN",
+   "UZB",
+   "KAZ",
+   "TJK",
+   "MNG",
+   "VNM",
+   "KHM",
+   "ARE",
+   "GEO",
+   "AZE",
+   "TUR",
+   "LAO",
+   "KGZ",
+   "ARM",
+   "IRQ",
+   "IRN",
+   "QAT",
+   "SAU",
+   "PAK",
+   "THA",
+   "KWT",
+   "TLS",
+   "BRN",
+   "MMR",
+   "BGD",
+   "AFG",
+   "TKM",
+   "JOR",
+   "NPL",
+   "YEM",
+   "HKG",
+   "CYN",
+   "CNM",
+   "KAS",
+   "KAB",
+   "WSB",
+   "PHL",
+   "LKA",
+   "TWN",
+   "JPN",
+   "IOA",
+   "SGP",
+   "BHR",
+   "PGA",
+   "MAC",
+   "SCR"
+  ],
+  "South America": [
+   "CHL",
+   "BOL",
+   "PER",
+   "ARG",
+   "SUR",
+   "GUY",
+   "BRA",
+   "URY",
+   "ECU",
+   "COL",
+   "PRY",
+   "BRI",
+   "VEN",
+   "SPI",
+   "FLK"
+  ],
+  "Africa": [
+   "ETH",
+   "SDS",
+   "SOM",
+   "KEN",
+   "MWI",
+   "TZA",
+   "SOL",
+   "MAR",
+   "SAH",
+   "COG",
+   "COD",
+   "NAM",
+   "ZAF",
+   "LBY",
+   "TUN",
+   "ZMB",
+   "SLE",
+   "GIN",
+   "LBR",
+   "CAF",
+   "SDN",
+   "DJI",
+   "ERI",
+   "CIV",
+   "MLI",
+   "SEN",
+   "NGA",
+   "BEN",
+   "AGO",
+   "BWA",
+   "ZWE",
+   "TCD",
+   "DZA",
+   "MOZ",
+   "SWZ",
+   "BDI",
+   "RWA",
+   "UGA",
+   "LSO",
+   "CMR",
+   "GAB",
+   "NER",
+   "BFA",
+   "TGO",
+   "GHA",
+   "GNB",
+   "EGY",
+   "MRT",
+   "GNQ",
+   "GMB",
+   "BRT",
+   "MDG",
+   "COM",
+   "STP",
+   "CPV"
+  ],
+  "Europe": [
+   "FRA",
+   "UKR",
+   "BLR",
+   "LTU",
+   "RUS",
+   "CZE",
+   "DEU",
+   "EST",
+   "LVA",
+   "NOR",
+   "SWE",
+   "FIN",
+   "LUX",
+   "BEL",
+   "MKD",
+   "ALB",
+   "KOS",
+   "ESP",
+   "DNK",
+   "ROU",
+   "HUN",
+   "SVK",
+   "POL",
+   "IRL",
+   "GBR",
+   "GRC",
+   "AUT",
+   "ITA",
+   "CHE",
+   "NLD",
+   "LIE",
+   "SRB",
+   "HRV",
+   "SVN",
+   "BGR",
+   "SMR",
+   "MCO",
+   "AND",
+   "MNE",
+   "BIH",
+   "PRT",
+   "MDA",
+   "GIB",
+   "VAT",
+   "ISL",
+   "MLT",
+   "JEY",
+   "GGY",
+   "IMN",
+   "ALD",
+   "FRO"
+  ],
+  "North America": [
+   "CRI",
+   "NIC",
+   "MAF",
+   "SXM",
+   "HTI",
+   "DOM",
+   "SLV",
+   "GTM",
+   "USG",
+   "CUB",
+   "HND",
+   "USA",
+   "CAN",
+   "MEX",
+   "BLZ",
+   "PAN",
+   "GRL",
+   "CUW",
+   "ABW",
+   "BHS",
+   "TCA",
+   "SPM",
+   "TTO",
+   "GRD",
+   "VCT",
+   "BRB",
+   "LCA",
+   "DMA",
+   "UMI",
+   "MSR",
+   "ATG",
+   "KNA",
+   "VIR",
+   "BLM",
+   "PRI",
+   "AIA",
+   "VGB",
+   "JAM",
+   "CYM",
+   "BMU",
+   "BJN",
+   "SER"
+  ],
+  "Oceania": [
+   "PNG",
+   "AUS",
+   "FJI",
+   "NZL",
+   "NCL",
+   "PCN",
+   "PYF",
+   "KIR",
+   "MHL",
+   "NFK",
+   "COK",
+   "TON",
+   "WLF",
+   "WSM",
+   "SLB",
+   "TUV",
+   "NRU",
+   "FSM",
+   "VUT",
+   "NIU",
+   "ASM",
+   "PLW",
+   "GUM",
+   "MNP",
+   "CSI",
+   "ATC"
+  ],
+  "Antarctica": [
+   "ATA"
+  ],
+  "Seven seas (open ocean)": [
+   "ATF",
+   "SYC",
+   "HMD",
+   "SHN",
+   "MUS",
+   "IOT",
+   "MDV",
+   "SGS",
+   "CLP"
+  ]
+ },
+ "scope_opciones": [
+  "world|Mundo",
+  "continent|Continentes y subregiones",
+  "country|Países y territorios",
+  "colombia|Colombia",
+  "department|Departamentos de Colombia"
+ ],
+ "selector_pais": [
+  "Afganistán",
+  "Akrotiri",
+  "Åland",
+  "Albania",
+  "Alemania",
+  "Andorra",
+  "Angola",
+  "Anguila",
+  "Antártida",
+  "Antigua y Barbuda",
+  "Arabia Saudita",
+  "Argelia",
+  "Argentina",
+  "Armenia",
+  "Aruba",
+  "Australia",
+  "Austria",
+  "Azerbaiyán",
+  "Bahamas",
+  "Baikonur",
+  "Bajo de Masinloc",
+  "Bajo Nuevo",
+  "Bangladés",
+  "Barbados",
+  "Baréin",
+  "Base Naval de la Bahía de Guantánamo",
+  "Bélgica",
+  "Belice",
+  "Benín",
+  "Bermudas",
+  "Bielorrusia",
+  "Bir Tawil",
+  "Birmania",
+  "Bolivia",
+  "Bosnia y Herzegovina",
+  "Botsuana",
+  "Brasil",
+  "Brunéi",
+  "Bulgaria",
+  "Burkina Faso",
+  "Burundi",
+  "Bután",
+  "Cabo Verde",
+  "Camboya",
+  "Camerún",
+  "Campo de hielo Patagónico Sur",
+  "Canadá",
+  "Catar",
+  "Chad",
+  "Chile",
+  "China",
+  "Chipre",
+  "Ciudad del Vaticano",
+  "Colombia",
+  "Comoras",
+  "Corea del Norte",
+  "Corea del Sur",
+  "Costa de Marfil",
+  "Costa Rica",
+  "Croacia",
+  "Cuba",
+  "Curazao",
+  "Dekelia",
+  "Dinamarca",
+  "Dominica",
+  "Ecuador",
+  "Egipto",
+  "El Salvador",
+  "Emiratos Árabes Unidos",
+  "Eritrea",
+  "Eslovaquia",
+  "Eslovenia",
+  "España",
+  "Estados Federados de Micronesia",
+  "Estados Unidos",
+  "Estonia",
+  "Etiopía",
+  "Filipinas",
+  "Finlandia",
+  "Fiyi",
+  "Francia",
+  "Gabón",
+  "Gambia",
+  "Georgia",
+  "Ghana",
+  "Gibraltar",
+  "Glaciar de Siachen",
+  "Granada",
+  "Grecia",
+  "Groenlandia",
+  "Guam",
+  "Guatemala",
+  "Guernsey",
+  "Guinea",
+  "Guinea Ecuatorial",
+  "Guinea-Bisáu",
+  "Guyana",
+  "Haití",
+  "Honduras",
+  "Hong Kong",
+  "Hungría",
+  "India",
+  "Indonesia",
+  "Irak",
+  "Irán",
+  "Irlanda",
+  "Isla Brasilera",
+  "Isla Clipperton",
+  "Isla de Man",
+  "Isla Norfolk",
+  "Isla Santa Elena",
+  "Isla Serranilla",
+  "Isla Wake",
+  "Islandia",
+  "Islas Ashmore y Cartier",
+  "Islas Caimán",
+  "Islas Cook",
+  "islas del mar del Coral",
+  "Islas Feroe",
+  "Islas Georgias del Sur y Sandwich del Sur",
+  "Islas Heard y McDonald",
+  "Islas Malvinas",
+  "Islas Marianas del Norte",
+  "Islas Marshall",
+  "Islas Pitcairn",
+  "Islas Salomón",
+  "Islas Turcas y Caicos",
+  "Islas ultramarinas de Estados Unidos",
+  "Islas Vírgenes Británicas",
+  "Islas Vírgenes de los Estados Unidos",
+  "Israel",
+  "Israel y Palestina (región)",
+  "Italia",
+  "Jamaica",
+  "Japón",
+  "Jersey",
+  "Jordania",
+  "Kazajistán",
+  "Kenia",
+  "Kirguistán",
+  "Kiribati",
+  "Kosovo",
+  "Kuwait",
+  "Laos",
+  "Lesoto",
+  "Letonia",
+  "Líbano",
+  "Liberia",
+  "Libia",
+  "Liechtenstein",
+  "Línea Verde",
+  "Lituania",
+  "Luxemburgo",
+  "Macao",
+  "Macedonia del Norte",
+  "Madagascar",
+  "Malasia",
+  "Malaui",
+  "Maldivas",
+  "Malí",
+  "Malta",
+  "Marruecos",
+  "Mauricio",
+  "Mauritania",
+  "México",
+  "Moldavia",
+  "Mónaco",
+  "Mongolia",
+  "Montenegro",
+  "Montserrat",
+  "Mozambique",
+  "Namibia",
+  "Nauru",
+  "Nepal",
+  "Nicaragua",
+  "Níger",
+  "Nigeria",
+  "Niue",
+  "Noruega",
+  "Nueva Caledonia",
+  "Nueva Zelanda",
+  "Omán",
+  "Países Bajos",
+  "Pakistán",
+  "Palaos",
+  "Palestina",
+  "Panamá",
+  "Papúa Nueva Guinea",
+  "Paraguay",
+  "Perú",
+  "Polinesia Francesa",
+  "Polonia",
+  "Portugal",
+  "Puerto Rico",
+  "Reino Unido",
+  "República Centroafricana",
+  "República Checa",
+  "República de China",
+  "República del Congo",
+  "República Democrática del Congo",
+  "República Dominicana",
+  "República Turca del Norte de Chipre",
+  "Ruanda",
+  "Rumania",
+  "Rusia",
+  "Sahara Occidental",
+  "Samoa",
+  "Samoa Estadounidense",
+  "San Bartolomé",
+  "San Cristóbal y Nieves",
+  "San Marino",
+  "San Martín",
+  "San Martín",
+  "San Pedro y Miquelón",
+  "San Vicente y las Granadinas",
+  "Santa Lucía",
+  "Santo Tomé y Príncipe",
+  "Senegal",
+  "Serbia",
+  "Seychelles",
+  "Sierra Leona",
+  "Singapur",
+  "Siria",
+  "Somalia",
+  "Somalilandia",
+  "Sri Lanka",
+  "Suazilandia",
+  "Sudáfrica",
+  "Sudán",
+  "Sudán del Sur",
+  "Suecia",
+  "Suiza",
+  "Surinam",
+  "Tailandia",
+  "Tanzania",
+  "Tayikistán",
+  "Territorio Británico del Océano Índico",
+  "Territorios Australianos del Océano Índico",
+  "Tierras Australes y Antárticas Francesas",
+  "Timor Oriental",
+  "Togo",
+  "Tonga",
+  "Trinidad y Tobago",
+  "Túnez",
+  "Turkmenistán",
+  "Turquía",
+  "Tuvalu",
+  "Ucrania",
+  "Uganda",
+  "Uruguay",
+  "Uzbekistán",
+  "Vanuatu",
+  "Venezuela",
+  "Vietnam",
+  "Wallis y Futuna",
+  "Yemen",
+  "Yibuti",
+  "Zambia",
+  "Zimbabue"
+ ],
+ "territorio_israel_palestina": {
+  "visible": true,
+  "modos": [
+   "standard|Estándar · Natural Earth",
+   "un|Estado de Palestina · referencia ONU",
+   "region|Palestina histórica · referencia geográfica aproximada"
+  ],
+  "nota": "Base política Natural Earth: Israel y Palestina diferenciados; no representa el control territorial en tiempo real.",
+  "fuentes": "Consultar aviso y fuentes"
+ },
+ "errores": []
+}
