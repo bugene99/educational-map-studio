@@ -1,0 +1,116 @@
+[
+  {
+    "ms": 14,
+    "color": "rgb(66, 91, 105)",
+    "backgroundColor": "rgb(221, 228, 232)",
+    "ratio": 5.571844719302819
+  },
+  {
+    "ms": 27,
+    "color": "rgb(87, 110, 122)",
+    "backgroundColor": "rgb(176, 190, 200)",
+    "ratio": 2.8201234167394404
+  },
+  {
+    "ms": 44,
+    "color": "rgb(131, 148, 157)",
+    "backgroundColor": "rgb(133, 154, 169)",
+    "ratio": 1.0754467389015536
+  },
+  {
+    "ms": 60,
+    "color": "rgb(175, 185, 191)",
+    "backgroundColor": "rgb(101, 127, 146)",
+    "ratio": 2.1011933555259774
+  },
+  {
+    "ms": 77,
+    "color": "rgb(206, 212, 216)",
+    "backgroundColor": "rgb(80, 110, 131)",
+    "ratio": 3.5990227131744494
+  },
+  {
+    "ms": 94,
+    "color": "rgb(227, 231, 233)",
+    "backgroundColor": "rgb(66, 98, 121)",
+    "ratio": 5.184062767765105
+  },
+  {
+    "ms": 111,
+    "color": "rgb(241, 243, 244)",
+    "backgroundColor": "rgb(58, 91, 115)",
+    "ratio": 6.4525807959823585
+  },
+  {
+    "ms": 127,
+    "color": "rgb(249, 250, 250)",
+    "backgroundColor": "rgb(53, 87, 112)",
+    "ratio": 7.306422015547555
+  },
+  {
+    "ms": 144,
+    "color": "rgb(254, 254, 254)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.692869676437191
+  },
+  {
+    "ms": 160,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 177,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 193,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 211,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 227,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 243,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 260,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 277,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 293,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  },
+  {
+    "ms": 310,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(52, 86, 111)",
+    "ratio": 7.758617702002274
+  }
+]
