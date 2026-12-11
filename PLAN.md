@@ -4,12 +4,12 @@ Estado: propuesta técnica derivada de las decisiones aprobadas y la auditoría 
 | Fase | Responsable principal | Entrega y criterio de salida |
 | --- | --- | --- |
 | 0. Gobernanza | ChatGPT | Reglas, decisiones y plan revisados y aprobados en PR; conservar referencia al original. |
-| 1. Línea base y fuentes | Codex (pruebas), ChatGPT (fuentes), Claude (revisión) | Inventario de todas las funciones y capturas de referencia; pruebas reproducibles de carga, selección y exportación. Registro de licencias, fuentes y casos territoriales. No editar index.html en esta fase. |
+| 1. Línea base y fuentes | Codex (pruebas), ChatGPT (fuentes), Claude (revisión) | Inventario de todas las funciones y capturas de referencia; pruebas reproducibles de carga, selección y exportación. Registro de licencias, fuentes, compatibilidad con AGPL y casos territoriales. No editar index.html en esta fase. |
 | 2. Arquitectura y datos | Claude | Separación incremental de HTML, CSS, JS y datos; scripts reproducibles; carga por región, eliminación de duplicados verificada y niveles de detalle según escala. Todas las pruebas de regresión pasan; Codex revisa. |
 | 3. Interfaz bilingüe | Codex | Rediseño responsive, traducciones completas ES/EN, teclado, foco, contraste, títulos y nombres correctos; no pérdida funcional. Claude revisa. |
 | 4. Cartografía y exportación | Claude y Codex en tareas separadas | Criterio ONU y alternativas con fuentes aprobadas; escala contextual; créditos obligatorios, SVG de región y PDF vectorial si resulta viable; pruebas de papel, 300/600 DPI, móvil y escritorio. |
-| 5. Prepublicación | ChatGPT coordina, ambos agentes verifican | Licencias y créditos completos, revisión de seguridad, accesibilidad, rendimiento y contenido, artefacto público sin documentación privada. |
-| 6. Lanzamiento | Nicolás aprueba; agente designado ejecuta | GitHub Pages según plan confirmado; HTTPS, rutas correctas, prueba pública, registro de versión y reversión. No desplegar sin aprobación. |
+| 5. Prepublicación | ChatGPT coordina, ambos agentes verifican | Licencias y créditos completos; auditoría del historial, secretos y derechos de redistribución; revisión de seguridad, accesibilidad, rendimiento y contenido. Código fuente correspondiente accesible y avisos AGPL; sitio sin documentación sensible. |
+| 6. Lanzamiento | Nicolás aprueba; agente designado ejecuta | Tras aprobación expresa, convertir el repositorio en público (o proponer otro repositorio limpio si el historial no es publicable) y configurar GitHub Pages gratuito; HTTPS, rutas correctas, prueba pública, registro de versión y reversión. No cambiar visibilidad ni desplegar sin aprobación. |
 
 ## Metas técnicas propuestas, no garantías
 - Descarga inicial comprimida menor o igual a 3 MB (medir por separado carga de datos bajo demanda y total).
@@ -30,4 +30,4 @@ Estado: propuesta técnica derivada de las decisiones aprobadas y la auditoría 
 Proponer separación incremental de datos y código, con dependencias, estimación de reducción, fuentes y comprobación de geometrías. No empezar refactor hasta tener pruebas y autorización. Codex revisa.
 
 ## Puerta de publicación
-Todos los recursos autorizados; atribución visible en formatos pertinentes; política territorial documentada; funciones originales preservadas; aprobaciones y pruebas registradas; modalidad Pages confirmada. La URL prevista, no activa, es https://bugene99.github.io/educational-map-studio/.
+Todos los recursos e historial autorizados para exposición pública; código fuente correspondiente y avisos AGPL disponibles; atribución visible en formatos pertinentes; política territorial documentada; funciones originales preservadas; aprobaciones y pruebas registradas; publicación pública autorizada y modalidad Pages confirmada. La URL prevista, no activa, es https://bugene99.github.io/educational-map-studio/.
