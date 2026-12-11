@@ -1,0 +1,16 @@
+[['tab-area', 'Lugar'], ['tab-style', 'Diseño'], ['tab-layers', 'Capas'], ['tab-water-section', 'Ríos'], ['tab-export-section', 'Guardar']]
+regiones OK
+estilos_hidrografia OK
+territorio OK
+import_departamentos OK
+exportaciones OK
+accesibilidad OK
+responsive_320 OK
+responsive_360 OK
+responsive_390 OK
+responsive_768 OK
+responsive_780 OK
+responsive_781 OK
+responsive_1024 OK
+responsive_1440 OK
+browser_errors OK

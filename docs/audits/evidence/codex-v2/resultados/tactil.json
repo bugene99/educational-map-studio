@@ -1,0 +1,128 @@
+{
+  "locked_stays": true,
+  "locked_events": [
+    [
+      "pointerdown",
+      "touch",
+      0,
+      true,
+      195,
+      287.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      207,
+      297.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      225,
+      297.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      245,
+      297.03125
+    ],
+    [
+      "pointerup",
+      "touch",
+      0,
+      true,
+      245,
+      297.03125
+    ],
+    [
+      "lostpointercapture",
+      "touch",
+      0,
+      true,
+      245,
+      297.03125
+    ]
+  ],
+  "lock_attr": "false",
+  "touch_action": "none",
+  "unlocked_events": [
+    [
+      "pointerdown",
+      "touch",
+      0,
+      true,
+      195,
+      287.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      207,
+      297.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      225,
+      297.03125
+    ],
+    [
+      "pointermove",
+      "touch",
+      -1,
+      true,
+      245,
+      297.03125
+    ],
+    [
+      "pointerup",
+      "touch",
+      0,
+      true,
+      245,
+      297.03125
+    ],
+    [
+      "lostpointercapture",
+      "touch",
+      0,
+      true,
+      245,
+      297.03125
+    ]
+  ],
+  "after": [
+    "250 125 1500 750",
+    "43.95604395604394 83.5635359116022 1500 750"
+  ],
+  "unlocked_moves": true,
+  "preview_visible": true,
+  "axe_preview": {
+    "violations": [],
+    "incomplete": [],
+    "passed": 17
+  },
+  "focus_after_close": "quickPreview",
+  "axe_narrow_export": {
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ],
+    "passed": 28
+  },
+  "png_access": [
+    false,
+    true
+  ]
+}

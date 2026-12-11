@@ -1,0 +1,61 @@
+{
+  "4": [
+    {
+      "responseEnd": 10181,
+      "domInteractive": 12031,
+      "domContentLoadedEventEnd": 12035,
+      "loadEventEnd": 12120,
+      "transferSize": 12482753,
+      "encodedBodySize": 12482453,
+      "decodedBodySize": 36099407,
+      "first-paint": 212,
+      "first-contentful-paint": 292,
+      "JSHeapUsedSize": 31.35,
+      "JSHeapTotalSize": 47.21,
+      "playwright_ms": 12281,
+      "colombia_ms": 443,
+      "resource": [
+        "http://127.0.0.1:3012/favicon.ico"
+      ],
+      "Nodes": 1882
+    },
+    {
+      "responseEnd": 10233,
+      "domInteractive": 11990,
+      "domContentLoadedEventEnd": 11990,
+      "loadEventEnd": 12085,
+      "transferSize": 12482753,
+      "encodedBodySize": 12482453,
+      "decodedBodySize": 36099407,
+      "first-paint": 320,
+      "first-contentful-paint": 320,
+      "JSHeapUsedSize": 32.6,
+      "JSHeapTotalSize": 46.96,
+      "playwright_ms": 12256,
+      "colombia_ms": 602,
+      "resource": [
+        "http://127.0.0.1:3012/favicon.ico"
+      ],
+      "Nodes": 1882
+    },
+    {
+      "responseEnd": 10356,
+      "domInteractive": 12243,
+      "domContentLoadedEventEnd": 12244,
+      "loadEventEnd": 12327,
+      "transferSize": 12482753,
+      "encodedBodySize": 12482453,
+      "decodedBodySize": 36099407,
+      "first-paint": 292,
+      "first-contentful-paint": 292,
+      "JSHeapUsedSize": 35.76,
+      "JSHeapTotalSize": 52.11,
+      "playwright_ms": 12493,
+      "colombia_ms": 474,
+      "resource": [
+        "http://127.0.0.1:3012/favicon.ico"
+      ],
+      "Nodes": 1882
+    }
+  ]
+}

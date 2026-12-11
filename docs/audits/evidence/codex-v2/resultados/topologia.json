@@ -1,0 +1,7 @@
+{
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "units": 33,
+  "invalid": [],
+  "valid": 33,
+  "overlap_at_least_0_01_km2": []
+}

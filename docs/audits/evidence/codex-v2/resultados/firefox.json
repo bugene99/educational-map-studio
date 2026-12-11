@@ -1,0 +1,26 @@
+{
+  "session": "153.9.0",
+  "navigation": {
+    "url": "http://127.0.0.1:3012/educational-map-studio/"
+  },
+  "world_view": {
+    "text": "Mundo · 100%",
+    "view": "0 0 2000 1000"
+  },
+  "colombia": {
+    "label": "Colombia · 100%",
+    "zoom": true,
+    "reset": true
+  },
+  "narrow": {
+    "width": 390,
+    "scrollWidth": 390,
+    "mapWidth": 270.5333251953125
+  },
+  "preview": {
+    "open": true,
+    "width": 2314,
+    "height": 2314
+  },
+  "errors": []
+}

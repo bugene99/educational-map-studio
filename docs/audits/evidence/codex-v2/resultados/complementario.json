@@ -1,0 +1,526 @@
+{
+  "estilos_hidrografia": {
+    "blue": "#b2d9ee",
+    "political": "#ffffff",
+    "physical": "#c6e5f3",
+    "mono": "#ffffff",
+    "decorations": [
+      "Mapa & relieve <Colombia>",
+      "0",
+      "500 km",
+      "Aprox. en el centro del mapa",
+      "1 : 13.542.160",
+      "N",
+      "E",
+      "S",
+      "O"
+    ],
+    "guide": "1.2",
+    "hydro_tabs": [
+      [
+        "all",
+        "Todos los ríos"
+      ],
+      [
+        "one",
+        "Un río"
+      ],
+      [
+        "highlight",
+        "Resaltar un río"
+      ]
+    ],
+    "catalog": [
+      "Río Bogotá · WaterwayMap / OpenStreetMap · 4 trazados lineales. Se muestra la parte visible.",
+      4
+    ],
+    "repr_school": [
+      "Trazado lineal generalizado de Natural Earth (1:10.000.000). Puede contener pequeñas discontinuidades de origen; no es un levantamiento local.",
+      2
+    ],
+    "repr_detail": [
+      "2 registro(s) con geometría real. Se muestra la parte visible en el mapa.",
+      2
+    ],
+    "valid": "Capa local: 1 registros de líneas y 0 registros de agua superficial. Disponible durante esta sesión.",
+    "invalid_type": "Error: Se necesita un GeoJSON FeatureCollection en WGS 84.",
+    "previous_retained": 1,
+    "invalid_wgs84_local": "Capa local: 1 registros de líneas y 0 registros de agua superficial. Disponible durante esta sesión.",
+    "imported_out_of_range_paths": 1,
+    "clear": 0
+  },
+  "complementario": {
+    "initial_colombia_paper": "El mapa cabe y quedará centrado.",
+    "open_quick_preview": true,
+    "world_projection": [
+      [
+        10,
+        0,
+        1000,
+        500
+      ],
+      [
+        -74.07,
+        4.71,
+        549.3420054174617,
+        471.382043506
+      ],
+      [
+        -81.7,
+        12.58,
+        511.29463722169606,
+        423.563917518
+      ],
+      [
+        160,
+        60,
+        1642.947003325,
+        140.04599631000002
+      ],
+      [
+        -170,
+        -25,
+        59.97383371000001,
+        651.90000117
+      ],
+      [
+        179,
+        0,
+        1907.0710502489999,
+        500
+      ],
+      [
+        -179,
+        0,
+        1917.805618891,
+        500
+      ],
+      [
+        100,
+        80,
+        1300.122428716,
+        39.69399154000001
+      ]
+    ],
+    "scope_selected": {
+      "Rusia": {
+        "name": "Rusia",
+        "box": [
+          274.0636,
+          32.3746,
+          1729.404,
+          249.8656
+        ],
+        "view": [
+          150.35966599999995,
+          -284.566967,
+          1702.748268,
+          851.374134
+        ],
+        "title": "Mapa de Rusia",
+        "projection": false
+      },
+      "Estados Unidos": {
+        "name": "Estados Unidos",
+        "box": [
+          70.4344,
+          79.5894,
+          1929.4,
+          385.1266
+        ],
+        "view": [
+          -87.57767599999988,
+          -311.389438,
+          2174.989752,
+          1087.494876
+        ],
+        "title": "Mapa de Estados Unidos",
+        "projection": false
+      },
+      "Fiyi": {
+        "name": "Fiyi",
+        "box": [
+          1865.1483,
+          575.7998,
+          1908.621,
+          631.9169
+        ],
+        "view": [
+          1861.4531204999998,
+          569.9496439999999,
+          50.863059000000035,
+          67.81741200000005
+        ],
+        "title": "Mapa de Fiyi",
+        "projection": false
+      },
+      "Nueva Zelanda": {
+        "name": "Nueva Zelanda",
+        "box": [
+          1721.8008,
+          551.9086,
+          1955.8248,
+          817.8214
+        ],
+        "view": [
+          1683.2538120000002,
+          529.306012,
+          311.11797600000006,
+          311.11797600000006
+        ],
+        "title": "Mapa de Nueva Zelanda",
+        "projection": false
+      },
+      "Francia": {
+        "name": "Francia",
+        "box": [
+          619.1824,
+          190.9989,
+          1241.2529,
+          629.849
+        ],
+        "view": [
+          566.3064075000001,
+          137.490518125,
+          727.8224849999999,
+          545.86686375
+        ],
+        "title": "Mapa de Francia",
+        "projection": false
+      },
+      "Colombia": {
+        "name": "Colombia",
+        "box": [
+          502.390970640321,
+          427.3160061491461,
+          584.2761900717124,
+          525.4956352546826
+        ],
+        "view": [
+          464.24314841186685,
+          402.352871003352,
+          132.78989324797865,
+          132.78989324797865
+        ],
+        "title": "Mapa de Colombia",
+        "projection": true
+      },
+      "Palestina": {
+        "name": "Palestina",
+        "box": [
+          1124.1536,
+          302.2667,
+          1130.9211,
+          310.3571
+        ],
+        "view": [
+          1122.804466,
+          301.579016,
+          9.465767999999986,
+          9.465767999999986
+        ],
+        "title": "Mapa de Palestina",
+        "projection": false
+      }
+    },
+    "departments_bad_anchor": [
+      [
+        "AMAZONAS",
+        true
+      ],
+      [
+        "ANTIOQUIA",
+        true
+      ],
+      [
+        "ARAUCA",
+        true
+      ],
+      [
+        "ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",
+        true
+      ],
+      [
+        "ATLÁNTICO",
+        true
+      ],
+      [
+        "BOGOTÁ, D.C.",
+        true
+      ],
+      [
+        "BOLÍVAR",
+        true
+      ],
+      [
+        "BOYACÁ",
+        true
+      ],
+      [
+        "CALDAS",
+        true
+      ],
+      [
+        "CAQUETÁ",
+        true
+      ],
+      [
+        "CASANARE",
+        true
+      ],
+      [
+        "CAUCA",
+        true
+      ],
+      [
+        "CESAR",
+        true
+      ],
+      [
+        "CHOCÓ",
+        true
+      ],
+      [
+        "CÓRDOBA",
+        true
+      ],
+      [
+        "CUNDINAMARCA",
+        true
+      ],
+      [
+        "GUAINÍA",
+        true
+      ],
+      [
+        "GUAVIARE",
+        true
+      ],
+      [
+        "HUILA",
+        true
+      ],
+      [
+        "LA GUAJIRA",
+        true
+      ],
+      [
+        "MAGDALENA",
+        true
+      ],
+      [
+        "META",
+        true
+      ],
+      [
+        "NARIÑO",
+        true
+      ],
+      [
+        "NORTE DE SANTANDER",
+        true
+      ],
+      [
+        "PUTUMAYO",
+        true
+      ],
+      [
+        "QUINDÍO",
+        true
+      ],
+      [
+        "RISARALDA",
+        true
+      ],
+      [
+        "SANTANDER",
+        true
+      ],
+      [
+        "SUCRE",
+        true
+      ],
+      [
+        "TOLIMA",
+        true
+      ],
+      [
+        "VALLE DEL CAUCA",
+        true
+      ],
+      [
+        "VAUPÉS",
+        true
+      ],
+      [
+        "VICHADA",
+        true
+      ]
+    ],
+    "inset_before": [
+      "Providencia",
+      "y Santa Catalina",
+      "Ampliación · escala propia",
+      "San Andrés",
+      "Ampliación · escala propia"
+    ],
+    "inset_after": [],
+    "scale_base": [
+      "0",
+      "500 km",
+      "Aprox. en el centro del mapa",
+      "1 : 13.542.160"
+    ],
+    "scale_zoom": [
+      "0",
+      "200 km",
+      "Aprox. en el centro del mapa",
+      "1 : 10.156.620"
+    ],
+    "title_width": [
+      98.98580932617188,
+      61.94648361206055,
+      99.592419935984
+    ],
+    "labels_sizes": {
+      "0.8": [
+        "Amazonas",
+        "Caquetá",
+        "Vichada",
+        "Meta",
+        "Guainía",
+        "Antioquia",
+        "Vaupés",
+        "Bolívar",
+        "Chocó",
+        "Guaviare",
+        "Putumayo",
+        "Casanare",
+        "Boyacá",
+        "Cauca",
+        "La Guajira",
+        "Nariño",
+        "Huila",
+        "Santander",
+        "Tolima",
+        "Cundinamarca",
+        "Norte de Santander",
+        "Córdoba",
+        "Magdalena",
+        "Arauca",
+        "Sucre",
+        "Caldas",
+        "Atlántico"
+      ],
+      "1": [
+        "Amazonas",
+        "Caquetá",
+        "Vichada",
+        "Meta",
+        "Guainía",
+        "Antioquia",
+        "Vaupés",
+        "Bolívar",
+        "Chocó",
+        "Guaviare",
+        "Putumayo",
+        "Casanare",
+        "Cauca",
+        "La Guajira",
+        "Nariño",
+        "Huila",
+        "Santander",
+        "Tolima",
+        "Cundinamarca",
+        "Norte de Santander",
+        "Córdoba",
+        "Magdalena",
+        "Arauca",
+        "Caldas"
+      ],
+      "1.25": [
+        "Amazonas",
+        "Caquetá",
+        "Vichada",
+        "Meta",
+        "Guainía",
+        "Antioquia",
+        "Vaupés",
+        "Bolívar",
+        "Chocó",
+        "Guaviare",
+        "Casanare",
+        "Cauca",
+        "La Guajira",
+        "Huila",
+        "Santander",
+        "Tolima",
+        "Norte de Santander",
+        "Magdalena",
+        "Arauca",
+        "Caldas"
+      ]
+    },
+    "labels_full": [
+      "Amazonas",
+      "Caquetá",
+      "Vichada",
+      "Meta",
+      "Guainía",
+      "Antioquia",
+      "Vaupés",
+      "Bolívar",
+      "Guaviare",
+      "Boyacá",
+      "Cauca",
+      "La Guajira",
+      "Tolima",
+      "Magdalena",
+      "Caldas"
+    ],
+    "design_options": {
+      "languages": [
+        [
+          "HTML",
+          "es"
+        ]
+      ],
+      "external": [],
+      "openTargets": [
+        [
+          "noopener",
+          "raw.githubusercontent.com"
+        ],
+        [
+          "noopener",
+          "waterwaymap.org"
+        ],
+        [
+          "noopener",
+          "www.openstreetmap.org"
+        ],
+        [
+          "noopener",
+          "www.un.org"
+        ],
+        [
+          "noopener",
+          "es.wikipedia.org"
+        ],
+        [
+          "noopener",
+          "elordenmundial.com"
+        ],
+        [
+          "noopener",
+          "www.aljazeera.com"
+        ]
+      ],
+      "status": "<p id=\"status\" class=\"status\" role=\"status\" aria-live=\"polite\"></p>"
+    }
+  },
+  "errores_navegador": {
+    "hidro": [],
+    "geo-extra": []
+  }
+}
