@@ -1,0 +1,56 @@
+{
+  "diferencias_frente_a_la_primera": {
+    "M1-inversa-robinson": {},
+    "M2-rueda-desactivada": {},
+    "M3-png-rapido-roto": {},
+    "M4-margen-impresion": {
+      "test_exports::test_native_print_single_page[3-4-A4]": "failure"
+    },
+    "M5-cita-freire": {
+      "test_interface::test_load_and_signature": "failure"
+    },
+    "ejecucion-1": {},
+    "ejecucion-2": {},
+    "rendimiento": {
+      "test_performance::test_cold_load_and_export_budget[cpu-x4]": "passed",
+      "test_performance::test_cold_load_and_export_budget[escritorio]": "passed",
+      "test_performance::test_cold_load_and_export_budget[movil-10mbps]": "passed",
+      "test_performance::test_large_synthetic_import_blocking_budget": "passed"
+    }
+  },
+  "resumen": {
+    "M1-inversa-robinson": {
+      "passed": 84,
+      "xfail": 21
+    },
+    "M2-rueda-desactivada": {
+      "passed": 84,
+      "xfail": 21
+    },
+    "M3-png-rapido-roto": {
+      "passed": 84,
+      "xfail": 21
+    },
+    "M4-margen-impresion": {
+      "failure": 1,
+      "passed": 84,
+      "xfail": 20
+    },
+    "M5-cita-freire": {
+      "failure": 1,
+      "passed": 83,
+      "xfail": 21
+    },
+    "ejecucion-1": {
+      "passed": 84,
+      "xfail": 21
+    },
+    "ejecucion-2": {
+      "passed": 84,
+      "xfail": 21
+    },
+    "rendimiento": {
+      "passed": 4
+    }
+  }
+}
