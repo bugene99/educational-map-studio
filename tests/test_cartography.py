@@ -167,7 +167,11 @@ def svg_baselines(request):
     reference = Path(__file__).with_name("svg-baseline.json")
     target = request.config.getoption("--record-svg")
     if target is None:
-        yield json.loads(reference.read_text())["states"], False
+        states = json.loads(reference.read_text())["states"]
+        if not request.config.getoption("--baseline-v2"):
+            updated = reference.with_name("svg-after-cnmh.json")
+            states.update(json.loads(updated.read_text()))
+        yield states, False
         return
 
     if target.resolve().is_relative_to(reference.parents[1]):

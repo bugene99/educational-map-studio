@@ -1,0 +1,28 @@
+{
+  "sha256_index": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
+  "chromium": "158.0.8127.88",
+  "simbolos_globales": {
+    "project": "function",
+    "svgBlob": "function",
+    "printLayout": "function",
+    "exportView": "function",
+    "countries": "object",
+    "embeddedDepartments": "object",
+    "embeddedNational": "object",
+    "inverseAt": "no accesible",
+    "kmPerUnit": "no accesible"
+  },
+  "escala_mundo": "05.000 kmAprox. en el centro del mapa1 : 159.910.371",
+  "escala_japon": "0500 kmAprox. en el centro del mapa1 : 13.998.387",
+  "bloqueo_inicial": "false",
+  "rueda": {
+    "antes": "1571.1966380000001 212.9515035 201.19772399999994 150.89829299999997",
+    "despues": "1586.2864673000001 224.26887547500002 171.01806539999995 128.26354904999997",
+    "factor": 0.85
+  },
+  "svg_paths_japon": {
+    "bytes": 7976545,
+    "paths": 3
+  },
+  "errores_consola": []
+}
