@@ -215,3 +215,31 @@ def test_native_print_exact_restores_editor_view(page):
     assert printed["view"] == pytest.approx(initial)
     assert printed["size"] == pytest.approx((12, 16))
     assert view_box(page) == pytest.approx(zoomed)
+
+
+def test_native_print_exact_width_near_limit_matches_panel(page):
+    # El panel y la impresión comparten el mismo cálculo, créditos incluidos (A4 horizontal, 3:4).
+    select_region(page, "colombia")
+    page.locator("#aspect").select_option("0.75")
+    paper_options(page, "a4", "landscape", 300, ratio=0.75)
+    page.locator("#sizeMode").select_option("exact")
+    width = page.locator("#widthCm")
+    width.fill("14.2")
+    status, propose = page.locator("#printValidation"), page.locator("#fitPrint")
+    expect(status).to_contain_text("Ancho máximo para imprimir")
+    expect(propose).to_be_visible()
+    maximum = page.evaluate("() => Math.floor(printLimit(printLayout()) * 100) / 100")
+    assert 13 < maximum < 14.2
+    assert width.input_value() == "14.2"  # solo se propone; no se modifica
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
+        assert len(pdf) == 1 and "no caben" in pdf[0].get_text()
+    propose.click()
+    assert float(width.input_value()) == maximum
+    expect(status).to_contain_text("El mapa cabe")
+    expect(propose).to_be_hidden()
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
+        assert len(pdf) == 1 and "no caben" not in pdf[0].get_text() and "Natural Earth" in pdf[0].get_text()
+    # Las descargas digitales no dependen de la banda de créditos del navegador.
+    width.fill("14.2")
+    expect(page.locator("#pdfDirect")).to_be_enabled()
+    expect(page.locator("#svg")).to_be_enabled()
