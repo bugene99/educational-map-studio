@@ -28,12 +28,12 @@ Las versiones de Python y de sus paquetes de prueba se documentan en [resultados
 
 `run.sh` comprueba que las dependencias se importan con el `python` activo (o `EMS_PYTHON`) y falla con un mensaje claro si no. La suite se elige con `EMS_SUITE=functional|performance|all`; no pases `-m` ni `-n`. **No se admite ejecución en paralelo** (`pytest-xdist`): las pruebas comparten navegador y servidor por sesión. Cada prueba escribe en su propio subdirectorio de la raíz temporal externa (fixture `workdir`), de modo que no colisionan los nombres.
 
-Para verificar que se está ejecutando el **HTML original** de v2.0, añade `--baseline-v2`. Esa opción comprueba el SHA-256 antes de abrir el navegador. En revisiones de desarrollo se omite la opción para probar el checkout actual contra los mismos contratos. Puedes pasar opciones de pytest como `-k svg_reference` o `--junitxml=/tmp/ems.xml`.
+Por defecto se comprueba el HTML actual con la cobertura de diez ríos y Detallada desactivada. `--baseline-v2` está reservado a copias históricas que ya estén disponibles y autorizadas. Comprueba el SHA-256 del HTML original y selecciona los contratos y las huellas históricas. Puedes pasar opciones de pytest como `-k svg_reference` o `--junitxml=/tmp/ems.xml`.
 
 Ejecuta rendimiento por separado, sin otras cargas concurrentes:
 
 ```sh
-EMS_SUITE=performance ./tests/run.sh --baseline-v2 -s
+EMS_SUITE=performance ./tests/run.sh -s
 ```
 
 Un servidor local (`tests/appserver.py`) sirve el checkout bajo `/educational-map-studio/` y comprime con gzip **todo el texto** (HTML, CSS, JS, JSON, GeoJSON, TopoJSON, SVG y `text/*`), con `Vary: Accept-Encoding`, como GitHub Pages; las imágenes ráster no se recomprimen. `test_server.py` lo prueba en un directorio temporal aislado. Así los datos de T3 en `data/*.json` se medirán comprimidos.
@@ -52,13 +52,13 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 
 ## Huellas SVG y diagnóstico por capa
 
-`svg-baseline.json` guarda, por escenario, la huella total (`states`) y un resumen semántico por capa sin geometrías (`layers`: grupo, número de `path`, vértices, bbox redondeado, textos y atributos de estilo). Si una huella cambia, el fallo nombra las capas afectadas. Hay **20 estados distintos** (comprueba `test_svg_reference_states_are_distinct`). `estilo-mono` se sustituyó por `colombia-azul` porque era idéntico a `mundo`; las otras 19 huellas no cambiaron. Para regenerar con justificación: `./tests/run.sh -k serialized_svg_reference --record-svg /tmp/huellas.json` y copiar el resultado a `svg-baseline.json`, explicando cada diferencia.
+[`svg-baseline.json`](svg-baseline.json) conserva las 20 huellas históricas y sus resúmenes por capa. El perfil actual carga además [`svg-after-cnmh.json`](svg-after-cnmh.json), que reemplaza la huella (`states`) y el resumen (`layers`) de cinco escenarios tras el retiro aprobado. Los otros 15, incluido `colombia-azul`, siguen usando sus huellas históricas. Si una huella cambia, el fallo muestra las capas afectadas. Los resúmenes contienen recuentos, bbox redondeados y atributos de estilo, sin trazados SVG.
 
 ## Cobertura y resultados esperados
 
 | Grupo de la revisión | Aserción o evidencia mantenida |
 | --- | --- |
-| Inventario funcional y consola | Estado inicial y firma, cinco ámbitos geográficos, búsqueda, estilos, capas, catálogo y variantes de ríos, zoom mediante botones, arrastre con ratón y toque, centrado, vista ampliada y diálogos. Se registran errores JS, errores de consola e intentos de red a terceros en los recorridos. |
+| Inventario funcional y consola | Estado inicial y firma, cinco ámbitos geográficos, búsqueda, estilos, capas, catálogo de diez ríos, aviso ES/EN, modo Escolar, zoom mediante botones, arrastre con ratón y toque, centrado, vista ampliada y diálogos. Se registran errores JS, errores de consola e intentos de red a terceros en los recorridos. |
 | Referencia cartográfica | Tamaño y SHA-256 de la salida de `svgBlob` en 20 estados, incluidos continentes, países, Colombia, departamentos, variantes territoriales y estilos. Hash del SVG en lugar de capturas con datos sin permiso confirmado. |
 | Proyecciones | PROJ como referencia de Robinson con meridiano 10° E y EPSG:9377. Se incluyen polos, corte e interpolación. El ángulo de la rosa y la escala visible ejercitan la inversa y sus consumidores. |
 | Exportaciones | 20 casos de Carta, Oficio, Legal, A4 y personalizado, en ambas orientaciones a 300/600 DPI, más 4:3 y 3:4 en A4 y un tamaño `exact` válido. Se activan los tres botones de exportación y se verifican página, medidas, imagen, centrado, márgenes, dimensiones en píxeles, pHYs, `viewBox` y rutas SVG. La vista previa y los encuadres íntegro y manual tienen casos independientes. |
@@ -84,14 +84,13 @@ El arnés ejecuta solo Chromium. Firefox y WebKit (y la opción `--browser` con 
 
 ### Revisar un cambio de huellas
 
-Un cambio de huella señala una diferencia en el SVG exportado. Investiga el estado afectado y contrasta las salidas en privado. Para un cambio deliberado y aprobado, genera las huellas candidatas fuera del repo y revisa su diff antes de sustituir el JSON:
+Un cambio de huella señala una diferencia en el SVG exportado. Investiga el estado afectado y contrasta las salidas en privado. Para un cambio deliberado y aprobado, genera las huellas candidatas fuera del repo:
 
 ```sh
 ./tests/run.sh -k test_serialized_svg_reference --record-svg /tmp/ems-svg-candidate.json
-diff -u tests/svg-baseline.json /tmp/ems-svg-candidate.json
 ```
 
-El registro contiene únicamente bytes y SHA-256 por estado. No uses la regeneración para convertir una diferencia inexplicada en una referencia aprobada. Para PNG y PDF se comparan propiedades semánticas, ya que fecha, codificación u otros metadatos pueden variar.
+Compara las parejas de huellas y resúmenes candidatas con la referencia efectiva del perfil actual. Incorpora únicamente cambios justificados a `svg-after-cnmh.json` y conserva el archivo histórico. El registro contiene tamaños, hashes y resúmenes por capa. Una diferencia inexplicada requiere investigación. Para PNG y PDF se comparan propiedades semánticas, ya que fecha, codificación u otros metadatos pueden variar.
 
 ## Limitaciones
 

@@ -116,3 +116,27 @@ Importación sintética de 19.998.261 bytes: intervalo máximo entre fotogramas 
 - SVG pasó la comprobación de atribución. PNG y PDF dieron XFAIL independientes en los metadatos o texto. Los píxeles RGBA del PNG rápido coincidieron con los de la descarga del panel con el estilo físico.
 - Las ejecuciones dirigidas de M1–M5 identificaron la aserción prevista, con M4 detectada en las diez combinaciones. Con `PYTEST_ADDOPTS=--ems-invalid-option`, pytest devolvió 4 y el comprobador devolvió 1, con cinco errores de ejecución y cero detecciones. Una comprobación sintética confirmó que un fallo de cierre invalida incluso una aserción objetivo detectada.
 - Una prueba de servidor pasó con `EMS_CHROMIUM` apuntando a una ruta inexistente, confirmando que una sesión sin pruebas de navegador prescinde de arrancar Chromium. El perfil de escritorio de rendimiento aprobó con una muestra en una ejecución separada.
+
+## Integración con main tras retirar el CNMH
+
+Base integrada: `ffd44de`. HTML actual: blob `d0d226f7747a184975355befc026a7b301dbcfff`. El archivo histórico de huellas conserva sus bytes. El suplemento actual usa las cinco huellas verificadas del PR #22 y añade sus resúmenes por capa sin guardar SVG ni trazados.
+
+### Impresión nativa
+
+Reproducción en Chromium 156.0.8078.79 con el HTML actual, mapa del mundo y viewport 1440 × 900:
+
+```sh
+./tests/run.sh 'test_exports.py::test_native_print_single_page[4-3-A4]' \
+  'test_exports.py::test_native_print_single_page[1-1-Letter]'
+```
+
+`page.pdf(format=paper, print_background=True)` produce dos hojas del formato solicitado en ambas configuraciones. A 100 DPI, MuPDF y Poppler registraron cero píxeles por debajo del nivel gris 200 en ambas hojas. Carta 2:1, con la misma configuración, dio una hoja con el mapa visible. En el mismo Chromium, limitar solo el ancho de `.mapframe` durante la impresión a 233,333 mm para A4 4:3 y 175 mm para Carta 1:1 produjo una hoja con contenido visible en los dos rasterizadores. La alteración se hizo en memoria, solo como diagnóstico.
+
+La evidencia atribuye el defecto al diseño CSS de impresión de la aplicación en Chromium, que ensancha `.mapframe` al 100 % en impresión y provoca desbordamiento en esas proporciones. Con márgenes de 8 mm, ocupar todo el ancho exige unos 211 mm de alto en A4 4:3 frente a 194 mm disponibles, y 263 mm en Carta 1:1 frente a 200 mm disponibles. Como corrección posterior, ajustar la caja del mapa al menor límite de ancho y de alto imprimibles, respetando la relación de aspecto y los márgenes. Validar de nuevo Carta, A4 y Colombia. Los dos fallos de contenido siguen siendo ordinarios. La marca estricta H-04 sigue cubriendo solo la paginación cuando se verifican papel y contenido.
+
+### Resultados sobre el árbol integrado
+
+Python 3.12.14, pytest 9.0.2, Playwright 1.62.0, Chromium 156.0.8078.79 y axe-core 4.10.3.
+
+- `./tests/run.sh`: **121 aprobadas, 21 XFAIL estrictos y 2 fallos ordinarios de impresión**, con 4 casos de rendimiento deseleccionados. Las 20 huellas y la prueba del catálogo pasaron.
+- `python tests/mutation_check.py`: **5/5 detectadas**, con M4 detectada en las diez combinaciones de impresión. El comprobador terminó con código 0.

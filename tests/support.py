@@ -112,6 +112,10 @@ _INTERNALS_JS = {
     }""",
     "country_names": "codes => codes.map(code => (countries.find(c => c.code === code) || {}).name || null)",
     "print_points_per_unit": "() => printLayout().w / exportView().w / 2.54 * 72",
+    "svg_description": """async () => {
+        const text = await svgBlob('19cm', '19cm').text();
+        return new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('desc').textContent;
+    }""",
     "svg": """async ([width, height]) => {
         const svg = svgBlob(width, height);
         const text = await svg.text();
@@ -182,6 +186,9 @@ class Internals:
 
     def print_points_per_unit(self):
         return self.page.evaluate(_INTERNALS_JS["print_points_per_unit"])
+
+    def svg_description(self):
+        return self.page.evaluate(_INTERNALS_JS["svg_description"])
 
     def svg(self, width="19cm", height="19cm"):
         """Huella total del SVG serializado y resumen semántico por capa, sin geometrías."""

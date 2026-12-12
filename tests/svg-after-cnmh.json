@@ -1,0 +1,386 @@
+{
+  "layers": {
+    "antioquia": {
+      "embeddedRivers": {
+        "bbox": [
+          527,
+          441,
+          665,
+          527
+        ],
+        "glyphs": 0,
+        "paths": 19,
+        "style": [
+          "fill=#000000",
+          "stroke=#000000",
+          "stroke-width=0.009076283268197441"
+        ],
+        "texts": 0,
+        "vertices": 9850
+      },
+      "lakeLayer": {
+        "bbox": [
+          479,
+          421,
+          607,
+          464
+        ],
+        "glyphs": 0,
+        "paths": 7,
+        "style": [
+          "fill=#ffffff",
+          "stroke=#000000",
+          "stroke-width=0.02016951837377209"
+        ],
+        "texts": 0,
+        "vertices": 925
+      },
+      "mapDecorations": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialLegend": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialOverlay": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      }
+    },
+    "bogota": {
+      "embeddedRivers": {
+        "bbox": [
+          527,
+          441,
+          665,
+          527
+        ],
+        "glyphs": 0,
+        "paths": 19,
+        "style": [
+          "fill=#000000",
+          "stroke=#000000",
+          "stroke-width=0.002171439666846543"
+        ],
+        "texts": 0,
+        "vertices": 9850
+      },
+      "lakeLayer": {
+        "bbox": [
+          479,
+          421,
+          607,
+          464
+        ],
+        "glyphs": 0,
+        "paths": 7,
+        "style": [
+          "fill=#ffffff",
+          "stroke=#000000",
+          "stroke-width=0.004825421481881207"
+        ],
+        "texts": 0,
+        "vertices": 925
+      },
+      "mapDecorations": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialLegend": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialOverlay": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      }
+    },
+    "colombia": {
+      "deptLayer": {
+        "bbox": [
+          502,
+          427,
+          584,
+          525
+        ],
+        "glyphs": 0,
+        "paths": 33,
+        "style": [
+          "fill=none",
+          "stroke=#000000",
+          "stroke-width=0.1195109039231808"
+        ],
+        "texts": 0,
+        "vertices": 91779
+      },
+      "embeddedRivers": {
+        "bbox": [
+          527,
+          441,
+          665,
+          527
+        ],
+        "glyphs": 0,
+        "paths": 19,
+        "style": [
+          "fill=#000000",
+          "stroke=#000000",
+          "stroke-width=0.05377990676543136"
+        ],
+        "texts": 0,
+        "vertices": 9850
+      },
+      "lakeLayer": {
+        "bbox": [
+          479,
+          421,
+          607,
+          464
+        ],
+        "glyphs": 0,
+        "paths": 7,
+        "style": [
+          "fill=#ffffff",
+          "stroke=#000000",
+          "stroke-width=0.1195109039231808"
+        ],
+        "texts": 0,
+        "vertices": 925
+      },
+      "mapDecorations": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "sanAndresInsetLayer": {
+        "bbox": [
+          498,
+          427,
+          505,
+          438
+        ],
+        "glyphs": 89,
+        "paths": 4,
+        "style": [],
+        "texts": 5,
+        "vertices": 160
+      },
+      "territorialLegend": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialOverlay": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      }
+    },
+    "colombia-fisico": {
+      "deptLayer": {
+        "bbox": [
+          502,
+          427,
+          584,
+          525
+        ],
+        "glyphs": 0,
+        "paths": 33,
+        "style": [
+          "fill=none",
+          "stroke=#44515a",
+          "stroke-width=0.1195109039231808"
+        ],
+        "texts": 0,
+        "vertices": 91779
+      },
+      "embeddedRivers": {
+        "bbox": [
+          527,
+          441,
+          665,
+          527
+        ],
+        "glyphs": 0,
+        "paths": 19,
+        "style": [
+          "fill=#91c9e5",
+          "stroke=#91c9e5",
+          "stroke-width=0.05377990676543136"
+        ],
+        "texts": 0,
+        "vertices": 9850
+      },
+      "lakeLayer": {
+        "bbox": [
+          479,
+          421,
+          607,
+          464
+        ],
+        "glyphs": 0,
+        "paths": 7,
+        "style": [
+          "fill=#91c9e5",
+          "stroke=#44515a",
+          "stroke-width=0.1195109039231808"
+        ],
+        "texts": 0,
+        "vertices": 925
+      },
+      "mapDecorations": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "sanAndresInsetLayer": {
+        "bbox": [
+          498,
+          427,
+          505,
+          438
+        ],
+        "glyphs": 89,
+        "paths": 4,
+        "style": [],
+        "texts": 5,
+        "vertices": 160
+      },
+      "territorialLegend": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialOverlay": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      }
+    },
+    "san-andres": {
+      "embeddedRivers": {
+        "bbox": [
+          527,
+          441,
+          665,
+          527
+        ],
+        "glyphs": 0,
+        "paths": 19,
+        "style": [
+          "fill=#000000",
+          "stroke=#000000",
+          "stroke-width=0.0017900237762904264"
+        ],
+        "texts": 0,
+        "vertices": 9850
+      },
+      "lakeLayer": {
+        "bbox": [
+          479,
+          421,
+          607,
+          464
+        ],
+        "glyphs": 0,
+        "paths": 7,
+        "style": [
+          "fill=#ffffff",
+          "stroke=#000000",
+          "stroke-width=0.003977830613978725"
+        ],
+        "texts": 0,
+        "vertices": 925
+      },
+      "mapDecorations": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialLegend": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      },
+      "territorialOverlay": {
+        "bbox": null,
+        "glyphs": 0,
+        "paths": 0,
+        "style": [],
+        "texts": 0,
+        "vertices": 0
+      }
+    }
+  },
+  "states": {
+    "antioquia": {
+      "bytes": 490990,
+      "sha256": "b8cae12ae63e308a1f3788cadc0da39589770d6383ee4eee626d2a33cf25717b"
+    },
+    "bogota": {
+      "bytes": 276097,
+      "sha256": "43620fa78412a85f9c2c5da42e729fb9d9eb663107b3819a2f7e96eddf86b963"
+    },
+    "colombia": {
+      "bytes": 4827125,
+      "sha256": "c69f50353007580cd4205da3baec3b823242b771fdbffe0cbd0d4efb510d5e13"
+    },
+    "colombia-fisico": {
+      "bytes": 4827125,
+      "sha256": "35f7cbd8023eff4a07911d5f9684f22d20192595ea5bfabae7570cb2ef9749b6"
+    },
+    "san-andres": {
+      "bytes": 228858,
+      "sha256": "80fe990340497a59fb87f2f6148cb5628b5b7a9c849d1de2c93685217aafc404"
+    }
+  }
+}

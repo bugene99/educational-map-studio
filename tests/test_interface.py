@@ -5,7 +5,7 @@ import re
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, MutationAssertion, known_defect, select_region, tab, view_box
+from support import KnownBaselineFailure, MutationAssertion, internals, known_defect, select_region, tab, view_box
 
 
 def test_load_and_signature(page):
@@ -120,7 +120,7 @@ def test_layers_and_width_guide(page):
     expect(page.locator("#coastWidthNumber")).to_have_value("1.2")
 
 
-def test_river_catalog_and_representations(page):
+def test_river_catalog_and_representations(page, pytestconfig):
     select_region(page, "colombia")
     tab(page, "water-section")
     for control, layer in (("showRivers", "embeddedRivers"), ("showLakes", "lakeLayer")):
@@ -130,7 +130,62 @@ def test_river_catalog_and_representations(page):
         expect(page.locator(f"#{layer}")).to_be_visible()
     page.locator("#riverMode").select_option("one")
     catalog = page.locator("#riverCatalog")
+    search = page.locator("#riverSearch")
     paths = page.locator("#catalogHighlight path")
+    if pytestconfig.getoption("--baseline-v2"):
+        assert_historical_river_representations(page, catalog, paths)
+        return
+    names = [
+        "Elige un río", "Río Amazonas", "Río Atrato", "Río Caquetá", "Río Cauca",
+        "Río Magdalena", "Río Meta", "Río Orinoco", "Río Putumayo", "Río Vaupés",
+        "Río Bogotá",
+    ]
+    expect(catalog.locator("option")).to_have_text(names)
+    search.fill("murindo")
+    expect(catalog.locator("option")).to_have_text(["Elige un río"])
+    search.fill("bogota")
+    catalog.select_option(label="Río Bogotá")
+    expect(paths).to_have_count(4)
+    expect(page.locator("#catalogStatus")).to_contain_text("WaterwayMap")
+    page.locator("#riverMode").select_option("highlight")
+    expect(page.locator("#catalogHighlight")).to_have_attribute("stroke", "#c05a18")
+    search.fill("magdalena")
+    catalog.select_option(label="Río Magdalena")
+    page.locator("#riverSourceOptions summary").click()
+    representation = page.locator("#riverRepresentation")
+    expect(representation.locator("option:not([hidden])")).to_have_text(["Escolar · trazados disponibles"])
+    assert representation.locator("option[value=detail]").evaluate("option => option.hidden && option.disabled")
+    representation.focus()
+    representation.press("ArrowDown")
+    expect(representation).to_have_value("school")
+    notice = page.locator("#riverCoverageNote")
+    expect(notice).to_be_visible()
+    expect(notice).to_contain_text("Cobertura hidrográfica parcial: 10 ríos")
+    expect(notice).to_contain_text("Partial river coverage: 10 rivers")
+    expect(catalog.locator("option:checked")).to_have_text("Río Magdalena")
+    expect(paths).to_have_count(2)
+    expect(page.locator("#catalogStatus")).to_contain_text("Natural Earth")
+    assert paths.evaluate_all("paths => paths.every(path => path.getAttribute('fill') === 'none')")
+    school_paths = paths.evaluate_all("paths => paths.map(path => path.getAttribute('d'))")
+    description = internals(page).svg_description()
+    assert "CNMH" not in description
+    assert "Natural Earth" in description
+    assert "OpenStreetMap contributors (ODbL)" in description
+    assert "Cobertura parcial: 10 ríos / Partial coverage: 10 rivers" in description
+    assert "Modo seleccionado: school" in description
+    select_region(page, "world")
+    expect(page.locator("#embeddedRivers")).to_be_hidden()
+    expect(page.locator("#riverLayer")).to_be_visible()
+    select_region(page, "colombia")
+    tab(page, "water-section")
+    expect(paths).to_have_count(2)
+    assert paths.evaluate_all("paths => paths.map(path => path.getAttribute('d'))") == school_paths
+    page.locator("#riverMode").select_option("all")
+    expect(page.locator("#catalogHighlight")).to_be_hidden()
+    expect(page.locator("#embeddedRivers path[data-line-river]")).to_have_count(19)
+
+
+def assert_historical_river_representations(page, catalog, paths):
     page.locator("#riverSearch").fill("bogota")
     catalog.select_option(label="Río Bogotá")
     expect(paths).to_have_count(4)

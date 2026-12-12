@@ -7,8 +7,8 @@ Free educational web tool for creating, customizing, printing and exporting maps
 Autor y director / Creator and project lead: Nicolás Rocha.
 
 ## Estado / Status
-Versión 2.0 en desarrollo privado. La publicación de la versión abierta 3.0 está pendiente de la verificación de derechos de terceros, historial y aprobación del director.
-Private development of v2.0. The public v3.0 release awaits third-party rights and history checks and explicit approval.
+El repositorio de la versión 2.0 es público. La publicación de la versión 3.0 está pendiente de la verificación de derechos de terceros, la revisión del historial y la aprobación del director.
+The v2.0 repository is public. The v3.0 release awaits third-party rights verification, review of the repository history, and the director's approval.
 
 ## Licencia / License
 Código propio / Original project code: GNU AGPL v3 (SPDX: AGPL-3.0-only). See [LICENSE](LICENSE). Los recursos de terceros conservan sus licencias; véanse [CREDITOS.md](CREDITOS.md) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Third-party resources retain their own licenses. This repository is not yet a verified distributable release.

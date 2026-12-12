@@ -165,12 +165,25 @@ REGIONAL_SCENARIOS = [
 ]
 
 
+def read_svg_reference(config):
+    path = Path(__file__).with_name("svg-baseline.json")
+    reference = json.loads(path.read_text(encoding="utf-8"))
+    if not config.getoption("--baseline-v2"):
+        overlay_path = path.with_name("svg-after-cnmh.json")
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+        changed = overlay["states"].keys()
+        assert changed and changed == overlay["layers"].keys() and changed <= reference["states"].keys()
+        for section in ("states", "layers"):
+            reference[section].update(overlay[section])
+    return reference
+
+
 @pytest.fixture(scope="session")
 def svg_baselines(request):
     reference = Path(__file__).with_name("svg-baseline.json")
     target = request.config.getoption("--record-svg")
     if target is None:
-        yield json.loads(reference.read_text()), False
+        yield read_svg_reference(request.config), False
         return
 
     if target.resolve().is_relative_to(reference.parents[1]):
@@ -211,9 +224,11 @@ def test_serialized_svg_reference(page, svg_baselines, name, scope, label, terri
         pytest.fail(f"Cambió el SVG serializado del escenario {name}; capas afectadas: {names}. Detalle: {detail}")
 
 
-def test_svg_reference_states_are_distinct():
+def test_svg_reference_states_are_distinct(pytestconfig):
     # RT1-04: 20 estados SVG realmente distintos; un duplicado delata una referencia redundante.
-    states = json.loads(Path(__file__).with_name("svg-baseline.json").read_text())["states"]
+    reference = read_svg_reference(pytestconfig)
+    states = reference["states"]
+    assert states.keys() == reference["layers"].keys()
     assert set(states) == {case[0] for case in REGIONAL_SCENARIOS}
     assert len(states) == 20
     assert len({state["sha256"] for state in states.values()}) == 20
