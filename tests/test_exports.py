@@ -11,7 +11,7 @@ from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, download, known_defect, select_region, tab, view_box
+from support import download, select_region, tab, view_box
 
 PAPERS_CM = {
     "letter": (21.59, 27.94),
@@ -155,37 +155,63 @@ def test_auto_and_manual_svg_after_zoom(page, artifacts):
     assert view_box(page) == pytest.approx(zoomed)
 
 
-TWO_PAGES = known_defect("H-04: la proporción de mapa produce dos páginas en la impresión nativa")
 NATIVE_ASPECTS = [
-    pytest.param("2", id="2-1"),
-    pytest.param("1.7777777777777777", id="16-9"),
-    pytest.param("1.3333333333333333", marks=TWO_PAGES, id="4-3"),
-    pytest.param("1", marks=TWO_PAGES, id="1-1"),
-    pytest.param("0.75", marks=TWO_PAGES, id="3-4"),
+    pytest.param("2", 2, id="2-1"),
+    pytest.param("1.7777777777777777", 16 / 9, id="16-9"),
+    pytest.param("1.3333333333333333", 4 / 3, id="4-3"),
+    pytest.param("1", 1, id="1-1"),
+    pytest.param("0.75", 3 / 4, id="3-4"),
 ]
 
 
-@pytest.mark.parametrize("paper", ["Letter", "A4"])
-@pytest.mark.parametrize("aspect", NATIVE_ASPECTS)
-def test_native_print_single_page(page, paper, aspect):
-    page.locator("#aspect").select_option(aspect)
-    with fitz.open(stream=page.pdf(format=paper, print_background=True), filetype="pdf") as pdf:
-        if len(pdf) == 2:
-            raise KnownBaselineFailure(f"{paper}, aspecto {aspect}: se generaron dos páginas")
+def assert_native_sheet(page, layout):
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
         assert len(pdf) == 1
         sheet = pdf[0]
-        expected = PAPERS_CM[paper.lower()][::-1]
         assert tuple(v * 2.54 / 72 for v in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
-            expected, abs=0.05
+            (layout.width, layout.height), abs=0.05
         )
-        assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
+        text = sheet.get_text()
+        assert "Natural Earth" in text and "Nicolás Rocha" in text
+        # Check map pixels separately from the attribution, which could survive a blank map.
+        map_area = sheet.rect + (36, sheet.rect.height / 5, -36, -sheet.rect.height / 5)
+        assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY, clip=map_area).samples) < 200
 
 
-@TWO_PAGES
+@pytest.mark.parametrize("paper", ["letter", "a4"])
+@pytest.mark.parametrize(("aspect", "ratio"), NATIVE_ASPECTS)
+def test_native_print_single_page(page, paper, aspect, ratio):
+    page.locator("#aspect").select_option(aspect)
+    layout = paper_options(page, paper, "landscape", 300, ratio=ratio)
+    assert_native_sheet(page, layout)
+
+
 def test_native_print_colombia_default(page):
     select_region(page, "colombia")
-    with fitz.open(stream=page.pdf(format="A4", print_background=True), filetype="pdf") as pdf:
-        if len(pdf) == 2:
-            raise KnownBaselineFailure("La vista de Colombia por defecto se imprime en dos páginas")
-        assert len(pdf) == 1
-        assert min(pdf[0].get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
+    initial = view_box(page)
+    layout = paper_options(page, "a4", "portrait", 300, ratio=initial[2] / initial[3])
+    assert_native_sheet(page, layout)
+
+
+def test_native_print_exact_restores_editor_view(page):
+    select_region(page, "department", "Antioquia")
+    page.locator("#aspect").select_option("0.75")
+    initial = view_box(page)
+    layout = paper_options(page, "custom", "portrait", 300, ratio=0.75)
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("12")
+    page.locator("#plus").click()
+    zoomed = view_box(page)
+    assert zoomed != initial
+    page.evaluate("""() => window.addEventListener('beforeprint', () => {
+        const map = document.querySelector('#map');
+        const style = map.closest('.mapwrap').style;
+        const view = map.getAttribute('viewBox').split(' ').map(Number);
+        const size = ['width', 'height'].map(axis => parseFloat(style.getPropertyValue('--native-print-' + axis)));
+        globalThis.printedMap = {view, size};
+    }, {once:true})""")
+    assert_native_sheet(page, layout)
+    printed = page.evaluate("() => globalThis.printedMap")
+    assert printed["view"] == pytest.approx(initial)
+    assert printed["size"] == pytest.approx((12, 16))
+    assert view_box(page) == pytest.approx(zoomed)
