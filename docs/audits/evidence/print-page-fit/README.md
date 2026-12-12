@@ -10,7 +10,7 @@ El modo «Ajustar a la hoja» reserva sitio para los créditos. En modo «Ancho 
 ./tests/run.sh -k native_print
 ```
 
-La matriz original de Codex usó Playwright con Chromium 156.0.8078.79 (su script no está versionado). La matriz reproducible de este directorio usa el Chromium indicado en `matriz_resultados.json` (ver «Procedencia de las versiones»). Cada PDF se rasterizó con MuPDF y Poppler a 45 DPI. Se comprobaron el tamaño de la hoja, el centrado y las dimensiones del fondo del mapa, la proporción, los márgenes, los títulos, las escalas, los puntos cardinales y los créditos. Las opciones automáticas de orientación y proporción forman parte de la matriz. Las capturas se rasterizaron con Poppler a 1050 px en el lado mayor.
+La matriz original de Codex usó Playwright con Chromium 156.0.8078.79 (su script no está versionado). La matriz reproducible de este directorio usa el Chromium indicado en `matriz_resultados.json` (ver «Procedencia de las versiones»). Esa comprobación histórica rasterizó cada PDF con MuPDF y Poppler a 45 DPI (ver «Diferencias metodológicas de la evidencia»). Se comprobaron el tamaño de la hoja, el centrado y las dimensiones del fondo del mapa, la proporción, los márgenes, los títulos, las escalas, los puntos cardinales y los créditos. Las opciones automáticas de orientación y proporción forman parte de la matriz. Las capturas se rasterizaron con Poppler a 1050 px en el lado mayor.
 
 La auditoría local comparó por SHA-256 los 16 bloques cartográficos contra `main` en `ffd44de`. Se usó el arnés de #19 en una copia temporal y las evidencias se generaron con el HTML posterior al retiro del CNMH.
 
@@ -47,7 +47,7 @@ EMS_CHROMIUM=/ruta/a/chromium python docs/audits/evidence/print-page-fit/matriz_
 
 ### Pruebas del árbol (`tests/` de `main`)
 
-`./tests/run.sh`: 109 aprobadas y 14 XFAIL (93 antes de esta corrección más 16 pruebas de regresión nuevas), incluidas las pruebas de exportación PNG, SVG y PDF directo y las huellas SVG sin cambios. Los 16 bloques cartográficos conservan el SHA-256 de `main`.
+`./tests/run.sh`: 109 aprobadas y 14 XFAIL (93 antes de esta corrección más 16 pruebas nuevas, de las que 7 fallaban con `2b4cd77` y 9 ya pasaban), incluidas las pruebas de exportación PNG, SVG y PDF directo y las huellas SVG sin cambios. Los 16 bloques cartográficos conservan el SHA-256 de `main`.
 
 ### Adaptación pendiente del PR #19 (sin modificar esa rama)
 
@@ -81,4 +81,42 @@ La revisión de Codex sobre `2b4cd77` halló tres problemas.
 ### Resultados de esta corrección
 
 - Matriz: 270 principales, 180 límite, 6 de atribución y 10 de hojas pequeñas o inválidas, sin fallos.
-- Pruebas de regresión nuevas en `tests/test_exports.py` (hojas sin espacio, medidas inválidas, hoja pequeña válida y seis combinaciones de ríos). Fallan con el código anterior y pasan con el nuevo.
+- Pruebas de regresión nuevas en `tests/test_exports.py` (hojas sin espacio, medidas inválidas, hoja pequeña válida y seis combinaciones de ríos). **Control contra `2b4cd77`** (Codex, mismas 16 pruebas en copia temporal): **7 fallaban** (cuatro de hoja sin espacio, Magdalena solo, Magdalena resaltado y todos sin Bogotá) y **9 ya pasaban**. Corrige la afirmación anterior de que las 16 fallaban con el código previo; las 16 pasan con el código actual.
+
+## Diferencias metodológicas de la evidencia
+
+Hay dos evidencias de rasterización que no son equivalentes ni comparables en tolerancias:
+
+| Aspecto | Comprobación histórica (matriz original de Codex) | Matriz actual (`matriz_impresion.py`) |
+| --- | --- | --- |
+| Rasterizadores | MuPDF y Poppler | Solo MuPDF (`fitz`) |
+| Resolución | 45 DPI | 50 DPI, en escala de grises |
+| Script | No versionado ni disponible | Versionado en este directorio |
+| Chromium | 156.0.8078.79 | 158.0.8127.88 |
+| Reproducida por | No reproducible desde el repositorio | Codex reprodujo 466/466 sin diferencias con los JSON versionados |
+
+- Las tolerancias en píxeles (márgenes, centrado, tamaño del fondo) dependen de la resolución: a 50 DPI un píxel equivale a menos superficie que a 45 DPI. Un resultado de una matriz no valida literalmente al de la otra.
+- La matriz actual no incluye Poppler. Codex tampoco reprodujo Poppler, Firefox, WebKit ni impresoras físicas. La comprobación con Poppler queda como evidencia histórica, no como resultado reproducido.
+- Las capturas PNG se rasterizaron con Poppler a 1050 px en el lado mayor y son ilustrativas, no entran en las comprobaciones numéricas.
+
+## Procedimiento de integración posterior con #19 y #16
+
+Este PR no modifica las ramas de #19 ni de #16. Procedimiento propuesto, sujeto a la autorización de Nicolás para cada merge y a revisión independiente:
+
+1. **Orden recomendado:** integrar primero #26 (arreglo funcional acotado) y después reconciliar #19 y #16 sobre el `main` resultante. Si Nicolás decide otro orden, repetir los pasos de reconciliación en el PR que se integre después.
+2. **#19 (`87df15f`)**, `tests/` únicamente. Ambas ramas modifican líneas coincidentes de `tests/test_exports.py`:
+   - Conservar las 29 pruebas nativas de #26 (13 anteriores y 16 nuevas).
+   - Adaptar las 11 pruebas nativas del arnés de #19 (6 fallan por márgenes y 5 por esperar orientación horizontal) para leer papel, orientación y margen de `printLayout()`, y usar `prefer_css_page_size=True`.
+   - Revisar las marcas XFAIL H-04 (`TWO_PAGES`): al corregirse la paginación serían XPASS estrictos.
+   - Sustituir el ancla de la mutación M4 en `tests/mutation_check.py` (`@page{size:landscape;margin:8mm}` ya no existe) por una mutación del margen de `printLayout()`.
+   - Repetir la suite completa y las mutaciones M1–M5. Codex no ejecutó mutaciones en su revisión.
+3. **#16 (`fdf5f87`)**: no comparte archivos con #26. Su `REFERENCE_SHA256` corresponde a `ffd44de`. Tras integrar #26, actualizar la referencia y las evidencias derivadas según el procedimiento de ese PR sobre el HTML que Nicolás autorice, preservando los 16 bloques cartográficos (que no cambian en #26). El SHA-256 del HTML completo de esta rama es `c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835`.
+4. GitHub indicaba que cada PR era integrable por separado con `main`. **No se probó un árbol fusionado** con los tres PR; hay que hacerlo antes de aprobar.
+
+## Pendientes de atribución y metadatos
+
+Estos puntos **no se resuelven en este PR** y no constituyen excepción de licencia ni de criterio cartográfico:
+
+- **Metadatos SVG (`<desc>`):** sigue citando WaterwayMap/OpenStreetMap siempre que haya ríos en Colombia, aunque la capa del río Bogotá no se dibuje (sobreatribución; no omite nada exigido). Corregirlo requiere volver a registrar las huellas SVG (`svg-after-cnmh.json`) y ajustar `test_river_catalog_and_representations`. Tarea separada, con revisión independiente.
+- **Crédito ODbL en PNG y PDF directo:** falta incorporar y verificar un crédito ODbL legible dentro del PNG y del PDF directo, según DECISIONES.md. Este PR solo cubre la impresión nativa. Los créditos visibles dentro del ráster no se verifican hoy (requerirían OCR); el XFAIL estricto de créditos de #19 (T5) lo recoge.
+- Este documento no autoriza publicación ni merge.
