@@ -12,6 +12,10 @@ class KnownBaselineFailure(AssertionError):
     """Síntoma específico de v2.0; otros errores deben fallar normalmente."""
 
 
+class MutationAssertion(AssertionError):
+    """Fallo del contrato específico que una mutación debe provocar."""
+
+
 def known_defect(reason):
     return pytest.mark.xfail(reason=reason, strict=True, raises=KnownBaselineFailure)
 
@@ -36,14 +40,17 @@ def view_box(page):
     return tuple(map(float, page.locator("#map").get_attribute("viewBox").split()))
 
 
-def download(page, control, destination):
-    with page.expect_download(timeout=45_000) as event:
-        page.locator(f"#{control}").click()
-    downloaded = event.value
+def save_download(downloaded, destination):
     assert downloaded.failure() is None
     downloaded.save_as(destination)
     assert destination.stat().st_size > 0
     return destination
+
+
+def download(page, control, destination):
+    with page.expect_download(timeout=45_000) as event:
+        page.locator(f"#{control}").click()
+    return save_download(event.value, destination)
 
 
 def feature(kind, coordinates, **properties):

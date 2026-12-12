@@ -107,3 +107,12 @@ Importación sintética de 19.998.261 bytes: intervalo máximo entre fotogramas 
 - No se verificó la presencia visible de créditos dentro del ráster del PNG ni del PDF (requeriría OCR); solo texto y metadatos.
 - Los tiempos no son comparables con los de Codex (otro navegador y otra máquina). Solo los bytes y los contratos lo son.
 - El instalador de Playwright no se ejecutó (la red del entorno no alcanza su CDN); lo que el README afirma sobre su versión procede de la revisión del PR #15.
+
+## Verificación dirigida de las correcciones del PR #19
+
+12 de diciembre de 2026. Chromium 156.0.8078.79, Python 3.12.14, pytest 9.0.2 y Playwright 1.62.0. HTML histórico `ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b`. Las huellas SVG versionadas se conservaron íntegramente.
+
+- `./tests/run.sh --baseline-v2 -k 'native_print or credits_in or quick_png or load_and_signature'` dio **7 aprobadas, 7 XFAIL y 2 fallos ordinarios**. A4 4:3 y Carta 1:1 produjeron dos hojas del tamaño solicitado, con intensidad mínima de 232 en ambas a 100 DPI, por encima del umbral de contenido visible (inferior a 200). La prueba conserva la marca estricta de H-04 y reporta la falta de contenido como un fallo ordinario.
+- SVG pasó la comprobación de atribución. PNG y PDF dieron XFAIL independientes en los metadatos o texto. Los píxeles RGBA del PNG rápido coincidieron con los de la descarga del panel con el estilo físico.
+- Las ejecuciones dirigidas de M1–M5 identificaron la aserción prevista, con M4 detectada en las diez combinaciones. Con `PYTEST_ADDOPTS=--ems-invalid-option`, pytest devolvió 4 y el comprobador devolvió 1, con cinco errores de ejecución y cero detecciones. Una comprobación sintética confirmó que un fallo de cierre invalida incluso una aserción objetivo detectada.
+- Una prueba de servidor pasó con `EMS_CHROMIUM` apuntando a una ruta inexistente, confirmando que una sesión sin pruebas de navegador prescinde de arrancar Chromium. El perfil de escritorio de rendimiento aprobó con una muestra en una ejecución separada.

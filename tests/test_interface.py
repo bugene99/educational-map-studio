@@ -5,7 +5,7 @@ import re
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, known_defect, select_region, tab, view_box
+from support import KnownBaselineFailure, MutationAssertion, known_defect, select_region, tab, view_box
 
 
 def test_load_and_signature(page):
@@ -21,8 +21,10 @@ def test_load_and_signature(page):
     page.locator("#authorOpen").click()
     dialog = page.locator("#authorDialog")
     expect(dialog).to_be_visible()
-    expect(dialog.locator("blockquote")).to_contain_text("La lectura del mundo precede a la lectura de la palabra")
     expect(dialog.locator("blockquote + p")).to_have_text("Paulo Freire")
+    quote = dialog.locator("blockquote").inner_text()
+    if "La lectura del mundo precede a la lectura de la palabra" not in " ".join(quote.split()):
+        raise MutationAssertion(f"La cita de Freire cambió: {quote!r}")
     page.locator("#authorClose").click()
     expect(dialog).to_be_hidden()
 

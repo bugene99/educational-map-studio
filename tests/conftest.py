@@ -16,6 +16,7 @@ import pytest
 from appserver import PREFIX, AppServer
 
 ROOT = Path(__file__).resolve().parents[1]
+BROWSER_VERSION = pytest.StashKey[str]()
 BASELINE_SHA256 = "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08"
 
 
@@ -24,19 +25,6 @@ def pytest_addoption(parser):
     parser.addoption(
         "--record-svg", type=Path, help="Guarda nuevas huellas SVG en un JSON fuera del repositorio"
     )
-
-
-def browser_version():
-    """Versión del navegador que usarán las pruebas, con el mismo ejecutable que `launch_options`."""
-    try:
-        with sync_playwright() as playwright:
-            options = {"headless": True}
-            if executable := os.environ.get("EMS_CHROMIUM"):
-                options["executable_path"] = executable
-            with playwright.chromium.launch(**options) as browser:
-                return f"Chromium {browser.version}" + (f" ({executable})" if executable else " (Playwright)")
-    except Exception as error:  # Un informe sin navegador debe seguir mostrando el resto.
-        return f"no disponible ({type(error).__name__})"
 
 
 def pytest_report_header(config):
@@ -50,11 +38,15 @@ def pytest_report_header(config):
     except Exception:
         playwright_version = "no instalado"
     return [
-        f"ems: navegador={browser_version()}",
         f"ems: python={platform.python_version()} playwright={playwright_version}",
         f"ems: index.html blob={blob} sha256={hashlib.sha256(html).hexdigest()}"
         f" ({'v2.0 auditado' if hashlib.sha256(html).hexdigest() == BASELINE_SHA256 else 'distinto de v2.0'})",
     ]
+
+
+def pytest_terminal_summary(terminalreporter, config):
+    if BROWSER_VERSION in config.stash:
+        terminalreporter.write_line(f"ems: navegador={config.stash[BROWSER_VERSION]}")
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -105,16 +97,24 @@ def engine():
 
 
 @pytest.fixture(scope="session")
-def launch_options(artifacts):
+def launch_chromium(engine, artifacts, pytestconfig):
     options = {"headless": True, "downloads_path": artifacts}
-    if executable := os.environ.get("EMS_CHROMIUM"):
+    executable = os.environ.get("EMS_CHROMIUM")
+    if executable:
         options["executable_path"] = executable
-    return options
+
+    def launch():
+        browser = engine.launch(**options)
+        if BROWSER_VERSION not in pytestconfig.stash:
+            pytestconfig.stash[BROWSER_VERSION] = f"Chromium {browser.version} ({executable or 'Playwright'})"
+        return browser
+
+    return launch
 
 
 @pytest.fixture(scope="session")
-def browser(engine, launch_options):
-    with engine.launch(**launch_options) as browser:
+def browser(launch_chromium):
+    with launch_chromium() as browser:
         yield browser
 
 

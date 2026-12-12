@@ -7,11 +7,12 @@ import re
 import xml.etree.ElementTree as ET
 
 import fitz
+import numpy as np
 from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, download, known_defect, select_region, tab, view_box
+from support import KnownBaselineFailure, MutationAssertion, download, known_defect, select_region, tab, view_box
 
 PAPERS_CM = {
     "letter": (21.59, 27.94),
@@ -165,30 +166,64 @@ NATIVE_ASPECTS = [
 ]
 
 
+NATIVE_PRINT_DPI = 100
+
+
+def assert_native_paper(pdf, paper):
+    assert len(pdf) > 0, "El PDF no tiene páginas"
+    expected = PAPERS_CM[paper.lower()][::-1]
+    for sheet in pdf:
+        assert tuple(value * 2.54 / 72 for value in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
+            expected, abs=0.05
+        )
+
+
+def native_print_pixels(sheet):
+    pixels = sheet.get_pixmap(dpi=NATIVE_PRINT_DPI, colorspace=fitz.csGRAY)
+    return np.frombuffer(pixels.samples, dtype=np.uint8).reshape(pixels.h, pixels.w)
+
+
+def assert_native_content(pdf, first_page):
+    assert first_page.min() < 200 or any(
+        native_print_pixels(pdf[index]).min() < 200 for index in range(1, len(pdf))
+    ), "Ninguna página de la impresión tiene contenido visible"
+
+
+def assert_native_print_margins(gray):
+    ys, xs = np.where(gray < 250)
+    assert xs.size, "La primera página no tiene contenido para medir los márgenes"
+    height, width = gray.shape
+    mm = 25.4 / NATIVE_PRINT_DPI
+    left, top, right, bottom = (
+        round(value * mm, 1) for value in (xs.min(), ys.min(), width - 1 - xs.max(), height - 1 - ys.max())
+    )
+    if not 7.0 <= min(left, right, bottom) <= 9.0 or not 7.0 <= top <= 12.5:
+        raise MutationAssertion(f"Márgenes izq/sup/der/inf fuera del intervalo: {left}/{top}/{right}/{bottom} mm")
+
+
 @pytest.mark.parametrize("paper", ["Letter", "A4"])
 @pytest.mark.parametrize("aspect", NATIVE_ASPECTS)
 def test_native_print_single_page(page, paper, aspect):
     page.locator("#aspect").select_option(aspect)
     with fitz.open(stream=page.pdf(format=paper, print_background=True), filetype="pdf") as pdf:
+        assert_native_paper(pdf, paper)
+        first_page = native_print_pixels(pdf[0])
+        assert_native_print_margins(first_page)
+        assert_native_content(pdf, first_page)
         if len(pdf) == 2:
             raise KnownBaselineFailure(f"{paper}, aspecto {aspect}: se generaron dos páginas")
         assert len(pdf) == 1
-        sheet = pdf[0]
-        expected = PAPERS_CM[paper.lower()][::-1]
-        assert tuple(v * 2.54 / 72 for v in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
-            expected, abs=0.05
-        )
-        assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
 
 
 @TWO_PAGES
 def test_native_print_colombia_default(page):
     select_region(page, "colombia")
     with fitz.open(stream=page.pdf(format="A4", print_background=True), filetype="pdf") as pdf:
+        assert_native_paper(pdf, "A4")
+        assert_native_content(pdf, native_print_pixels(pdf[0]))
         if len(pdf) == 2:
             raise KnownBaselineFailure("La vista de Colombia por defecto se imprime en dos páginas")
         assert len(pdf) == 1
-        assert min(pdf[0].get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
 
 
 @pytest.mark.parametrize("orientation", ["portrait", "landscape"])
@@ -221,18 +256,28 @@ def test_export_exact_size_valid(page, workdir):
     assert_pdf(download(page, "pdfDirect", workdir / "exact.pdf"), layout)
 
 
-@known_defect("T5: PNG y PDF de v2.0 no incluyen el crédito de Natural Earth en texto ni metadatos")
-def test_credits_in_svg_png_and_pdf(page, workdir):
-    # RT1-07 y AGENTS.md: los créditos exigidos por licencia deben acompañar las exportaciones.
-    # v2.0 solo los escribe en el `<desc>` del SVG; PNG y PDF son una imagen sin texto ni metadatos.
-    # La presencia visible dentro del ráster no se verifica aquí (requeriría OCR). Pendiente de T5.
+def test_credits_in_svg(page, workdir):
     layout = paper_options(page, "a4", "landscape", 300, ratio=2)
     svg = svg_root(download(page, "svg", workdir / "credits.svg"), layout)
     assert "public domain" in svg.findtext(f"{SVG}desc")
+
+
+@known_defect("T5: el PNG de v2.0 no incluye el crédito de Natural Earth en sus metadatos")
+def test_credits_in_png(page, workdir):
+    paper_options(page, "a4", "landscape", 300, ratio=2)
     with Image.open(download(page, "png", workdir / "credits.png")) as png:
+        assert png.format == "PNG"
+        assert any(low < 210 for low, _ in png.convert("RGB").getextrema()), "Mapa PNG vacío"
         png_text = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
+    if "Natural Earth" not in png_text:
+        raise KnownBaselineFailure("T5: PNG sin crédito de Natural Earth en metadatos")
+
+
+@known_defect("T5: el PDF de v2.0 no incluye el crédito de Natural Earth en texto ni metadatos")
+def test_credits_in_pdf(page, workdir):
+    paper_options(page, "a4", "landscape", 300, ratio=2)
     with fitz.open(download(page, "pdfDirect", workdir / "credits.pdf")) as pdf:
+        assert len(pdf) == 1
         pdf_text = pdf[0].get_text() + " ".join(str(value) for value in pdf.metadata.values())
-    missing = [name for name, text in (("PNG", png_text), ("PDF", pdf_text)) if "Natural Earth" not in text]
-    if missing:
-        raise KnownBaselineFailure(f"T5: {', '.join(missing)} sin crédito de Natural Earth en texto o metadatos")
+    if "Natural Earth" not in pdf_text:
+        raise KnownBaselineFailure("T5: PDF sin crédito de Natural Earth en texto o metadatos")

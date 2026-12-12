@@ -1,14 +1,11 @@
-"""Funciones sin aserción propia en T1 (RT1-01 y RT1-03): escala, rueda, PNG rápido y márgenes."""
+"""Funciones sin aserción propia en T1 (RT1-01 y RT1-03): escala, rueda y PNG rápido."""
 
-import re
-
-import fitz
-from playwright.sync_api import expect
-import numpy as np
+from PIL import Image, ImageChops
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect
 import pytest
 
-from support import (INTERNAL_SYMBOLS, KnownBaselineFailure, download, internals, known_defect, select_region,
-                     tab, view_box)
+from support import (INTERNAL_SYMBOLS, MutationAssertion, download, internals, save_download,
+                     select_region, tab, view_box)
 from test_exports import paper_options, validate_png
 
 SCALE = '#mapDecorations [aria-label^="Escala gráfica"] text'
@@ -39,7 +36,9 @@ def scale_texts(page):
 def test_graphic_and_numeric_scale(page, scope, label, bar, ratio):
     select_region(page, scope, label)
     texts = scale_texts(page)
-    assert texts == ["0", bar, "Aprox. en el centro del mapa", ratio]
+    expected = ["0", bar, "Aprox. en el centro del mapa", ratio]
+    if texts != expected:
+        raise MutationAssertion(f"Escalas observadas: {texts}, esperadas: {expected}")
 
 
 def wheel_at_center(page, delta):
@@ -59,43 +58,29 @@ def test_wheel_zoom_only_when_map_is_unlocked(page):
     expect(page.locator("#lockMap")).to_have_attribute("aria-pressed", "false")
     wheel_at_center(page, -100)
     zoomed = view_box(page)
-    assert zoomed[2] == pytest.approx(initial[2] * 0.85, rel=1e-6)
-    assert zoomed[3] == pytest.approx(initial[3] * 0.85, rel=1e-6)
+    if zoomed[2:] != pytest.approx(tuple(value * 0.85 for value in initial[2:]), rel=1e-6):
+        raise MutationAssertion(f"La rueda no ajustó la escala esperada: {initial} → {zoomed}")
     wheel_at_center(page, 100)
     assert view_box(page)[2] == pytest.approx(initial[2], rel=1e-6)
 
 
 def test_quick_png_matches_the_export_png(page, workdir):
+    tab(page, "style")
+    page.locator("#preset").select_option("physical")
     layout = paper_options(page, "a4", "landscape", 300, ratio=2)
     full = download(page, "png", workdir / "panel.png")
-    quick = download(page, "quickPNG", workdir / "rapido.png")
+    clicked = False
+    try:
+        with page.expect_download(timeout=15_000) as event:
+            page.locator("#quickPNG").click()
+            clicked = True
+    except PlaywrightTimeoutError as error:
+        if clicked:
+            raise MutationAssertion("El acceso rápido no inició la descarga PNG") from error
+        raise
+    quick = save_download(event.value, workdir / "rapido.png")
     validate_png(full, layout)
     validate_png(quick, layout)
-    assert quick.stat().st_size > 0
-
-
-def content_margins_mm(sheet, dpi=100):
-    pixels = sheet.get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
-    gray = np.frombuffer(pixels.samples, dtype=np.uint8).reshape(pixels.h, pixels.w)
-    ys, xs = np.where(gray < 250)
-    assert xs.size, "La hoja nativa está vacía"
-    mm = 25.4 / dpi
-    # izquierda, arriba, derecha, abajo
-    return tuple(round(value * mm, 1) for value in
-                 (xs.min(), ys.min(), pixels.w - 1 - xs.max(), pixels.h - 1 - ys.max()))
-
-
-@pytest.mark.parametrize("paper", ["Letter", "A4"])
-@pytest.mark.parametrize("aspect", ["2", "1.7777777777777777", "1.3333333333333333", "1", "0.75"],
-                         ids=["2-1", "16-9", "4-3", "1-1", "3-4"])
-def test_native_print_margins(page, paper, aspect):
-    # `@page` de v2.0 declara 8 mm. La parte del contenido más cercana al borde queda en esa banda;
-    # arriba hay además el encabezado de la página. Un margen distinto (p. ej. 25 mm) debe fallar en
-    # las 10 combinaciones, incluidas las de paginación defectuosa (H-04), de las que se mide la
-    # primera hoja sin tocar su xfail propio.
-    page.locator("#aspect").select_option(aspect)
-    with fitz.open(stream=page.pdf(format=paper, print_background=True), filetype="pdf") as pdf:
-        left, top, right, bottom = content_margins_mm(pdf[0])
-        tightest = min(left, right, bottom)
-        assert 7.0 <= tightest <= 9.0, f"márgenes izq/der/inf: {left}/{right}/{bottom} mm"
-        assert 7.0 <= top <= 12.5, f"margen superior {top} mm"
+    with Image.open(full) as panel_image, Image.open(quick) as quick_image:
+        difference = ImageChops.difference(panel_image.convert("RGBA"), quick_image.convert("RGBA"))
+        assert difference.getbbox(alpha_only=False) is None, "El contenido del PNG rápido difiere del panel"

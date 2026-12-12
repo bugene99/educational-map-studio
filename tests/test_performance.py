@@ -34,13 +34,13 @@ def transfer(page):
 
 
 @pytest.mark.parametrize("profile", ["escritorio", "cpu-x4", "movil-10mbps"])
-def test_cold_load_and_export_budget(engine, launch_options, app_url, workdir, profile):
+def test_cold_load_and_export_budget(launch_chromium, app_url, workdir, profile):
     samples = []
     count = int(os.environ.get("EMS_PERF_SAMPLES", 5))
     assert count >= 1, "Se requiere al menos una muestra"
     for _ in range(count):
         problems = []
-        with engine.launch(**launch_options) as browser:
+        with launch_chromium() as browser:
             mobile = profile == "movil-10mbps"
             # Perfil móvil: viewport, `is_mobile` y toque; CPU y red se limitan más abajo por CDP.
             context = browser.new_context(

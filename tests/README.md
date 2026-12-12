@@ -16,7 +16,7 @@ npm install --prefix "$VIRTUAL_ENV" --no-audit --no-fund --save-exact axe-core@4
 python -m playwright install chromium
 ```
 
-`python -m playwright install chromium` instala el navegador que Playwright 1.62.0 asocia a su paquete: según la [revisión de T1](https://github.com/bugene99/educational-map-studio/pull/15) es **Chrome for Testing 151.0.7922.34**, no el Chromium 156 con el que Codex fijó la línea base, y no se comprobó aquí. Para elegir el navegador usa `export EMS_CHROMIUM=/ruta/a/chromium`. La línea base se verificó con **Chromium 156.0.8078.79** (Codex) y con **Chrome for Testing 158.0.8127.88** (T1.1): las 20 huellas SVG y todos los resultados coincidieron, así que la dependencia de la versión exacta es menor de lo que se suponía. Cada ejecución de pytest imprime en su cabecera el navegador, Python, Playwright y el blob y SHA-256 de `index.html` (`ems: …`), de modo que cualquier resultado queda identificado. Si axe-core se instaló en otra ruta, define `EMS_AXE_PATH` con la ubicación de `axe.min.js`. Un paquete axe ausente o de otra versión falla cuando se prueba accesibilidad.
+`python -m playwright install chromium` instala el navegador que Playwright 1.62.0 asocia a su paquete: según la [revisión de T1](https://github.com/bugene99/educational-map-studio/pull/15) es **Chrome for Testing 151.0.7922.34**, no el Chromium 156 con el que Codex fijó la línea base, y no se comprobó aquí. Para elegir el navegador usa `export EMS_CHROMIUM=/ruta/a/chromium`. La línea base se verificó con **Chromium 156.0.8078.79** (Codex) y con **Chrome for Testing 158.0.8127.88** (T1.1): las 20 huellas SVG y todos los resultados coincidieron, así que la dependencia de la versión exacta es menor de lo que se suponía. La cabecera de pytest identifica Python, Playwright y el blob y SHA-256 de `index.html`. El resumen muestra la versión del Chromium que usaron las pruebas si se abrió un navegador (`ems: …`). Si axe-core se instaló en otra ruta, define `EMS_AXE_PATH` con la ubicación de `axe.min.js`. Un paquete axe ausente o de otra versión falla cuando se prueba accesibilidad.
 
 Las versiones de Python y de sus paquetes de prueba se documentan en [resultados de línea base](BASELINE.md) y [requirements.txt](requirements.txt). Las herramientas se instalan localmente para el arnés. Playwright y pyproj se distribuyen bajo Apache-2.0 y MIT, respectivamente. PyMuPDF se usa bajo AGPL y axe-core bajo MPL-2.0. No se añaden paquetes a la aplicación ni se copian sus distribuciones al repo.
 
@@ -48,7 +48,7 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 
 ## Sensibilidad del arnés
 
-`python tests/mutation_check.py` reproduce en copias temporales fuera del repositorio las cinco mutaciones M1–M5 de la revisión (inversa de Robinson, rueda, PNG rápido, margen de impresión y cita de Freire) y exige que la prueba correspondiente falle. `--full` ejecuta la suite funcional completa sobre cada copia. No se guardan copias mutadas.
+`python tests/mutation_check.py` reproduce en copias temporales fuera del repositorio las cinco mutaciones M1–M5 de la revisión (inversa de Robinson, rueda, PNG rápido, margen de impresión y cita de Freire) y exige que falle la aserción prevista en el cuerpo de la prueba objetivo. Un error de configuración, recolección, preparación o cierre invalida el resultado. `--full` ejecuta la suite funcional completa sobre cada copia. No se guardan copias mutadas.
 
 ## Huellas SVG y diagnóstico por capa
 
@@ -62,12 +62,12 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 | Referencia cartográfica | Tamaño y SHA-256 de la salida de `svgBlob` en 20 estados, incluidos continentes, países, Colombia, departamentos, variantes territoriales y estilos. Hash del SVG en lugar de capturas con datos sin permiso confirmado. |
 | Proyecciones | PROJ como referencia de Robinson con meridiano 10° E y EPSG:9377. Se incluyen polos, corte e interpolación. El ángulo de la rosa y la escala visible ejercitan la inversa y sus consumidores. |
 | Exportaciones | 20 casos de Carta, Oficio, Legal, A4 y personalizado, en ambas orientaciones a 300/600 DPI, más 4:3 y 3:4 en A4 y un tamaño `exact` válido. Se activan los tres botones de exportación y se verifican página, medidas, imagen, centrado, márgenes, dimensiones en píxeles, pHYs, `viewBox` y rutas SVG. La vista previa y los encuadres íntegro y manual tienen casos independientes. |
-| Impresión nativa | Carta y A4 con cinco proporciones, más configuración predeterminada de Colombia. Se comprueban página única, papel y contenido visible de la salida de Chromium. |
+| Impresión nativa | Carta y A4 con cinco proporciones, más configuración predeterminada de Colombia. Se comprueban papel y contenido visible en alguna página antes de evaluar la paginación. Cada combinación de Carta y A4 reutiliza ese PDF para comprobar los márgenes. |
 | Texto impreso y superposiciones | Conversión de SVG a puntos, medida de placas, ausencia de solape entre las cajas de rótulos departamentales y control de título largo. El mínimo de 6 pt es provisional y se usa para documentar H-10. |
 | Importación | GeoJSON sintético, líneas, polígonos de agua y ríos anchos, capa departamental válida, valores fuera de rango, datos duplicados, tipo incorrecto y conservación de la última capa válida. La prueba de rendimiento mide el archivo grande. |
 | Puntos territoriales | Controles de pertenencia de la vista de facto observada en el blob de v2.0, y los polígonos «Isla Serranilla» (`SER`) y «Bajo Nuevo» (`BJN`) con sus nombres y puntos interiores, que fallan si cambian. Son una referencia de regresión geométrica. El tratamiento jurídico y la versión por defecto requieren aprobación separada. |
 | Topología e islas | 33 geometrías válidas, unión sin huecos internos, diferencia de área y umbral de solape de 0,01 km², y cuatro puntos de control insulares. |
-| Funciones sin aserción previa (RT1-03) | Escala gráfica y numérica en mundo, Japón, un departamento y Colombia; rueda con el mapa bloqueado y desbloqueado; PNG rápido frente al botón PNG; márgenes de la impresión nativa (banda de 7–9 mm en 10 combinaciones). |
+| Funciones sin aserción previa (RT1-03) | Escala gráfica y numérica en mundo, Japón, un departamento y Colombia; rueda con el mapa bloqueado y desbloqueado; PNG rápido frente al botón PNG con comparación de píxeles RGBA; márgenes de la impresión nativa (banda de 7–9 mm en 10 combinaciones). |
 | Accesibilidad y adaptación | Ocho anchuras, navegación por teclado, foco al cerrar el diálogo, acceso a PNG en el ancho mínimo y reglas A/AA de axe en pestañas y vista previa móvil. La prueba automática cubre una parte de WCAG. |
 
 ### Cómo interpretar los fallos
@@ -76,7 +76,7 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 - **XFAIL** identifica un síntoma comprobado de v2.0. Cada marca es estricta y se limita a la excepción `KnownBaselineFailure`, que la prueba solo emite al reconocer ese síntoma. Un timeout, un error de consola o un resultado inesperado siguen siendo fallos.
 - **XPASS** falla la ejecución. Al corregir un defecto, elimina su marca y conserva la aserción del resultado esperado.
 
-Casos marcados: H-04 (paginación nativa), H-08 (rango y duplicación), H-10 (legibilidad impresa), H-11 (capitalización y etiquetas ambiguas), H-16 (búsqueda sin resultados), H-19 (título extremo), los créditos ausentes de PNG y PDF (T5) y los dos puntos insulares de Malpelo y Gorgona, que el contorno de v2.0 no cubre. Estos dos últimos están **pendientes de decisión cartográfica** de Nicolás: la prueba mide cobertura geométrica y no afirma soberanía ni qué debe contener el contorno.
+Casos marcados: H-04 (paginación nativa), H-08 (rango y duplicación), H-10 (legibilidad impresa), H-11 (capitalización y etiquetas ambiguas), H-16 (búsqueda sin resultados), H-19 (título extremo), los dos casos independientes de créditos ausentes de PNG y PDF (T5) y los dos puntos insulares de Malpelo y Gorgona, que el contorno de v2.0 no cubre. Estos dos últimos están **pendientes de decisión cartográfica** de Nicolás: la prueba mide cobertura geométrica y no afirma soberanía ni qué debe contener el contorno.
 
 ## Alcance pendiente (RT1-06)
 
