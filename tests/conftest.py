@@ -6,13 +6,13 @@ from pathlib import Path
 import platform
 import re
 import sys
-from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 import pytest
 
+from scratch import external_directory
 from appserver import PREFIX, AppServer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,12 +73,8 @@ def app_url():
 
 @pytest.fixture(scope="session")
 def artifacts():
-    # Forzar una raíz temporal externa al checkout incluso con TMPDIR personalizado.
-    external = Path("/tmp").resolve()
-    if external.is_relative_to(ROOT):
-        pytest.fail("Los artefactos de prueba requieren un directorio temporal externo")
-    with TemporaryDirectory(prefix="ems-regression-", dir=external) as directory:
-        yield Path(directory)
+    with external_directory("ems-regression-") as directory:
+        yield directory
 
 
 @pytest.fixture

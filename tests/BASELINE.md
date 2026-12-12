@@ -1,5 +1,7 @@
 # Resultados de la línea base v2.0
 
+> HTML anterior al retiro del CNMH — histórico, no reproducible; no recuperar. Los comandos con `--baseline-v2` registran ejecuciones pasadas. Para probar la versión vigente, sigue [el README](README.md).
+
 **Tarea:** [Issue #5](https://github.com/bugene99/educational-map-studio/issues/5). **Base de la rama:** `74be5c56b0b428dd012b72a83bb8e722f2e27d6b` de `main`. **HTML:** blob `ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b`, SHA-256 `9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08`.
 
 ## Entorno y comandos
@@ -140,3 +142,27 @@ Python 3.12.14, pytest 9.0.2, Playwright 1.62.0, Chromium 156.0.8078.79 y axe-co
 
 - `./tests/run.sh`: **121 aprobadas, 21 XFAIL estrictos y 2 fallos ordinarios de impresión**, con 4 casos de rendimiento deseleccionados. Las 20 huellas y la prueba del catálogo pasaron.
 - `python tests/mutation_check.py`: **5/5 detectadas**, con M4 detectada en las diez combinaciones de impresión. El comprobador terminó con código 0.
+
+## T1.1 tras #26 · Windows · #17 y #19
+
+Codex integró `e962613` en el worktree de `test/regression-v2-hardening` sobre `87df15f`. El HTML de Git conserva el blob `4f6743cc47bf886c090b07e3bb1b7f895fdff9e1` (SHA-256 `c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835`). La copia que leyó pytest tenía 569 finales CRLF (SHA-256 `87415478944a132b5316110863b798a8f1a7d206b67cd5572bb8feecc2343338`). La normalización en memoria a LF confirmó la identidad con Git.
+
+**Entorno** — Windows, Python 3.12.10, pytest 9.0.2, Playwright 1.62.0 y Chromium 151.0.7922.34 de Playwright. Entorno existente en `$env:LOCALAPPDATA\EMS\test-venv`. Comandos de PowerShell en [README.md](README.md). Cada ejecución se hizo por separado.
+
+- Intento preliminar antes de añadir el caso de limpieza y centralizar el acceso a `printLimit` — 145 aprobadas, 16 XFAIL y dos errores en un caso (946,94 s). En la preparación de Bogotá, la navegación local agotó 60 s y en el cierre se registró `net::ERR_NETWORK_IO_SUSPENDED`. No se elevó el timeout ni se marcó el caso como XFAIL.
+- Dos pasadas funcionales posteriores — **147 aprobadas, 16 XFAIL estrictos, 4 de rendimiento excluidas**, sin errores ni fallos inesperados en ambas (795,80 y 794,57 s). Pasaron las 29 nativas de #26, las 20 huellas SVG intactas y la limpieza tras una excepción. H-04 retirado. Los dos XFAIL de créditos comprueban Natural Earth en metadatos o texto, sin certificar la atribución visible de todas las fuentes.
+- Mutaciones dirigidas — **5/5** con código 0, incluida la repetición con el entorno temporal de los hijos aislado. M1 detectada en Japón, M2 en rueda, M3 en PNG rápido, M4 en las diez combinaciones al pasar de 10 a 25 mm y M5 en la cita. Sin `--full`. Tras la última ejecución no quedaron directorios de sesión, mutación o limpieza del arnés en el temporal del sistema.
+- Rendimiento — **4/4** en cada pasada (387,62 y 416,55 s). Cinco cargas frías por perfil. Medianas en ms salvo la última columna.
+
+| Pasada | Perfil | DOMContentLoaded | Primera acción | Colombia | PNG 300 DPI | PDF 300 DPI | Heap JS (MiB) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | escritorio | 1828 | 2128 | 558 | 1533 | 2129 | 17.27 |
+| 1 | cpu-x4 | 17054 | 18511 | 3033 | 7224 | 8828 | 17.19 |
+| 1 | movil-10mbps | 12588 | 13303 | 2562 | 5912 | 6974 | 17.36 |
+| 2 | escritorio | 1879 | 2180 | 557 | 1637 | 2125 | 17.27 |
+| 2 | cpu-x4 | 17255 | 20055 | 3632 | 7614 | 9165 | 17.11 |
+| 2 | movil-10mbps | 12532 | 13289 | 2793 | 6437 | 8082 | 17.34 |
+
+Transferencia inicial de 8.704.137 bytes, cuerpo gzip de 8.703.837 bytes y 25.211.858 bytes decodificados. Al cambiar a Colombia se midieron 0 bytes adicionales. Para la importación de 19.998.261 bytes las duraciones fueron 15.319 y 13.534 ms, con intervalos máximos entre fotogramas de 6.766 y 6.533 ms. El presupuesto de 10 s se aplica al intervalo. Los tiempos son locales y variables. No se evaluó el rendimiento de un teléfono físico.
+
+No se ejecutaron Linux, Actions, Firefox, WebKit ni impresoras físicas. La instalación desde cero queda sin probar. No se recuperó el HTML histórico del CNMH ni se regeneraron huellas.

@@ -8,11 +8,13 @@ los demás casos funcionales. Los errores de ejecución invalidan la comprobaci�
 """
 
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+
+from scratch import external_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 DETECTED = 10
@@ -34,8 +36,8 @@ MUTANTS = {
         "test_guards.py::test_quick_png_matches_the_export_png",
     ),
     "M4-margen-impresion": (
-        "@page{size:landscape;margin:8mm}",
-        "@page{size:landscape;margin:25mm}",
+        "const m=$('marginCm').valueAsNumber,manual=",
+        "const m=$('marginCm').valueAsNumber+1.5,manual=",
         "test_exports.py::test_native_print_single_page",
     ),
     "M5-cita-freire": (
@@ -77,7 +79,12 @@ def probe(selector, full):
     if not full:
         args.append(selector)
     status = pytest.main(args, plugins=[MutationReports()])
-    if status == pytest.ExitCode.TESTS_FAILED and detected and not unexpected:
+    valid = bool(detected)
+    if selector == MUTANTS["M4-margen-impresion"][2]:
+        valid = detected == executed and len(detected) == 10
+    elif selector == MUTANTS["M1-inversa-robinson"][2]:
+        valid = f"{selector}[japon]" in detected
+    if status == pytest.ExitCode.TESTS_FAILED and valid and not unexpected:
         print(f"Aserciones previstas: {', '.join(sorted(detected))}")
         return DETECTED
     if status == pytest.ExitCode.OK and executed:
@@ -97,16 +104,22 @@ def main():
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     pending = []
-    with TemporaryDirectory(prefix="ems-mutant-", dir="/tmp") as scratch:
+    with external_directory("ems-mutant-") as scratch:
+        # El hijo ve la copia como raíz y no podría reconocer el checkout original en TMPDIR.
+        child_env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        child_env.update(dict.fromkeys(("TMPDIR", "TMP", "TEMP"), str(scratch)))
         for name, (old, new, selector) in MUTANTS.items():
             assert html.count(old) == 1, f"{name}: la cadena original aparece {html.count(old)} veces"
-            target = Path(scratch) / name
+            target = scratch / name
             shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "docs", "__pycache__"))
             (target / "index.html").write_text(html.replace(old, new), encoding="utf-8")
             command = [sys.executable, "-m", "mutation_check", "--probe", selector]
             if args.full:
                 command.append("--full")
-            result = subprocess.run(command, cwd=target / "tests", capture_output=True, text=True)
+            result = subprocess.run(
+                command, cwd=target / "tests", capture_output=True, encoding="utf-8",
+                env=child_env,
+            )
             if result.returncode == DETECTED:
                 print(f"{name}: DETECTADA · {result.stdout.strip().splitlines()[-1]}", flush=True)
                 continue

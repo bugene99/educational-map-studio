@@ -81,6 +81,7 @@ INTERNAL_SYMBOLS = {
     "project": "function",             # (lon, lat) -> [x, y] en unidades del mapa
     "svgBlob": "function",             # (ancho, alto) -> Blob SVG serializado
     "printLayout": "function",         # () -> {w, ...} medidas de impresión en cm
+    "printLimit": "function",          # (layout) -> ancho máximo con créditos, en cm
     "exportView": "function",          # () -> {w, ...} encuadre de exportación
     "countries": "object",             # [{code, name, path, label, bounds, ...}]
     "embeddedDepartments": "object",   # FeatureCollection de 33 departamentos (WGS 84)
@@ -111,6 +112,7 @@ _INTERNALS_JS = {
         }
     }""",
     "country_names": "codes => codes.map(code => (countries.find(c => c.code === code) || {}).name || null)",
+    "print_limit": "() => printLimit(printLayout())",
     "print_points_per_unit": "() => printLayout().w / exportView().w / 2.54 * 72",
     "svg_description": """async () => {
         const text = await svgBlob('19cm', '19cm').text();
@@ -183,6 +185,9 @@ class Internals:
 
     def country_names(self, codes):
         return self.page.evaluate(_INTERNALS_JS["country_names"], codes)
+
+    def print_limit(self):
+        return self.page.evaluate(_INTERNALS_JS["print_limit"])
 
     def print_points_per_unit(self):
         return self.page.evaluate(_INTERNALS_JS["print_points_per_unit"])

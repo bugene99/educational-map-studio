@@ -8,6 +8,7 @@ import threading
 
 import pytest
 
+import scratch
 from appserver import PREFIX, AppServer, content_type, is_text
 
 SAMPLES = {
@@ -23,15 +24,15 @@ SAMPLES = {
 
 
 @pytest.fixture
-def served(tmp_path):
+def served(workdir):
     for name, (text, _) in SAMPLES.items():
-        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(text, encoding="utf-8")
-    (tmp_path / "img" / "a.png").write_bytes(b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 20)
-    (tmp_path / "tests").mkdir()
-    (tmp_path / "tests" / "secreto.json").write_text("{}")
-    (tmp_path / ".oculto.json").write_text("{}")
-    with AppServer(("127.0.0.1", 0), tmp_path) as server:
+        (workdir / name).parent.mkdir(parents=True, exist_ok=True)
+        (workdir / name).write_text(text, encoding="utf-8")
+    (workdir / "img" / "a.png").write_bytes(b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 20)
+    (workdir / "tests").mkdir()
+    (workdir / "tests" / "secreto.json").write_text("{}")
+    (workdir / ".oculto.json").write_text("{}")
+    with AppServer(("127.0.0.1", 0), workdir) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -91,7 +92,18 @@ def test_server_keeps_blocking_private_and_missing_paths(served, path):
     assert fetch(served, path)[0] == 404
 
 
-def test_server_is_isolated_from_the_checkout(served, tmp_path):
+def test_server_is_isolated_from_the_checkout(served, workdir):
     # Dos servidores con raíces distintas conviven en puertos efímeros propios.
-    assert served.root == tmp_path.resolve()
+    assert served.root == workdir.resolve()
     assert served.server_port > 0
+
+
+def test_external_directory_cleanup_on_failure(monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.setattr(scratch, "gettempdir", lambda: str(root / "tests"))
+    with pytest.raises(RuntimeError, match="fallo simulado"):
+        with scratch.external_directory("ems-cleanup-") as location:
+            assert not location.resolve().is_relative_to(root)
+            (location / "artifact.txt").write_text("test", encoding="utf-8")
+            raise RuntimeError("fallo simulado")
+    assert not location.exists()

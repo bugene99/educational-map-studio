@@ -15,7 +15,7 @@ def test_internal_symbol_contract(page):
     # RT1-01: lista exacta de símbolos de index.html de los que dependen las pruebas. T3 debe
     # conservarlos (o exponer una interfaz equivalente) y adaptar `support.Internals` en el mismo PR.
     assert internals(page).symbol_types() == INTERNAL_SYMBOLS
-    assert set(INTERNAL_SYMBOLS) == {"project", "svgBlob", "printLayout", "exportView",
+    assert set(INTERNAL_SYMBOLS) == {"project", "svgBlob", "printLayout", "printLimit", "exportView",
                                      "countries", "embeddedDepartments", "embeddedNational"}
 
 

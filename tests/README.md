@@ -9,18 +9,44 @@ El punto de partida es el [Issue #5](https://github.com/bugene99/educational-map
 Desde la raíz del repositorio, con Python 3.12, npm y las bibliotecas del sistema que requiere Chromium:
 
 ```sh
-python3.12 -m venv /tmp/ems-test-venv
-. /tmp/ems-test-venv/bin/activate
+python3.12 -m venv "$HOME/.venvs/ems-test"
+. "$HOME/.venvs/ems-test/bin/activate"
 python -m pip install -r tests/requirements.txt
 npm install --prefix "$VIRTUAL_ENV" --no-audit --no-fund --save-exact axe-core@4.10.3
 python -m playwright install chromium
 ```
 
-`python -m playwright install chromium` instala el navegador que Playwright 1.62.0 asocia a su paquete: según la [revisión de T1](https://github.com/bugene99/educational-map-studio/pull/15) es **Chrome for Testing 151.0.7922.34**, no el Chromium 156 con el que Codex fijó la línea base, y no se comprobó aquí. Para elegir el navegador usa `export EMS_CHROMIUM=/ruta/a/chromium`. La línea base se verificó con **Chromium 156.0.8078.79** (Codex) y con **Chrome for Testing 158.0.8127.88** (T1.1): las 20 huellas SVG y todos los resultados coincidieron, así que la dependencia de la versión exacta es menor de lo que se suponía. La cabecera de pytest identifica Python, Playwright y el blob y SHA-256 de `index.html`. El resumen muestra la versión del Chromium que usaron las pruebas si se abrió un navegador (`ems: …`). Si axe-core se instaló en otra ruta, define `EMS_AXE_PATH` con la ubicación de `axe.min.js`. Un paquete axe ausente o de otra versión falla cuando se prueba accesibilidad.
+### Windows con PowerShell
+
+Desde la raíz del worktree, instala una vez en un entorno externo. Si ya existe y tiene las dependencias fijadas, pasa directamente al segundo bloque. Se necesitan Python 3.12 y npm.
+
+```powershell
+$venv = Join-Path $env:LOCALAPPDATA 'EMS\test-venv'
+py -3.12 -m venv $venv
+$python = Join-Path $venv 'Scripts\python.exe'
+& $python -m pip install -r tests/requirements.txt
+npm.cmd install --prefix $venv --no-audit --no-fund --save-exact axe-core@4.10.3
+& $python -m playwright install chromium
+```
+
+Ejecuta las tres órdenes por separado, sin otras cargas durante rendimiento. Comprueba que `$LASTEXITCODE` sea cero después de cada una. No hace falta activar el entorno ni cambiar la política de PowerShell.
+
+```powershell
+$python = Join-Path $env:LOCALAPPDATA 'EMS\test-venv\Scripts\python.exe'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+& $python -m pytest tests -m 'not performance' -v
+& $python tests/mutation_check.py
+& $python -m pytest tests -m performance -v -s
+```
+
+El arnés usa el directorio temporal del sistema. Si su ruta resuelta está dentro del checkout, usa el directorio padre del checkout, que debe admitir escritura. Cada sesión aísla las descargas y los archivos de cada prueba. Las copias mutadas se crean en otro directorio externo. Ambos se eliminan al salir del contexto, incluso si falla una aserción. Los informes solicitados explícitamente por el operador se conservan.
+
+Playwright 1.62.0 instala Chromium 151.0.7922.34 en el entorno Windows verificado. Las referencias históricas también incluyen Chromium 156 y 158. Para usar otro ejecutable, define `EMS_CHROMIUM` con su ruta. La cabecera de pytest identifica Python, Playwright y el blob y SHA-256 de `index.html`. El resumen muestra la versión del Chromium que usaron las pruebas si se abrió un navegador (`ems: …`). Si axe-core se instaló en otra ruta, define `EMS_AXE_PATH` con la ubicación de `axe.min.js`. Un paquete axe ausente o de otra versión falla cuando se prueba accesibilidad.
 
 Las versiones de Python y de sus paquetes de prueba se documentan en [resultados de línea base](BASELINE.md) y [requirements.txt](requirements.txt). Las herramientas se instalan localmente para el arnés. Playwright y pyproj se distribuyen bajo Apache-2.0 y MIT, respectivamente. PyMuPDF se usa bajo AGPL y axe-core bajo MPL-2.0. No se añaden paquetes a la aplicación ni se copian sus distribuciones al repo.
 
-## Ejecutar
+## Ejecutar en Linux
 
 ```sh
 ./tests/run.sh
@@ -28,7 +54,7 @@ Las versiones de Python y de sus paquetes de prueba se documentan en [resultados
 
 `run.sh` comprueba que las dependencias se importan con el `python` activo (o `EMS_PYTHON`) y falla con un mensaje claro si no. La suite se elige con `EMS_SUITE=functional|performance|all`; no pases `-m` ni `-n`. **No se admite ejecución en paralelo** (`pytest-xdist`): las pruebas comparten navegador y servidor por sesión. Cada prueba escribe en su propio subdirectorio de la raíz temporal externa (fixture `workdir`), de modo que no colisionan los nombres.
 
-Por defecto se comprueba el HTML actual con la cobertura de diez ríos y Detallada desactivada. `--baseline-v2` está reservado a copias históricas que ya estén disponibles y autorizadas. Comprueba el SHA-256 del HTML original y selecciona los contratos y las huellas históricas. Puedes pasar opciones de pytest como `-k svg_reference` o `--junitxml=/tmp/ems.xml`.
+Por defecto se comprueba el HTML actual con la cobertura de diez ríos y Detallada desactivada. `--baseline-v2` está reservado a copias históricas que ya estén disponibles y autorizadas. Comprueba el SHA-256 del HTML original y selecciona los contratos y las huellas históricas. Puedes pasar opciones de pytest como `-k svg_reference` o `--junitxml="$HOME/ems.xml"`.
 
 Ejecuta rendimiento por separado, sin otras cargas concurrentes:
 
@@ -44,11 +70,13 @@ El perfil usa cinco cargas frías por escenario con Chromium nuevo y caché desa
 
 ## Contrato con T3: símbolos internos de `index.html`
 
-Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través de `support.Internals` (función `internals(page)`): `project`, `svgBlob`, `printLayout`, `exportView`, `countries`, `embeddedDepartments` y `embeddedNational`. `test_internal_symbol_contract` fija la lista y el tipo de cada uno. Si T3 los encapsula (módulos ES, IIFE, carga asíncrona de `data/`), debe **conservarlos con la misma firma y semántica** como globales de script clásico o exponer una interfaz de pruebas mínima y documentada, y adaptar `support.py` en el mismo PR. Cualquier otro cambio de `tests/` en T3 requiere revisión aparte. Si los datos pasan a cargarse de forma asíncrona, la aplicación necesitará una señal de disponibilidad (p. ej. `data-ready`), cambio que debe aprobarse en T3; este PR no toca la aplicación.
+Las pruebas leen ocho símbolos globales de `index.html`, y **solo** a través de `support.Internals` (función `internals(page)`): `project`, `svgBlob`, `printLayout`, `printLimit` (añadido por #26), `exportView`, `countries`, `embeddedDepartments` y `embeddedNational`. `test_internal_symbol_contract` fija la lista y el tipo de cada uno. Si T3 los encapsula (módulos ES, IIFE, carga asíncrona de `data/`), debe **conservarlos con la misma firma y semántica** como globales de script clásico o exponer una interfaz de pruebas mínima y documentada, y adaptar `support.py` en el mismo PR. Cualquier otro cambio de `tests/` en T3 requiere revisión aparte. Si los datos pasan a cargarse de forma asíncrona, la aplicación necesitará una señal de disponibilidad (p. ej. `data-ready`), cambio que debe aprobarse en T3; este PR no toca la aplicación.
 
 ## Sensibilidad del arnés
 
 `python tests/mutation_check.py` reproduce en copias temporales fuera del repositorio las cinco mutaciones M1–M5 de la revisión (inversa de Robinson, rueda, PNG rápido, margen de impresión y cita de Freire) y exige que falle la aserción prevista en el cuerpo de la prueba objetivo. Un error de configuración, recolección, preparación o cierre invalida el resultado. `--full` ejecuta la suite funcional completa sobre cada copia. No se guardan copias mutadas.
+
+M4 añade 1,5 cm al margen en el cálculo de impresión de la copia. La prueba compara la salida rasterizada con el margen elegido por el usuario. El mapa centrado puede dejar espacio adicional, pero ningún borde debe invadir la banda reservada y la distancia inferior de los créditos debe coincidir con el margen (tolerancia de 1 mm). Las diez combinaciones de papel y proporción deben detectar la mutación.
 
 ## Huellas SVG y diagnóstico por capa
 
@@ -62,12 +90,12 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 | Referencia cartográfica | Tamaño y SHA-256 de la salida de `svgBlob` en 20 estados, incluidos continentes, países, Colombia, departamentos, variantes territoriales y estilos. Hash del SVG en lugar de capturas con datos sin permiso confirmado. |
 | Proyecciones | PROJ como referencia de Robinson con meridiano 10° E y EPSG:9377. Se incluyen polos, corte e interpolación. El ángulo de la rosa y la escala visible ejercitan la inversa y sus consumidores. |
 | Exportaciones | 20 casos de Carta, Oficio, Legal, A4 y personalizado, en ambas orientaciones a 300/600 DPI, más 4:3 y 3:4 en A4 y un tamaño `exact` válido. Se activan los tres botones de exportación y se verifican página, medidas, imagen, centrado, márgenes, dimensiones en píxeles, pHYs, `viewBox` y rutas SVG. La vista previa y los encuadres íntegro y manual tienen casos independientes. |
-| Impresión nativa | Carta y A4 con cinco proporciones, más configuración predeterminada de Colombia. Se comprueban papel y contenido visible en alguna página antes de evaluar la paginación. Cada combinación de Carta y A4 reutiliza ese PDF para comprobar los márgenes. |
+| Impresión nativa | 29 casos de #26. Una hoja según el papel y la orientación elegidos, contenido del mapa separado de créditos, ancho exacto, restauración de vista, hojas pequeñas o inválidas y atribución por capa. En Carta y A4 con cinco proporciones, Colombia vertical y Antioquia personalizada se miden también los cuatro márgenes. |
 | Texto impreso y superposiciones | Conversión de SVG a puntos, medida de placas, ausencia de solape entre las cajas de rótulos departamentales y control de título largo. El mínimo de 6 pt es provisional y se usa para documentar H-10. |
 | Importación | GeoJSON sintético, líneas, polígonos de agua y ríos anchos, capa departamental válida, valores fuera de rango, datos duplicados, tipo incorrecto y conservación de la última capa válida. La prueba de rendimiento mide el archivo grande. |
 | Puntos territoriales | Controles de pertenencia de la vista de facto observada en el blob de v2.0, y los polígonos «Isla Serranilla» (`SER`) y «Bajo Nuevo» (`BJN`) con sus nombres y puntos interiores, que fallan si cambian. Son una referencia de regresión geométrica. El tratamiento jurídico y la versión por defecto requieren aprobación separada. |
 | Topología e islas | 33 geometrías válidas, unión sin huecos internos, diferencia de área y umbral de solape de 0,01 km², y cuatro puntos de control insulares. |
-| Funciones sin aserción previa (RT1-03) | Escala gráfica y numérica en mundo, Japón, un departamento y Colombia; rueda con el mapa bloqueado y desbloqueado; PNG rápido frente al botón PNG con comparación de píxeles RGBA; márgenes de la impresión nativa (banda de 7–9 mm en 10 combinaciones). |
+| Funciones sin aserción previa (RT1-03) | Escala gráfica y numérica en mundo, Japón, un departamento y Colombia; rueda con el mapa bloqueado y desbloqueado; PNG rápido frente al botón PNG con comparación de píxeles RGBA; márgenes de la impresión nativa (margen elegido en el formulario, medido a 100 DPI). |
 | Accesibilidad y adaptación | Ocho anchuras, navegación por teclado, foco al cerrar el diálogo, acceso a PNG en el ancho mínimo y reglas A/AA de axe en pestañas y vista previa móvil. La prueba automática cubre una parte de WCAG. |
 
 ### Cómo interpretar los fallos
@@ -76,7 +104,9 @@ Las pruebas leen siete símbolos globales de `index.html`, y **solo** a través 
 - **XFAIL** identifica un síntoma comprobado de v2.0. Cada marca es estricta y se limita a la excepción `KnownBaselineFailure`, que la prueba solo emite al reconocer ese síntoma. Un timeout, un error de consola o un resultado inesperado siguen siendo fallos.
 - **XPASS** falla la ejecución. Al corregir un defecto, elimina su marca y conserva la aserción del resultado esperado.
 
-Casos marcados: H-04 (paginación nativa), H-08 (rango y duplicación), H-10 (legibilidad impresa), H-11 (capitalización y etiquetas ambiguas), H-16 (búsqueda sin resultados), H-19 (título extremo), los dos casos independientes de créditos ausentes de PNG y PDF (T5) y los dos puntos insulares de Malpelo y Gorgona, que el contorno de v2.0 no cubre. Estos dos últimos están **pendientes de decisión cartográfica** de Nicolás: la prueba mide cobertura geométrica y no afirma soberanía ni qué debe contener el contorno.
+H-04 se retiró tras #26. Una segunda hoja es un fallo ordinario.
+
+Casos marcados: H-08 (rango y duplicación), H-10 (legibilidad impresa), H-11 (capitalización y etiquetas ambiguas), H-16 (búsqueda sin resultados), H-19 (título extremo), los dos casos independientes de créditos ausentes de PNG y PDF (T5) y los dos puntos insulares de Malpelo y Gorgona, que el contorno de v2.0 no cubre. Estos dos últimos están **pendientes de decisión cartográfica** de Nicolás: la prueba mide cobertura geométrica y no afirma soberanía ni qué debe contener el contorno.
 
 ## Alcance pendiente (RT1-06)
 
@@ -87,7 +117,7 @@ El arnés ejecuta solo Chromium. Firefox y WebKit (y la opción `--browser` con 
 Un cambio de huella señala una diferencia en el SVG exportado. Investiga el estado afectado y contrasta las salidas en privado. Para un cambio deliberado y aprobado, genera las huellas candidatas fuera del repo:
 
 ```sh
-./tests/run.sh -k test_serialized_svg_reference --record-svg /tmp/ems-svg-candidate.json
+./tests/run.sh -k test_serialized_svg_reference --record-svg "$HOME/ems-svg-candidate.json"
 ```
 
 Compara las parejas de huellas y resúmenes candidatas con la referencia efectiva del perfil actual. Incorpora únicamente cambios justificados a `svg-after-cnmh.json` y conserva el archivo histórico. El registro contiene tamaños, hashes y resúmenes por capa. Una diferencia inexplicada requiere investigación. Para PNG y PDF se comparan propiedades semánticas, ya que fecha, codificación u otros metadatos pueden variar.
