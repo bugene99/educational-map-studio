@@ -5,7 +5,7 @@ Uso:
   python3 tools/inventario_datos.py                 # muestra el inventario resumido
   python3 tools/inventario_datos.py --json SALIDA   # guarda el inventario completo (sin geometrías)
   python3 tools/inventario_datos.py --actualizar    # reescribe las medidas de data/manifiesto.json
-                                                    # y tools/referencia/huellas_v2.json
+                                                    # y tools/referencia/huellas_actuales.json
   python3 tools/inventario_datos.py --comprobar     # falla si el manifiesto no corresponde al HTML
 
 Solo lee el HTML. No escribe geometrías: guarda tamaños, recuentos, extensiones y SHA-256.
@@ -50,7 +50,7 @@ def inventory(html: Path, *, with_brotli: bool = False) -> dict:
         "datos_bytes": data_bytes,
         "datos_fraccion": round(data_bytes / len(data), 5),
         "resto": {
-            "descripcion": "HTML, CSS, JS y textos sin los 18 bloques",
+            "descripcion": "HTML, CSS, JS y textos sin los 16 bloques",
             "bytes": len(rest.encode("utf-8")),
             "gzip6": ed.gzip_size(rest, 6),
         },
@@ -70,7 +70,7 @@ def feature_fingerprints(html: Path) -> dict:
         result[spec.id] = entry
     return {
         "descripcion": (
-            "Huellas de la forma normal geométrica de v2.0 (tools/ems_datos.py). "
+            "Huellas de la forma normal geométrica del index.html vigente (tools/ems_datos.py). "
             "Las de entidad son los 16 primeros caracteres hexadecimales del SHA-256. "
             "No contienen coordenadas."
         ),
@@ -133,7 +133,7 @@ def check_manifest(inv: dict, manifest_path: Path, fingerprints_path: Path, html
                 problems.append(f"{block['id']}: fuente desconocida {source}")
     stored = json.loads(fingerprints_path.read_text(encoding="utf-8"))
     if stored != feature_fingerprints(html):
-        problems.append("tools/referencia/huellas_v2.json no coincide con el HTML")
+        problems.append("tools/referencia/huellas_actuales.json no coincide con el HTML")
     return problems
 
 
@@ -150,8 +150,8 @@ def main() -> int:
     if args.json:
         args.json.write_text(json.dumps(inv, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.actualizar:
-        if inv["sha256"] != ed.V2_SHA256:
-            print("Aviso: el HTML no es el blob v2.0 auditado; las huellas dejarán de ser la referencia v2.0.")
+        if inv["sha256"] != ed.REFERENCE_SHA256:
+            print("Aviso: el HTML no es el index.html de referencia; las huellas dejarán de ser la referencia vigente.")
         update_manifest(inv, ed.MANIFEST)
         ed.FINGERPRINTS.parent.mkdir(parents=True, exist_ok=True)
         ed.FINGERPRINTS.write_text(
@@ -168,7 +168,7 @@ def main() -> int:
     print(f"{'bloque':32} {'línea':>5} {'bytes':>11} {'gzip6':>10} {'vértices':>9}  escritura")
     for bid, b in sorted(inv["bloques"].items(), key=lambda kv: -kv[1]["bytes"]):
         print(f"{bid:32} {b['linea']:>5} {b['bytes']:>11,} {b['gzip6']:>10,} {b['vertices']:>9,}  {b['escritura']}")
-    print(f"{'datos (18 bloques)':32} {'':>5} {inv['datos_bytes']:>11,}   ({inv['datos_fraccion']:.2%} del archivo)")
+    print(f"{'datos (16 bloques)':32} {'':>5} {inv['datos_bytes']:>11,}   ({inv['datos_fraccion']:.2%} del archivo)")
     print(f"{'resto (HTML/CSS/JS)':32} {'':>5} {inv['resto']['bytes']:>11,} {inv['resto']['gzip6']:>10,}")
     print(f"{'index.html':32} {'':>5} {inv['bytes']:>11,} {inv['gzip6']:>10,}  sha256 {inv['sha256'][:16]}…")
     return 0

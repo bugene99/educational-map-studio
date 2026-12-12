@@ -13,7 +13,7 @@ Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](.
 1. Separar los datos del código **sin cambiar el comportamiento** (T3). Las mismas huellas SVG y los mismos resultados de T1.
 2. Reducir la descarga inicial hacia la meta propuesta en PLAN.md (≤ 3.000.000 B comprimidos), **sin perder precisión** donde se usa (T6).
 3. Mantener HTML, CSS y JS estáticos, sin framework, sin compilador obligatorio y sin backend. Rutas relativas válidas bajo `/educational-map-studio/` en GitHub Pages.
-4. Trazar cada archivo de datos hasta su fuente y licencia. Poder **retirar o sustituir una fuente** (CNMH) sin tocar las demás.
+4. Trazar cada archivo de datos hasta su fuente y licencia. Poder **retirar o sustituir una fuente** sin tocar las demás (como ya ocurrió con el CNMH en el PR #22).
 5. No incorporar geometrías nuevas sin autorización. Los archivos de `data/` que contengan geometría de terceros solo se crearán en T3, con la aprobación de Nicolás y el estado de licencia registrado.
 
 ---
@@ -22,12 +22,12 @@ Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](.
 
 | Elemento | Bytes | gzip -6 | Brotli 11 |
 | --- | ---: | ---: | ---: |
-| `index.html` completo | 36.099.407 | 12.482.453 | 7.144.392 |
-| Código, HTML y CSS (sin los 18 bloques) | 122.680 | 38.246 | 33.093 |
-| Datos | 35.976.727 | — | — |
+| `index.html` completo (`main` tras el PR #22) | 25.206.166 | 8.702.171 | 5.029.589 |
+| Código, HTML y CSS (sin los 16 bloques) | 121.819 | 38.026 | 32.895 |
+| Datos | 25.084.347 | — | — |
 
 - **Todo se descarga al cargar.** Cambiar a Colombia transfiere 0 B adicionales (BASELINE.md). La primera acción con red móvil simulada tarda unos 12 s, y la descarga domina.
-- **Además, al cargar** se insertan en el DOM, ocultos, los 47 trazados Robinson de `catalogRows` (5,45 MB de texto) **[L]**.
+- **Además, al cargar** `makeRiverCatalog` proyecta 10 ríos (9 de `riverLines` y el Bogotá) y `populateRiverPaths` inserta sus trazados en el DOM **[L]**.
 
 ---
 
@@ -44,18 +44,17 @@ data/
   mundo/                    paquete inicial (Natural Earth + tablas propias)
     capas-ne.js             svg.landLayer, coastLayer, borderLayer, riverLayer, lakeLayer
     paises-ne.js            countries, projTable, labels
-    rios-indice.js          nombres, recuentos y marcas del catálogo (sin trazados)
+    rios-indice.js          (opcional) nombres del catálogo de 10 ríos; hoy se calculan en el arranque
   colombia/                 paquete bajo demanda
     dane-ytolosa.js         embeddedDepartments, embeddedNational, islandCards
     ne-contexto.js          localContext, COLOMBIA_CONTEXT_PATH, riverLines
     osm-bogota.js           bogotaGeometry                     (ODbL: archivo propio, aviso propio)
-    cnmh-rios.js            localCatalog                       (BLOQUEO: archivo aislado, retirable)
 tools/                      no se despliega
 tests/                      no se despliega
 docs/                       no se despliega
 ```
 
-**Un archivo por fuente y licencia.** Así cada archivo lleva su aviso, se puede sustituir (por ejemplo, CNMH por OSM según ALTERNATIVAS_HIDROGRAFICAS.md) y la publicación puede excluir lo que no esté autorizado.
+**Un archivo por fuente y licencia.** Así cada archivo lleva su aviso, se puede sustituir o retirar sin tocar las demás y la publicación puede excluir lo que no esté autorizado.
 
 ### 3.1 Formato de los paquetes en T3: scripts clásicos que registran literales idénticos
 
@@ -63,14 +62,14 @@ Propuesta para T3. Cada archivo de datos es un script clásico con este formato:
 
 ```js
 /* Fuente: Natural Earth 1:10m · dominio público · ver data/manifiesto.json */
-EMS.datos.registrar("js.countries", [{"id":"0", … }]);   // literal idéntico al de v2.0
+EMS.datos.registrar("js.countries", [{"id":"0", … }]);   // literal idéntico al de index.html
 ```
 
 **Por qué un script clásico y no JSON con `fetch`** **[L]/[H]**:
 
 - **Sincronía.** Los `<script src>` clásicos se ejecutan en orden y de forma síncrona. Es la misma semántica que el monolito: no obliga a convertir en asíncronas las 30+ funciones que leen datos al cargar. Es el cambio de menor riesgo para T3.
 - **Uso con `file://`.** `<script src>` funciona al abrir el archivo localmente; `fetch()` de JSON no. Así T3 no fuerza la decisión pendiente de Nicolás sobre perder `file://` (REVISION_CLAUDE_V2 §8).
-- **Ámbito.** Las constantes declaradas con `const` en el nivel superior de scripts clásicos comparten el ámbito global. Aun así se propone un registro explícito (`EMS.datos`) para no crear 18 globales nuevas. Los bloques que hoy están dentro de funciones autoejecutables (`COLOMBIA_CONTEXT_PATH`, `islandCards`, `riverLines`) pasan a leerse del registro con una línea cada uno.
+- **Ámbito.** Las constantes declaradas con `const` en el nivel superior de scripts clásicos comparten el ámbito global. Aun así se propone un registro explícito (`EMS.datos`) para no crear 16 globales nuevas. Los bloques que hoy están dentro de funciones autoejecutables (`COLOMBIA_CONTEXT_PATH`, `islandCards`, `riverLines`) pasan a leerse del registro con una línea cada uno.
 - **Identidad de los valores.** `extraer_datos.py` ya produce el texto exacto de cada literal. Envolverlo no cambia el valor que ve el código, de modo que el DOM, y con él el SVG serializado, no cambia.
 - **Coste.** El JSON con `fetch` no ejecuta código y es más fácil de consumir por otras herramientas. Se puede adoptar en T6, junto con la carga asíncrona, si Nicolás acepta perder `file://`. La herramienta de extracción ya separa el literal del envoltorio.
 
@@ -98,7 +97,7 @@ En T3a todos los paquetes se cargan de forma síncrona, antes del código. Es la
 | Dependencia | Riesgo | Mitigación |
 | --- | --- | --- |
 | `countries` y `projTable` se usan al cargar (continentes, `col`) | Un paquete ausente rompe el arranque | Paquete mundial síncrono. `EMS.datos.requerir(id)` falla con un mensaje claro |
-| `catalogRows` se lee para el selector de ríos al cargar | Si se retiran los trazados, el selector necesita los nombres | Índice `rios-indice.js` (41 nombres, `count`, `line`) y trazados Robinson calculados desde `localCatalog` **solo si alguna vista los necesita**: hoy ninguna (H-13) |
+| `catalogRows` y `localCatalog` son variables calculadas por `makeRiverCatalog` a partir de `riverLines` y `bogotaGeometry` | Si estos bloques se cargan después, el catálogo queda vacío | `ne-contexto.js` y `osm-bogota.js` se ejecutan antes del script que llama a `makeRiverCatalog`. La opción «Detallada» está desactivada; su código se conserva para reactivarla con una fuente autorizada |
 | `originals` (línea 116) toma los nodos de las capas SVG | Si `d` se asigna después, el cambio de proyección restaura capas vacías | `capas-ne.js` se ejecuta antes del primer script de la aplicación. Lo comprueba T1 (Colombia → Mundo) |
 | Cadena de reasignaciones (`renderLabels` ×3, `applyRegionStyles` ×5, `update`, `updateCatalog`, `syncProtection`) | Cambiar el orden de los scripts cambia el resultado | T3 mueve los 7 `<script>` a 7 archivos, **en el mismo orden y sin editar su interior** salvo las lecturas de datos. La unificación del flujo de render es otra tarea |
 | `initializeDepartments()` se ejecuta al cargar en Robinson | Con carga diferida, Colombia aún no está | En T3b, inicializar al recibir el paquete. `changeScope` espera la promesa (§7) |
@@ -114,7 +113,7 @@ Cada eliminación exige rastrear referencias y tener una prueba que falle si se 
 | Paso | Cambio | Prueba de aceptación | Ahorro gzip -6 inicial |
 | --- | --- | --- | ---: |
 | L1 | Retirar `SAN_ANDRES_PATH` y `SAN_ANDRES_BOUNDS` (0 referencias) | T1 completo, huellas SVG incluidas | 1.085 |
-| L2 | Sustituir los trazados de `catalogRows` por un índice de nombres. Hoy no hay ningún estado visible que los use | T1 (`river_catalog_and_representations`) y las 20 huellas SVG. Prueba nueva: el SVG exportado en Robinson no contiene `data-river` | ≈ 1.890.000 |
+| L2 | *(Completada por el PR #22: la retirada del CNMH eliminó `catalogRows` y `localCatalog` como datos.)* | `tests/test_interface.py` y `tests/svg-after-cnmh.json` | ≈ 1.890.000 (ya obtenido) |
 | L3 | Recortar `COLOMBIA_CONTEXT_PATH` a la extensión útil | Modo con tolerancia: Hausdorff = 0 dentro del encuadre nacional ampliado y huella SVG de Colombia **con vecinos** igual | ≈ 160.000 (Colombia) |
 | L4 | Derivar `coastLayer` de `landLayer` (98,6 % de vértices idénticos) | Huella SVG idéntica o, si cambia, aprobación de Nicolás con capturas privadas y tolerancia 0 fuera de los cierres artificiales | hasta ≈ 1.220.000 |
 | L5 | Unificar tierra, costa, fronteras y países en una topología de arcos compartidos | Modo con tolerancia, topología de países (§8, E4), puntos territoriales y capturas | por medir |
@@ -129,23 +128,23 @@ Tamaños de [compresion.json](evidencias/compresion.json). Cada archivo se compr
 
 | Escenario | Inicial gzip -6 | Colombia gzip -6 | Inicial Brotli 11 | Colombia Brotli 11 |
 | --- | ---: | ---: | ---: | ---: |
-| v2.0 monolítico | 12.482.453 | 0 | 7.144.392 | 0 |
-| T3: separación sin cambios (con `catalogRows`) | 9.301.886 | 3.165.697 | 5.456.458 | 1.739.492 |
-| A: + L1 y L2 | 7.410.248 | 3.164.612 | 4.414.048 | 1.738.790 |
-| B: A + recodificación entera **sin pérdida** | **3.931.101** | **1.735.191** | 3.495.009 | 1.521.494 |
-| B + nivel de detalle mundial (ε = 0,77 u) para la vista inicial | **≈ 487.000** | 1.735.191 | ≈ 399.000 | 1.521.494 |
+| Monolito actual (`main` tras el PR #22) | 8.702.171 | 0 | 5.029.589 | 0 |
+| T3: separación sin cambios | 7.410.028 | 1.279.443 | 4.413.850 | 700.701 |
+| A: + L1 (sin `SAN_ANDRES_PATH`) | 7.410.028 | 1.278.358 | 4.413.850 | 699.999 |
+| B: A + recodificación entera **sin pérdida** | **3.930.881** | **689.045** | 3.494.811 | 593.370 |
+| B + nivel de detalle mundial (ε = 0,77 u) para la vista inicial | **≈ 487.000** | 689.045 | ≈ 399.000 | 593.370 |
 
 ### 6.1 Recodificación sin pérdida
 
 Las coordenadas se guardan como enteros escalados a la precisión que ya tienen (10², 10⁴, 10⁵ o 10⁶ según el bloque) y como diferencias entre vértices consecutivos.
 
-**Verificación** **[C]:** decodificar reproduce **exactamente** el texto de los 2,9 millones de coordenadas de los trazados SVG (0 diferencias) y el valor exacto de las coordenadas GeoJSON. Así el SVG exportado puede conservar sus huellas, siempre que el decodificador JS formatee con la misma regla:
+**Verificación** **[C]:** decodificar reproduce **exactamente** el texto de las coordenadas de los trazados SVG (0 diferencias) y el valor exacto de las coordenadas GeoJSON. Así el SVG exportado puede conservar sus huellas, siempre que el decodificador JS formatee con la misma regla:
 - `toFixed(N)` en los bloques de escritura «fijo-N»;
 - sin ceros finales en los bloques «mínimo-hasta-N».
 
 **Por medir en T6:** el decodificador (estimado en menos de 2 KB) y su tiempo en el navegador.
 
-**Conclusión:** sin perder precisión, el inicial baja de 12,48 MB a unos 3,93 MB con gzip. **No alcanza los 3 MB solo con eso.**
+**Conclusión:** sin perder precisión, el inicial baja de 8,70 MB a unos 3,93 MB con gzip. **No alcanza los 3 MB solo con eso.**
 
 ### 6.2 Niveles de detalle (LOD)
 
@@ -169,7 +168,7 @@ Esto confirma la conclusión de REVISION_CLAUDE_V2 §10.3: la meta exige niveles
 
 ### 6.3 Compresión del alojamiento
 
-- El monolito es 43 % menor con Brotli 11 que con gzip -6. Los paquetes recodificados ganan menos (11–13 %).
+- El monolito es 42 % menor con Brotli 11 que con gzip -6. Los paquetes recodificados ganan menos (11 %).
 - **Pendiente verificar** qué codificación sirve GitHub Pages en cada tipo MIME. No se debe planificar el presupuesto con Brotli hasta medirlo en el despliegue (PLAN.md, fase 6).
 - Pages no permite servir archivos `.br`/`.gz` precomprimidos con su `Content-Encoding`. Todo cálculo de la meta debe hacerse con **gzip**.
 
@@ -200,7 +199,7 @@ Niveles, de más estricto a más tolerante. Cada cambio de datos declara qué ni
 | Nivel | Qué garantiza | Herramienta | Estado |
 | --- | --- | --- | --- |
 | **E0 · bytes** | La reconstrucción del monolito es idéntica | `reconstruir_html.py` (SHA-256) | **Implementado y superado** **[C]** |
-| **E1 · huellas geométricas** | Mismos vértices, partes, orden y atributos en los 18 bloques y en cada entidad (258 países, 33 departamentos, 40 ríos, 5 capas…), aunque cambie la escritura | `validar_equivalencia.py` (modo exacto), `tools/referencia/huellas_v2.json` | **Implementado y superado** con HTML y bloques extraídos **[C]** |
+| **E1 · huellas geométricas** | Mismos vértices, partes, orden y atributos en los 16 bloques y en cada entidad (258 países, 33 departamentos, 9 ríos de `riverLines`, 5 capas…), aunque cambie la escritura | `validar_equivalencia.py` (modo exacto), `tools/referencia/huellas_actuales.json` | **Implementado y superado** con HTML y bloques extraídos **[C]** |
 | **E2 · SVG exportado** | Mismo SVG serializado en 20 estados (mundo, continentes, países, Colombia, departamentos, variantes territoriales y estilos) | T1 `test_serialized_svg_reference` | **Superado con el HTML reconstruido** **[C]** |
 | **E3 · funciones** | Inventario funcional, exportaciones, importación, accesibilidad y rendimiento | Suite T1 completa | Línea base reproducida: 84 aprobadas, 21 XFAIL **[C]** |
 | **E4 · tolerancia en papel** | Para LOD y cuantización: Hausdorff ≤ 0,1 mm a la escala máxima de uso, mismas partes con área ≥ 0,01 mm² y tramos ≥ 0,5 mm, mismos atributos y extensión desplazada ≤ 0,1 mm | `validar_equivalencia.py --tolerancia-mm` | **Implementado** y probado con casos sintéticos (acepta 0,001°, rechaza 0,05°, rechaza una isla eliminada y un nombre cambiado) **[C]** |
@@ -223,8 +222,8 @@ Niveles, de más estricto a más tolerante. Cada cambio de datos declara qué ni
 | Precisión: LOD o cuantización mal calibrados | Media | Alto | E4 obligatorio; el nivel completo es siempre el original |
 | Islas pequeñas eliminadas por simplificación | **Medida** (72 casos con DP ingenuo) | Alto | Conservar partes ≥ umbral y E4 |
 | Huecos entre países al simplificar | Alta con DP por anillo | Alto | Topología de arcos y E5 de países |
-| Datos con licencia pendiente en nuevos archivos | Alta | Alto | Un archivo por fuente, aviso en cabecera, CNMH aislado y retirable; publicación bloqueada hasta resolver (DECISIONES.md) |
-| El historial de Git conserva los datos | Cierta | Medio | Ya documentado: repositorio limpio si hace falta. Mover archivos no limpia el historial |
+| Datos con licencia pendiente en nuevos archivos | Alta | Alto | Un archivo por fuente, aviso en cabecera y fuente retirable; ningún dato sin permiso acreditado (el CNMH ya se retiró, PR #22); publicación bloqueada hasta resolver (DECISIONES.md) |
+| El historial de Git y las referencias de PR conservan los datos del CNMH retirados | Cierta | Alto | Actuación separada y autorizada (procedimiento en el PR #22: `git-filter-repo` no alcanza `refs/pull/*`; requiere GitHub Support y rehacer los PR abiertos). Mover archivos no limpia el historial |
 | Brotli supuesto y no disponible | Media | Medio | Presupuesto con gzip |
 | Pérdida de `file://` | Baja con scripts clásicos | Medio | Formato §3.1; JSON y `fetch` solo con aprobación |
 | Manifiesto desactualizado | Media | Medio | `inventario_datos.py --comprobar` en cada PR de datos |
@@ -240,14 +239,14 @@ Niveles, de más estricto a más tolerante. Cada cambio de datos declara qué ni
 3. Suite T1 en verde (84 aprobadas y 21 XFAIL) sobre el `index.html` de partida.
 4. **Decisiones de Nicolás**, todas registradas en DECISIONES.md:
    - Aceptar la estructura de §3, con un archivo por fuente y un formato de script clásico.
-   - Si en T3 se pueden crear en el repositorio privado archivos de datos con licencia pendiente o bloqueada (CNMH), ya que hoy están en `index.html`. Si no se autoriza, T3 deja CNMH en el HTML hasta su sustitución.
+   - T3 no crea ni reintroduce archivos con datos sin permiso acreditado. Los datos del CNMH están retirados (PR #22) y no pueden recuperarse desde las herramientas.
    - Si T3b (carga bajo demanda) puede alterar la espera de las pruebas de T1.
    - Si se acepta la pérdida de `file://`, o se mantiene, como propone §3.1.
 
 ### 10.2 Para **cerrar** T3 (salida)
 
 1. **T3a (separación pura):**
-   - Los 18 bloques salen de `index.html` a `data/` (envoltorio de §3.1) y el CSS y el JS a `css/` y `js/`, en el mismo orden.
+   - Los 16 bloques salen de `index.html` a `data/` (envoltorio de §3.1) y el CSS y el JS a `css/` y `js/`, en el mismo orden.
    - `validar_equivalencia.py` en modo exacto devuelve EQUIVALENTE sobre los literales de `data/`, extraídos con un adaptador incluido en el PR.
    - T1 completo con los mismos resultados (84 + 21 XFAIL) y las 20 huellas SVG intactas, sin cambiar `tests/svg-baseline.json`.
    - La aplicación funciona bajo `/educational-map-studio/` con el servidor de T1 y abierta con `file://`. Probado en Chromium; Firefox y WebKit como mínimo en humo.
@@ -258,7 +257,7 @@ Niveles, de más estricto a más tolerante. Cada cambio de datos declara qué ni
    - Bytes iniciales y de Colombia medidos con la metodología de T1 (5 muestras frías, 3 perfiles).
    - Prueba de red lenta: elegir Colombia y exportar durante la carga no produce errores de consola ni un SVG incompleto.
    - Las 20 huellas SVG, intactas.
-3. **Reversión:** cada PR se revierte con `git revert` porque no mezcla pasos. El monolito puede regenerarse con `reconstruir_html.py` desde la extracción de v2.0 (E0).
+3. **Reversión:** cada PR se revierte con `git revert` porque no mezcla pasos. El monolito puede regenerarse con `reconstruir_html.py` desde la extracción del `index.html` vigente (E0).
 
 ### 10.3 Fuera de T3
 

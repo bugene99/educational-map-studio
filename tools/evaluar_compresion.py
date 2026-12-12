@@ -34,10 +34,10 @@ import ems_datos as ed  # noqa: E402
 
 WORLD_INITIAL = ("svg.landLayer", "svg.borderLayer", "svg.riverLayer", "svg.lakeLayer", "svg.coastLayer",
                  "js.labels", "js.countries", "js.projTable")
-COLOMBIA = ("js.embeddedDepartments", "js.embeddedNational", "js.localContext", "js.localCatalog",
+COLOMBIA = ("js.embeddedDepartments", "js.embeddedNational", "js.localContext",
             "js.bogotaGeometry", "js.COLOMBIA_CONTEXT_PATH", "js.islandCards", "js.riverLines")
 UNUSED = ("js.SAN_ANDRES_PATH",)
-DERIVABLE = ("js.catalogRows",)
+DERIVABLE: tuple[str, ...] = ()  # catalogRows y localCatalog se retiraron (PR #22)
 MM_PER_UNIT_WORLD_LETTER = 259.4 / 2000  # mapamundi 2:1 en Carta horizontal con 1 cm de margen
 
 
@@ -253,12 +253,12 @@ def main() -> int:
             "T3_separacion_sin_cambios": {
                 "inicial": code + package(WORLD_INITIAL, codec) + package(DERIVABLE, codec),
                 "colombia_bajo_demanda": package(COLOMBIA, codec) + package(UNUSED, codec),
-                "nota": "catalogRows se carga al inicio porque el selector de ríos lee sus nombres; SAN_ANDRES_PATH se conserva",
+                "nota": "SAN_ANDRES_PATH se conserva",
             },
-            "A_sin_bloques_muertos_ni_derivables": {
+            "A_sin_bloques_muertos": {
                 "inicial": code + package(WORLD_INITIAL, codec),
                 "colombia_bajo_demanda": package(COLOMBIA, codec),
-                "nota": "Sin SAN_ANDRES_PATH; catalogRows calculado desde localCatalog y nombres en un índice pequeño (no medido)",
+                "nota": "Sin SAN_ANDRES_PATH",
             },
             "B_A_mas_recodificacion_sin_perdida": {
                 "inicial": code + package(WORLD_INITIAL, codec, True),
@@ -307,7 +307,7 @@ def validate_lod(spec, simple: str, mm_per_unit: float) -> dict:
 
     import validar_equivalencia as ve
 
-    original = ed.extract_blocks(ed.git_blob_text(ed.V2_GIT_BLOB))
+    original = ed.extract_blocks(ed.read_text(ed.ROOT / "index.html"))
     candidates = dict(original)
     candidates[spec.id] = simple
     options = SimpleNamespace(mm_por_unidad=[f"{spec.id}={mm_per_unit}"], tolerancia_mm=0.1,

@@ -4,7 +4,7 @@ Scripts reproducibles para inventariar, extraer, reconstruir y validar los datos
 
 - **Requisitos:** Python 3.10 o posterior, solo biblioteca estándar. `pytest` para `tools/tests/`. El paquete opcional `brotli` añade la medida Brotli en `evaluar_compresion.py`.
 - **Solo leen `index.html`.** No lo modifican ni ejecutan su JavaScript.
-- **Geometrías fuera del repositorio.** `extraer_datos.py` y `reconstruir_html.py` se niegan a escribir dentro del checkout. Sus salidas contienen datos de terceros sin autorización de redistribución (CNMH bloqueado; DANE/ytolosa y OSM condicionados). No las incorpores al repositorio ni las publiques.
+- **Geometrías fuera del repositorio.** `extraer_datos.py` y `reconstruir_html.py` se niegan a escribir dentro del checkout. Sus salidas contienen datos de terceros sin autorización de redistribución (DANE/ytolosa y OSM condicionados; los datos del CNMH ya se retiraron, PR #22). No las incorpores al repositorio ni las publiques.
 - **Resultados versionados sin coordenadas.** Solo se guardan tamaños, recuentos, extensiones, distancias y SHA-256.
 - **No forman parte del sitio.** Cuando se configure GitHub Pages, excluir `tools/`, `tests/` y `docs/` del artefacto desplegado (AGENTS.md).
 
@@ -12,10 +12,10 @@ Scripts reproducibles para inventariar, extraer, reconstruir y validar los datos
 
 | Script | Qué hace | Salida |
 | --- | --- | --- |
-| `ems_datos.py` | Biblioteca común. Define los 18 bloques y sus anclas de texto únicas. Incluye la forma normal geométrica, las huellas SHA-256, el esqueleto y la reconstrucción. | — |
+| `ems_datos.py` | Biblioteca común. Define los 16 bloques y sus anclas de texto únicas. Incluye la forma normal geométrica, las huellas SHA-256, el esqueleto y la reconstrucción. | — |
 | `ems_proyecciones.py` | Reimplementa `project` (Robinson por tabla) y `projectCol` (EPSG:9377), y añade la inversa numérica. Sirve para comparar bloques. | — |
-| `inventario_datos.py` | Mide cada bloque: línea, bytes, gzip, SHA-256, huella, vértices, partes, extensión y escritura de números. `--actualizar` reescribe las medidas de `data/manifiesto.json` y `tools/referencia/huellas_v2.json`. `--comprobar` falla si no coinciden con el HTML. | Tabla; JSON opcional |
-| `extraer_datos.py DESTINO` | Extrae cada bloque **sin modificarlo** a `DESTINO/bloques/` y escribe `esqueleto.html` con marcadores `⟦EMS-DATOS:id⟧` y `extraccion.json`. Admite `--git-blob ff903cf…`. | Directorio externo |
+| `inventario_datos.py` | Mide cada bloque: línea, bytes, gzip, SHA-256, huella, vértices, partes, extensión y escritura de números. `--actualizar` reescribe las medidas de `data/manifiesto.json` y `tools/referencia/huellas_actuales.json`. `--comprobar` falla si no coinciden con el HTML. | Tabla; JSON opcional |
+| `extraer_datos.py DESTINO` | Extrae cada bloque **sin modificarlo** a `DESTINO/bloques/` y escribe `esqueleto.html` con marcadores `⟦EMS-DATOS:id⟧` y `extraccion.json`. Lee solo el `index.html` indicado (`--html`); no admite blobs de Git. | Directorio externo |
 | `reconstruir_html.py ORIGEN SALIDA` | Verifica el SHA-256 de cada bloque y del esqueleto, ensambla el HTML y exige el SHA-256 de origen. | HTML externo |
 | `validar_equivalencia.py` | Equivalencia cartográfica. En modo **exacto**, compara las huellas por bloque y por entidad (para T3). En modo **con tolerancia**, mide en mm impresos (para T6): atributos, partes significativas (islas, lagos y tramos), Hausdorff y extensión. | Informe; JSON opcional |
 | `relaciones_bloques.py` | Duplicados, derivaciones, extensiones y atributos sin uso, calculados con los propios datos. | `docs/architecture/evidencias/relaciones_bloques.json` |
@@ -30,7 +30,7 @@ python3 tools/inventario_datos.py --comprobar
 ```
 
 ```sh
-python3 tools/extraer_datos.py /tmp/ems-extraccion --git-blob ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b
+python3 tools/extraer_datos.py /tmp/ems-extraccion
 ```
 
 ```sh

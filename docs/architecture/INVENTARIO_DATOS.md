@@ -1,11 +1,11 @@
-# Inventario de datos cartográficos · Educational Map Studio v2.0 → v3.0 (T2)
+# Inventario de datos cartográficos · Educational Map Studio v3.0 (T2)
 
-**Autor:** Claude Code (arquitectura y datos). **Fecha:** 11 de diciembre de 2026. **Revisión independiente prevista:** Codex. **Aprobación:** Nicolás Rocha.
+**Autor:** Claude Code (arquitectura y datos). **Fecha:** 11 de diciembre de 2026; actualizado el 12 de diciembre de 2026 tras la retirada de los datos del CNMH (PR #22). **Revisión independiente prevista:** Codex. **Aprobación:** Nicolás Rocha.
 
 | Objeto | Identificador |
 | --- | --- |
-| `index.html` inventariado | blob `ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b` · SHA-256 `9cbd8546…8e3a08` · 36.099.407 B · 493 líneas |
-| Base de la rama | `main` en `02676c2` |
+| `index.html` inventariado | `main` tras el PR #22 · SHA-256 `1f2ffcc2…84bfe4` · 25.206.166 B |
+| Base de la rama | `main` en `ffd44de` (integrado sin reescribir el historial) |
 | Manifiesto | [data/manifiesto.json](../../data/manifiesto.json) |
 | Herramientas | [tools/](../../tools/README.md) |
 | Evidencias (sin geometrías) | [evidencias/](evidencias/) |
@@ -15,19 +15,20 @@
 
 **Esta tarea no modifica `index.html`, ni los datos, ni las pruebas existentes, ni la interfaz.**
 
+> **Actualización del 12 de diciembre de 2026.** El PR #22 retiró de `index.html` los dos bloques derivados del CNMH (`catalogRows` y `localCatalog`, 47 trazados cada uno) y desactivó la opción «Detallada». Este inventario describe ahora el HTML vigente: **16 bloques**. Las medidas, las huellas y las herramientas se recalcularon sobre ese HTML. Las cifras de la versión 2.0 (18 bloques, 36.099.407 B) se citan solo como contexto histórico en los documentos de auditoría, que se conservan sin cambios (`docs/audits/`). Las herramientas ya no leen ni reconstruyen ninguna copia anterior con esos datos.
+
 ---
 
 ## 1. Resumen
 
-1. **Hay 18 bloques de datos geográficos** **[C]**. Suman 35.976.727 B, el 99,66 % del archivo. El código, el HTML y el CSS restantes ocupan 122.680 B (38.246 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
-2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 18 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256), tanto desde el checkout como desde el blob de Git. Servida esa reconstrucción con la suite T1, las 20 huellas SVG, la topología departamental y los puntos de control dan 24 aprobadas y 2 XFAIL esperados.
+1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,52 % del archivo. El código, el HTML y el CSS restantes ocupan 121.819 B (38.026 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
+2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `1f2ffcc2…`), desde el checkout y con `tools/tests`. La verificación en navegador corresponde a la suite de `tests/` de `main` (PR #22: 84 aprobadas, 21 XFAIL preexistentes, ejecutada por Codex y por revisión independiente), no a una repetición en esta rama.
 3. **Bloques sin uso o duplicados** **[C]**:
    - `SAN_ANDRES_PATH` y `SAN_ANDRES_BOUNDS` no tienen referencias. Repiten la geometría de `islandCards`, con una diferencia ≤ 9·10⁻⁶ unidades.
-   - `catalogRows` (5,45 MB, 1,89 MB con gzip) se deriva de `localCatalog`, con un error ≤ 5,6·10⁻⁶ unidades en sus 272.039 vértices. Sus trazados nunca se muestran (H-13); de ese bloque solo se leen los nombres.
    - `coastLayer` comparte el 98,6 % de sus vértices, como texto idéntico, con `landLayer`.
    - `riverLines` es la versión sin simplificar de 9 ríos de `riverLayer` (≤ 0,022 unidades).
 4. **Corrijo un dato de mi revisión v2.** Afirmé que solo el 37,1 % de los vértices de costa estaba en la tierra (REVISION_CLAUDE_V2 §3.3.1). Era un error del script `datos_v2.py`: su expresión regular ignoraba las coordenadas enteras y desalineaba los pares. Con el emparejamiento correcto, la coincidencia es del **98,6 %** **[C]**. La duplicación no es solo semántica, sino casi literal. El dictamen de la revisión v2 no cambia: hacen falta pruebas de equivalencia antes de eliminar capas.
-5. **Ninguna fuente tiene versión, fecha de extracto ni SHA-256 de origen registrados.** Natural Earth está identificado para `countries` (258/258 códigos y nombres) **[D]**. El resto de capas y ediciones está pendiente. CNMH sigue **bloqueado**; DANE/ytolosa y OSM, **condicionados**.
+5. **Ninguna fuente tiene versión, fecha de extracto ni SHA-256 de origen registrados.** Natural Earth está identificado para `countries` (258/258 códigos y nombres) **[D]**. El resto de capas y ediciones está pendiente. El CNMH está **retirado** (PR #22); DANE/ytolosa y OSM siguen **condicionados**.
 
 ---
 
@@ -36,7 +37,7 @@
 - **Lectura estática.** `index.html` se lee como texto UTF-8, sin ejecutarlo. Los literales JSON se decodifican con `json.JSONDecoder.raw_decode`. Los atributos `d` y las plantillas JavaScript se delimitan por sus comillas.
 - **Medidas** **[C]:** bytes, gzip -6 y -9 (zlib, `mtime=0`), SHA-256 del texto, vértices y partes, extensión, decimales y una huella de la forma normal geométrica ([tools/README.md](../../tools/README.md#forma-normal-y-huellas)).
 - **Entorno.** Linux x86_64, Python 3.13.18 para las herramientas y 3.12.3 para T1, con los paquetes de `tests/requirements.txt` y `brotli` 1.1.0. Chrome for Testing **158.0.8127.88**, el que trae Playwright en este entorno. La línea base de T1 se verificó con Chromium 156.
-- **Línea base T1 reproducida** antes de cualquier análisis: `./tests/run.sh --baseline-v2` → **84 aprobadas, 21 XFAIL estrictos, 0 fallos**, idéntico a [tests/BASELINE.md](../../tests/BASELINE.md). Las 20 huellas SVG coinciden también con Chrome 158.
+- **Línea base T1 histórica (v2.0, 11 de diciembre)**, reproducida antes del análisis original: `./tests/run.sh --baseline-v2` → **84 aprobadas, 21 XFAIL estrictos, 0 fallos**, idéntico a [tests/BASELINE.md](../../tests/BASELINE.md). Las 20 huellas SVG coinciden también con Chrome 158.
 
 ---
 
@@ -52,26 +53,24 @@ Los valores completos y los SHA-256 están en `data/manifiesto.json` (`medidas`)
 | Bloque | Línea | Bytes | gzip -6 | Vértices | Partes | Entidades | Sistema | Escritura |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `js.countries` | 64 | 9.057.402 | 3.429.484 | 490.393 | 4.302 / 0 | 258 | Robinson | fijo-4 |
-| `js.catalogRows` | 107 | 5.446.190 | 1.891.638 | 272.039 | 3.477 / 0 | 40 | Robinson | fijo-5 |
-| `js.localCatalog` | 114 | 5.446.190 | 1.886.254 | 272.039 | 3.477 / 0 | 40 | EPSG:9377 | fijo-5 |
 | `svg.landLayer` | 44 | 4.119.810 | 1.302.252 | 292.541 | 6.829 / 0 | — | Robinson | mínimo-hasta-2 |
 | `svg.coastLayer` | 44 | 3.854.209 | 1.219.756 | 274.724 | 0 / 4.148 | — | Robinson | mínimo-hasta-2 |
 | `svg.riverLayer` | 44 | 2.269.593 | 765.096 | 158.451 | 0 / 2.269 | — | Robinson | mínimo-hasta-2 |
 | `js.embeddedDepartments` | 90 | 1.652.410 | 489.831 | 91.779 | 59 / 0 | 33 | WGS 84 (grados) | mínimo-hasta-4 |
 | `svg.lakeLayer` | 44 | 1.273.852 | 397.070 | 89.764 | 1.592 / 0 | — | Robinson | mínimo-hasta-2 |
-| `js.COLOMBIA_CONTEXT_PATH` | 180 | 806.746 | 330.143 | 40.520 | 258 / 0 | — | EPSG:9377 | fijo-5 |
+| `js.COLOMBIA_CONTEXT_PATH` | 189 | 806.746 | 330.143 | 40.520 | 258 / 0 | — | EPSG:9377 | fijo-5 |
 | `svg.borderLayer` | 44 | 723.930 | 232.437 | 50.126 | 0 / 7.934 | — | Robinson | mínimo-hasta-2 |
-| `js.localContext` | 113 | 687.958 | 279.950 | 34.350 | 295 / 616 | 5 capas | EPSG:9377 | fijo-5 |
+| `js.localContext` | 111 | 687.958 | 279.950 | 34.350 | 295 / 616 | 5 capas | EPSG:9377 | fijo-5 |
 | `js.embeddedNational` | 91 | 348.152 | 101.598 | 19.204 | 28 / 0 | — | WGS 84 (grados) | mixto (≤ 4) |
-| `js.bogotaGeometry` | 120 | 125.610 | 38.518 | 5.767 | 0 / 4 | — | WGS 84 (grados) | mínimo-hasta-6 |
-| `js.riverLines` | 347 | 98.745 | 36.806 | 4.083 | 0 / 15 | 9 | WGS 84 (grados) | mínimo-hasta-7 |
+| `js.bogotaGeometry` | 117 | 125.610 | 38.518 | 5.767 | 0 / 4 | — | WGS 84 (grados) | mínimo-hasta-6 |
+| `js.riverLines` | 121 | 98.745 | 36.806 | 4.083 | 0 / 15 | 9 | WGS 84 (grados) | mínimo-hasta-7 |
 | `js.projTable` | 64 | 49.625 | 21.660 | — | — | 1.801 filas | Robinson | tabla |
 | `js.labels` | 46 | 9.351 | 4.247 | — | — | 258 rótulos | Robinson | mixto |
-| `js.islandCards` | 230 | 3.831 | 1.512 | 156 | 3 / 0 | 2 | EPSG:9377 | fijo-6 |
-| `js.SAN_ANDRES_PATH` | 181 | 3.123 | 1.085 | 156 | 3 / 0 | — | EPSG:9377 | fijo-5 |
-| **Datos (18 bloques)** | | **35.976.727** | | | | | | |
-| **Resto (HTML, CSS, JS)** | | **122.680** | **38.246** | | | | | |
-| **`index.html`** | | **36.099.407** | **12.482.453** | | | | | |
+| `js.islandCards` | 239 | 3.831 | 1.512 | 156 | 3 / 0 | 2 | EPSG:9377 | fijo-6 |
+| `js.SAN_ANDRES_PATH` | 190 | 3.123 | 1.085 | 156 | 3 / 0 | — | EPSG:9377 | fijo-5 |
+| **Datos (16 bloques)** | | **25.084.347** | | | | | | |
+| **Resto (HTML, CSS, JS)** | | **121.819** | **38.026** | | | | | |
+| **`index.html`** | | **25.206.166** | **8.702.171** | | | | | |
 
 **Formatos** **[C]:**
 - Los cinco `svg.*` son el atributo `d` de un único `<path>` dentro de su `<g>`, en la línea 44.
@@ -108,13 +107,12 @@ Resumen de `data/manifiesto.json` → `fuentes`. **Ninguna fila está verificada
 | Natural Earth 1:10m Admin 0 (cultural) | `countries`, `labels` (nombres), `borderLayer` **[H]**, `COLOMBIA_CONTEXT_PATH` **[H]**, `localContext` (fronteras) | **Pendiente.** 258/258 códigos y `NAME_ES` coinciden con la rama master (5.2.0-pre), sin identificar la edición usada | Dominio público. **Autorizada como fuente**; trazabilidad pendiente. Criterio *de facto* (H-01) pendiente de decisión | [D] REVISION_CLAUDE_TERRITORIAL T-04 |
 | Natural Earth 1:10m físico | `landLayer`, `coastLayer`, `lakeLayer`, `riverLayer`, `riverLines`, `localContext` | **Pendiente**; capas exactas **[H]** | Dominio público; trazabilidad pendiente | [L] panel «Información cartográfica»; [C] `riverLines` ≈ `riverLayer` |
 | DANE MGN 2025 vía ytolosa/mapas-colombia | `embeddedDepartments`, `embeddedNational` **[H]**, `islandCards`, `SAN_ANDRES_PATH` | MGN 2025 declarado [L]; **commit y variante pendientes** | CC BY 4.0 por confirmar en el producto concreto: **condicionada** | [L] `deptFilename`; [D] auditoría de licencias |
-| CNMH, ríos (FeatureServer/2) | `catalogRows`, `localCatalog` | **Pendiente** | **BLOQUEO**: sin autorización de redistribución | [D] auditoría de licencias; ALTERNATIVAS_HIDROGRAFICAS |
+| CNMH, ríos | *(ninguno: retirado)* | — | **RETIRADA** (PR #22, 12-12-2026): sin permisos acreditados de redistribución. Ver `fuentes_retiradas` en el manifiesto | [D] auditoría de licencias (histórica); DECISIONES.md |
 | OSM vía WaterwayMap | `bogotaGeometry` | **Pendiente** | ODbL 1.0: **condicionada** | [L] comentario en el código; [D] |
 | Elaboración propia | `projTable`, posiciones y rangos de `labels` **[H]**, cajas de `islandCards` | Método de cálculo pendiente | Código AGPL. Falta decidir qué es obra propia y qué es derivado | [L] |
 
 **Transformaciones documentadas** **[L]:**
 - **Natural Earth:** tolerancia de simplificación de 0,003° antes de proyectar, según el panel de la interfaz. No constan el algoritmo ni la herramienta.
-- **CNMH:** simplificación de 0,00008°, según el `<desc>` del SVG exportado.
 - **Departamentos:** sin información de simplificación.
 
 **Indicio medido** **[C]:** proyectar `riverLines` y compararlo con `riverLayer` da un p95 de 0,014 unidades y un máximo de 0,022. El orden de magnitud cuadra con 0,003° (≈ 0,017 unidades en el ecuador), más el redondeo a 0,01. Es coherente con la simplificación declarada, no una prueba de ella.
@@ -128,7 +126,6 @@ Resultados en [evidencias/relaciones_bloques.json](evidencias/relaciones_bloques
 | Caso | Evidencia | Clasificación | Ahorro potencial (gzip -6) |
 | --- | --- | --- | ---: |
 | `SAN_ANDRES_PATH`, `SAN_ANDRES_BOUNDS` | 0 referencias fuera de su declaración. Los mismos 156 vértices que `islandCards`, con diferencia ≤ 9·10⁻⁶ | **Sin uso** y duplicado | 1.085 |
-| `catalogRows` (trazados) | Misma estructura que `localCatalog`. Invertir EPSG:9377 y proyectar en Robinson reproduce los 272.039 vértices con error ≤ 5,6·10⁻⁶ unidades. No se muestran en 302 estados probados (H-13, [D]) | **Derivable** y no visible. Solo se usan nombres, `count`, `line` y `school` | ≈ 1.890.000 |
 | `coastLayer` frente a `landLayer` | 98,6 % de los vértices de costa están en la tierra con texto idéntico | **Duplicado casi literal**. Derivarlo exige probar el trazo: la tierra tiene cierres artificiales en el antimeridiano y en la Antártida | hasta ≈ 1.220.000 |
 | `landLayer` frente a `countries` | 93,3 % de los vértices de tierra están en países (redondeo a 0,01) | **Duplicado semántico**, con otra precisión (2 frente a 4 decimales) | requiere reconstrucción |
 | `borderLayer` frente a `countries` | 97,3 % de los vértices de fronteras están en países | **Duplicado semántico** | requiere reconstrucción |
@@ -160,17 +157,15 @@ Análisis por lectura **[L]**, contrastado con la búsqueda de referencias de `r
 | `projTable` | `project` (Robinson), `inverseAt` | Al cargar (`geographicFrame`, `bogotaRow`, `makeLines`, `initializeDepartments` en Robinson) y en cada `drawDecorations` | Continentes, escala gráfica, rosa de los vientos |
 | `embeddedDepartments` | `initializeDepartments`, `deptSource`, `switchProjection` | Al cargar (en Robinson) y en cada cambio de proyección (en EPSG:9377) | Departamentos, selector y rótulos |
 | `embeddedNational` | `initializeDepartments` → `nationalRegion` | Igual | Recorte, contorno y encuadre de Colombia |
-| `catalogRows` | `listRivers`, `updateCatalog`, `populateRiverPaths`, `selectRiverData` (`schoolWorld`) | Al cargar | Selector de ríos (nombres). Los trazados quedan ocultos |
-| `localCatalog` | `populateRiverPaths`, `updateCatalog`, `selectRiverData` (`schoolLocal`) | Al cargar y al cambiar de proyección | Ríos de Colombia y resaltado |
-| `bogotaGeometry` | `bogotaRow` → añadido a ambos catálogos | Al cargar | Río Bogotá |
-| `riverLines` | `makeLines` → `schoolWorld` y `schoolLocal` | Al cargar | Representación «Escolar» |
+| `bogotaGeometry` | `bogotaRow` → `makeRiverCatalog` | Al cargar | Río Bogotá |
+| `riverLines` | `makeRiverCatalog` construye `catalogRows` (Robinson) y `localCatalog` (EPSG:9377), ahora variables calculadas, no datos | Al cargar y al cambiar de proyección | Selector de ríos (10 nombres), trazados y resaltado. «Detallada» está desactivada; el código se conserva |
 | `localContext` | `switchProjection` | Al entrar en Colombia | Capas base en EPSG:9377 |
 | `COLOMBIA_CONTEXT_PATH` | `colombiaContextFill` y `colombiaContextStroke` | Al cargar el segundo `<script>` | Países vecinos en la vista nacional |
 | `islandCards` | `updateSanAndresInset` | Cada `update` en la vista nacional | Recuadros insulares |
 
 **Restricciones de orden** **[L]** (detalle en ARQUITECTURA_V3.md §3):
 - `countries` y `projTable` deben existir antes de las líneas 72–74, que calculan continentes y países al cargar.
-- `catalogRows`, `localCatalog` y `bogotaGeometry` deben existir antes de la línea 123.
+- `riverLines` y `bogotaGeometry` deben existir antes de `makeRiverCatalog`, que construye `catalogRows` y `localCatalog` al cargar.
 - Las capas `svg.*` deben estar en el DOM antes de la línea 116 (`originals`).
 - `COLOMBIA_CONTEXT_PATH`, `islandCards` y `riverLines` viven dentro de funciones autoejecutables (IIFE). Moverlos cambia su ámbito.
 - `renderLabels`, `applyRegionStyles`, `update`, `updateCatalog` y `syncProtection` se reasignan en cadena desde 5 bloques `<script>` (H-06). Separar archivos sin respetar ese orden cambia el comportamiento.
@@ -194,10 +189,11 @@ No son geometría, pero afectan al resultado y deben viajar con los datos. Ver `
 
 1. **Natural Earth:** edición, fecha, archivos y SHA-256 de cada capa. Capa exacta de `borderLayer` y de las capas físicas. Herramienta y algoritmo de la simplificación de 0,003°.
 2. **DANE/ytolosa:** commit, variante («real» o «inset») y términos del archivo concreto. Procedencia de `embeddedNational`, `area_km2` y `label_point`. Alcance del departamento 88 (cayos septentrionales, T-02) y ausencia de Malpelo y Gorgona en el contorno (XFAIL de T1).
-3. **CNMH:** permiso de redistribución (**bloqueo**), fecha de consulta y cadena de transformación.
+3. **CNMH:** retirado; no queda nada que trazar en el código vigente. La retirada de las copias históricas está pendiente de actuación separada (DECISIONES.md).
 4. **OSM/WaterwayMap:** fecha del extracto, identificadores OSM y valoración de base derivada.
 5. **Elaboración propia:** método de cálculo de `projTable`, procedencia de las posiciones y rangos de `labels` (**[H]** `LABEL_X`/`LABEL_Y`/`LABELRANK` de Natural Earth) y decisión sobre qué es obra propia.
-6. **Historial:** los datos están en Git desde `b3bded2`. Mover los bloques a archivos no los retira del historial (DECISIONES.md).
+6. **Historial:** los datos retirados siguen en el historial de Git y en las referencias de PR. Mover los bloques a archivos no los retira del historial (DECISIONES.md; procedimiento en el PR #22).
+7. **Atribución ODbL** del río Bogotá en PNG y PDF: pendiente (DECISIONES.md).
 
 No consulté fuentes externas en esta tarea. Mi acceso a GitHub se limita a este repositorio, y las auditorías previas ya documentan lo que podía obtenerse. Los pendientes se registran tal cual en el manifiesto.
 
@@ -214,7 +210,7 @@ python3 tools/relaciones_bloques.py --json docs/architecture/evidencias/relacion
 ```
 
 ```sh
-python3 tools/extraer_datos.py /tmp/ems-extraccion --git-blob ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b
+python3 tools/extraer_datos.py /tmp/ems-extraccion
 ```
 
 ```sh
@@ -225,4 +221,4 @@ python3 tools/reconstruir_html.py /tmp/ems-extraccion /tmp/ems-rebuild/index.htm
 python3 -m pytest -q -p no:cacheprovider tools/tests
 ```
 
-El primer comando falla si `data/manifiesto.json` o `tools/referencia/huellas_v2.json` dejan de corresponder al HTML. En cada PR que modifique datos, el autor debe ejecutar `--actualizar` y revisar el diff.
+El primer comando falla si `data/manifiesto.json` o `tools/referencia/huellas_actuales.json` dejan de corresponder al HTML. En cada PR que modifique datos, el autor debe ejecutar `--actualizar` y revisar el diff.

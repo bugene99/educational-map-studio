@@ -22,11 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "manifiesto.json"
-FINGERPRINTS = ROOT / "tools" / "referencia" / "huellas_v2.json"
+FINGERPRINTS = ROOT / "tools" / "referencia" / "huellas_actuales.json"
 
-# Blob auditado de la versión 2.0 (tests/BASELINE.md).
-V2_SHA256 = "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08"
-V2_GIT_BLOB = "ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b"
+# index.html de referencia: main tras la retirada de los datos del CNMH y la opción Detallada (PR #22).
+# La referencia es el estado vigente; no existe ni se admite una copia anterior con esos datos.
+REFERENCE_SHA256 = "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4"
 
 PLACEHOLDER = "⟦EMS-DATOS:{id}⟧"  # ⟦EMS-DATOS:id⟧, ausente del HTML original
 
@@ -49,7 +49,7 @@ def _svg(layer: str) -> BlockSpec:
     return BlockSpec(f"svg.{layer}", f'<g id="{layer}"', "svg-d")
 
 
-# Orden de aparición en index.html v2.0.
+# Orden de aparición en el index.html vigente (16 bloques).
 BLOCKS: tuple[BlockSpec, ...] = (
     _svg("landLayer"),
     _svg("borderLayer"),
@@ -61,9 +61,7 @@ BLOCKS: tuple[BlockSpec, ...] = (
     BlockSpec("js.projTable", ",projTable=", "json"),
     BlockSpec("js.embeddedDepartments", "const embeddedDepartments=", "json", key="divipola_dep"),
     BlockSpec("js.embeddedNational", "const embeddedNational=", "json"),
-    BlockSpec("js.catalogRows", "const catalogRows=", "json", key="name"),
     BlockSpec("js.localContext", "const localContext=", "json", key="*"),
-    BlockSpec("js.localCatalog", "const localCatalog=", "json", key="name"),
     BlockSpec("js.bogotaGeometry", "const bogotaGeometry=", "json"),
     BlockSpec("js.COLOMBIA_CONTEXT_PATH", "const COLOMBIA_CONTEXT_PATH=`", "template"),
     BlockSpec("js.SAN_ANDRES_PATH", "const SAN_ANDRES_PATH=`", "template"),
@@ -172,7 +170,7 @@ def is_path(value) -> bool:
 
 
 def parse_path(d: str) -> list[dict]:
-    """Analiza un trazado con comandos absolutos M, L y Z (los únicos presentes en v2.0)."""
+    """Analiza un trazado con comandos absolutos M, L y Z (los únicos presentes)."""
     if not _PATH_RE.match(d):
         raise DataError("Trazado con comandos distintos de M, L y Z")
     subpaths, current, pending = [], None, []
@@ -409,11 +407,3 @@ def rebuild(skeleton_text: str, blocks: dict[str, str]) -> str:
 def inside_repository(path: Path) -> bool:
     return path.resolve().is_relative_to(ROOT)
 
-
-def git_blob_text(blob: str) -> str:
-    import subprocess
-
-    data = subprocess.run(
-        ["git", "-C", str(ROOT), "cat-file", "-p", blob], check=True, capture_output=True
-    ).stdout
-    return data.decode("utf-8")

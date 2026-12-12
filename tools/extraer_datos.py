@@ -2,7 +2,7 @@
 """Extracción reproducible de los bloques de datos de index.html (T2).
 
 Uso:
-  python3 tools/extraer_datos.py DESTINO [--html index.html] [--git-blob BLOB]
+  python3 tools/extraer_datos.py DESTINO [--html index.html]
 
 Escribe en DESTINO, que debe estar FUERA del repositorio:
   bloques/<id>.json|.txt   texto exacto de cada bloque, sin modificar
@@ -71,17 +71,15 @@ def extract(text: str, destination: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("destino", type=Path)
-    source = parser.add_mutually_exclusive_group()
-    source.add_argument("--html", type=Path, default=ed.ROOT / "index.html")
-    source.add_argument("--git-blob", help=f"Lee el HTML de un blob de Git (v2.0: {ed.V2_GIT_BLOB})")
+    parser.add_argument("--html", type=Path, default=ed.ROOT / "index.html")
     args = parser.parse_args()
 
-    text = ed.git_blob_text(args.git_blob) if args.git_blob else ed.read_text(args.html)
+    text = ed.read_text(args.html)
     record = extract(text, args.destino)
     print(f"Origen {record['origen_sha256']} ({record['origen_bytes']:,} B)")
     print(f"{len(record['bloques'])} bloques y esqueleto de {record['esqueleto_bytes']:,} B en {args.destino}")
-    if record["origen_sha256"] != ed.V2_SHA256:
-        print("Aviso: el origen no es el blob v2.0 auditado.")
+    if record["origen_sha256"] != ed.REFERENCE_SHA256:
+        print("Aviso: el origen no es el index.html de referencia.")
     return 0
 
 

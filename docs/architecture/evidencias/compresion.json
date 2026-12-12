@@ -1,16 +1,16 @@
 {
- "origen_sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
+ "origen_sha256": "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4",
  "monolito": {
-  "bytes": 36099407,
-  "gzip6": 12482453,
-  "gzip9": 12480673,
-  "brotli11": 7144392
+  "bytes": 25206166,
+  "gzip6": 8702171,
+  "gzip9": 8705072,
+  "brotli11": 5029589
  },
  "codigo_sin_datos": {
-  "bytes": 122680,
-  "gzip6": 38246,
-  "gzip9": 38174,
-  "brotli11": 33093
+  "bytes": 121819,
+  "gzip6": 38026,
+  "gzip9": 37956,
+  "brotli11": 32895
  },
  "bloques": {
   "svg.landLayer": {
@@ -161,23 +161,6 @@
     "recodificado_brotli11": 39548
    }
   },
-  "js.catalogRows": {
-   "bytes": 5446190,
-   "gzip6": 1891638,
-   "gzip9": 1889319,
-   "brotli11": 1042410,
-   "sin_perdida": {
-    "decimales_escala": 5,
-    "escritura": "fijo-5",
-    "coordenadas": 544078,
-    "texto_distinto": 0,
-    "valor_distinto": 0,
-    "recodificado_bytes": 2521667,
-    "recodificado_gzip6": 1051791,
-    "recodificado_gzip9": 1045716,
-    "recodificado_brotli11": 932413
-   }
-  },
   "js.localContext": {
    "bytes": 687958,
    "gzip6": 279950,
@@ -193,23 +176,6 @@
     "recodificado_gzip6": 177111,
     "recodificado_gzip9": 176779,
     "recodificado_brotli11": 137363
-   }
-  },
-  "js.localCatalog": {
-   "bytes": 5446190,
-   "gzip6": 1886254,
-   "gzip9": 1883858,
-   "brotli11": 1038791,
-   "sin_perdida": {
-    "decimales_escala": 5,
-    "escritura": "fijo-5",
-    "coordenadas": 544078,
-    "texto_distinto": 0,
-    "valor_distinto": 0,
-    "recodificado_bytes": 2512988,
-    "recodificado_gzip6": 1046146,
-    "recodificado_gzip9": 1039792,
-    "recodificado_brotli11": 928124
    }
   },
   "js.bogotaGeometry": {
@@ -300,38 +266,38 @@
  },
  "escenarios": {
   "gzip6": {
-   "actual_monolito": 12482453,
+   "actual_monolito": 8702171,
    "T3_separacion_sin_cambios": {
-    "inicial": 9301886,
-    "colombia_bajo_demanda": 3165697,
-    "nota": "catalogRows se carga al inicio porque el selector de ríos lee sus nombres; SAN_ANDRES_PATH se conserva"
+    "inicial": 7410028,
+    "colombia_bajo_demanda": 1279443,
+    "nota": "SAN_ANDRES_PATH se conserva"
    },
-   "A_sin_bloques_muertos_ni_derivables": {
-    "inicial": 7410248,
-    "colombia_bajo_demanda": 3164612,
-    "nota": "Sin SAN_ANDRES_PATH; catalogRows calculado desde localCatalog y nombres en un índice pequeño (no medido)"
+   "A_sin_bloques_muertos": {
+    "inicial": 7410028,
+    "colombia_bajo_demanda": 1278358,
+    "nota": "Sin SAN_ANDRES_PATH"
    },
    "B_A_mas_recodificacion_sin_perdida": {
-    "inicial": 3931101,
-    "colombia_bajo_demanda": 1735191,
+    "inicial": 3930881,
+    "colombia_bajo_demanda": 689045,
     "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
    }
   },
   "brotli11": {
-   "actual_monolito": 7144392,
+   "actual_monolito": 5029589,
    "T3_separacion_sin_cambios": {
-    "inicial": 5456458,
-    "colombia_bajo_demanda": 1739492,
-    "nota": "catalogRows se carga al inicio porque el selector de ríos lee sus nombres; SAN_ANDRES_PATH se conserva"
+    "inicial": 4413850,
+    "colombia_bajo_demanda": 700701,
+    "nota": "SAN_ANDRES_PATH se conserva"
    },
-   "A_sin_bloques_muertos_ni_derivables": {
-    "inicial": 4414048,
-    "colombia_bajo_demanda": 1738790,
-    "nota": "Sin SAN_ANDRES_PATH; catalogRows calculado desde localCatalog y nombres en un índice pequeño (no medido)"
+   "A_sin_bloques_muertos": {
+    "inicial": 4413850,
+    "colombia_bajo_demanda": 699999,
+    "nota": "Sin SAN_ANDRES_PATH"
    },
    "B_A_mas_recodificacion_sin_perdida": {
-    "inicial": 3495009,
-    "colombia_bajo_demanda": 1521494,
+    "inicial": 3494811,
+    "colombia_bajo_demanda": 593370,
     "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
    }
   }
@@ -479,8 +445,8 @@
      "js.countries/ATG: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)"
     ]
    },
-   "inicial_gzip6": 487065,
-   "inicial_brotli11": 399024
+   "inicial_gzip6": 486845,
+   "inicial_brotli11": 398826
   },
   "mundo_60cm": {
    "epsilon_unidades": 0.3333,
@@ -601,8 +567,8 @@
      }
     }
    },
-   "inicial_gzip6": 687466,
-   "inicial_brotli11": 577273
+   "inicial_gzip6": 687246,
+   "inicial_brotli11": 577075
   },
   "continente_aprox": {
    "epsilon_unidades": 0.1,
@@ -723,8 +689,8 @@
      }
     }
    },
-   "inicial_gzip6": 1251083,
-   "inicial_brotli11": 1092457
+   "inicial_gzip6": 1250863,
+   "inicial_brotli11": 1092259
   }
  },
  "limitaciones": [

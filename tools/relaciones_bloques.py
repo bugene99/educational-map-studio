@@ -5,10 +5,9 @@ Uso:
   python3 tools/relaciones_bloques.py [--html index.html] [--json SALIDA]
 
 Comprueba con los propios datos, sin fuentes externas:
-  1. Si js.catalogRows (Robinson) se deriva de js.localCatalog (EPSG:9377).
   2. Si js.riverLines proyectado en Robinson coincide con svg.riverLayer.
   3. Si js.SAN_ANDRES_PATH repite la geometría de js.islandCards.
-  4. Extensión geográfica de localContext, localCatalog y COLOMBIA_CONTEXT_PATH.
+  4. Extensión geográfica de localContext y COLOMBIA_CONTEXT_PATH.
   5. Cuántos vértices comparten tierra, costa y países (redondeo a 0,01 unidades).
   6. Atributos de datos que el código no lee.
 La salida contiene recuentos, distancias y extensiones, nunca coordenadas de trazados.
@@ -28,39 +27,20 @@ import ems_datos as ed  # noqa: E402
 from ems_proyecciones import Robinson, unproject_col  # noqa: E402
 from validar_equivalencia import SegmentGrid  # noqa: E402
 
-
 def percentiles(values):
     values = sorted(values)
     pick = lambda q: values[min(len(values) - 1, int(len(values) * q))]  # noqa: E731
     return {"n": len(values), "p50": round(pick(0.5), 6), "p95": round(pick(0.95), 6), "max": round(values[-1], 6)}
 
-
 def extent(points):
     xs, ys = [p[0] for p in points], [p[1] for p in points]
     return [round(min(xs), 3), round(min(ys), 3), round(max(xs), 3), round(max(ys), 3)]
-
 
 def analyse(text: str) -> dict:
     raw = ed.extract_blocks(text)
     v = {bid: ed.block_value(ed.BLOCKS_BY_ID[bid], r) for bid, r in raw.items()}
     rob = Robinson(v["js.projTable"])
     out = {"origen_sha256": ed.sha256_text(text)}
-
-    # 1. catalogRows desde localCatalog
-    worst, count, same_structure = 0.0, 0, True
-    for world, local in zip(v["js.catalogRows"], v["js.localCatalog"]):
-        same_structure &= world["name"] == local["name"] and len(world["paths"]) == len(local["paths"])
-        for pw, pl in zip(world["paths"], local["paths"]):
-            for sw, sl in zip(ed.parse_path(pw), ed.parse_path(pl)):
-                same_structure &= len(sw["points"]) == len(sl["points"]) and sw["closed"] == sl["closed"]
-                for (x1, y1), (x2, y2) in zip(sw["points"], sl["points"]):
-                    X, Y = rob.project(*unproject_col(float(x2), float(y2)))
-                    worst = max(worst, abs(X - float(x1)), abs(Y - float(y1)))
-                    count += 1
-    out["catalogRows_derivado_de_localCatalog"] = {
-        "misma_estructura": same_structure, "vertices": count, "max_diferencia_unidades": worst,
-        "lectura": "Invertir EPSG:9377 y proyectar en Robinson reproduce catalogRows dentro del redondeo de 5 decimales.",
-    }
 
     # 2. riverLines frente a svg.riverLayer
     grid = SegmentGrid(list(ed.iter_geometries(v["svg.riverLayer"])), 0.5)
@@ -78,7 +58,7 @@ def analyse(text: str) -> dict:
     }
 
     # 4. Extensiones geográficas (grados, por inversión de EPSG:9377 en una muestra de vértices)
-    for bid in ("js.localContext", "js.localCatalog"):
+    for bid in ("js.localContext",):
         sample = [unproject_col(x, y) for _, pts in ed.iter_geometries(v[bid]) for x, y in pts[::10]]
         out[f"{bid}_extension_grados"] = extent(sample)
     ctx = list(ed.iter_geometries(v["js.COLOMBIA_CONTEXT_PATH"]))
@@ -119,7 +99,6 @@ def analyse(text: str) -> dict:
     }
     return out
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--html", type=Path, default=ed.ROOT / "index.html")
@@ -131,7 +110,6 @@ def main() -> int:
         args.json.write_text(text + "\n", encoding="utf-8")
     print(text)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

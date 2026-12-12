@@ -2,7 +2,7 @@
   "esquema": "ems-manifiesto-datos/0.1",
   "titulo": "Manifiesto de fuentes y bloques cartográficos de Educational Map Studio",
   "estado": "Borrador T2 para revisión. Inventario técnico; no certifica derechos de uso ni autoriza redistribución.",
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-12",
   "convenciones": {
     "pendiente": "Dato no verificado con evidencia en esta tarea. Nunca se completa por suposición.",
     "evidencia": "C = comprobado con un script o prueba ejecutados; L = leído en el código o en la interfaz; D = documentado por una auditoría previa del repositorio; H = hipótesis por comprobar.",
@@ -12,17 +12,16 @@
   },
   "origen": {
     "archivo": "index.html",
-    "version": "2.0",
-    "blob_git": "ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b",
-    "referencia_pruebas": "tests/BASELINE.md",
+    "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
+    "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
     "medidas": {
-      "sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
-      "bytes": 36099407,
-      "gzip6": 12482453,
-      "lineas": 493,
-      "datos_bytes": 35976727,
-      "resto_bytes": 122680,
-      "resto_gzip6": 38246
+      "sha256": "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4",
+      "bytes": 25206166,
+      "gzip6": 8702171,
+      "lineas": 487,
+      "datos_bytes": 25084347,
+      "resto_bytes": 121819,
+      "resto_gzip6": 38026
     }
   },
   "sistemas_de_referencia": [
@@ -30,7 +29,7 @@
       "id": "wgs84-grados",
       "descripcion": "Longitud y latitud en grados decimales, orden x = longitud, y = latitud. Datum asumido WGS 84 (EPSG:4326) por la interfaz (\"GeoJSON en WGS 84\").",
       "evidencia": "L",
-      "pendiente": "El servicio CNMH declara WKID 4686 (MAGNA-SIRGAS geográficas); la diferencia con WGS 84 es submétrica, pero el datum de cada fuente no se ha registrado."
+      "pendiente": "El datum de cada fuente conservada no se ha registrado; la diferencia con WGS 84 se presume submétrica."
     },
     {
       "id": "ems-robinson-svg",
@@ -137,31 +136,6 @@
         "Procedencia de embeddedNational: misma fuente u otra (H: contorno del mismo producto)",
         "Departamento 88 sin cayos septentrionales (REVISION_CLAUDE_TERRITORIAL T-02)",
         "Malpelo y Gorgona fuera del contorno (XFAIL de T1)"
-      ]
-    },
-    {
-      "id": "cnmh-rios",
-      "nombre": "Principales ríos de Colombia — Centro Nacional de Memoria Histórica (CNMH), capa 2 de DCMH/Desplazamientoforzado",
-      "titular": "CNMH (titular original de la geometría pendiente)",
-      "url": "https://serviciosgiscnmh.centrodememoriahistorica.gov.co/agccnmh/rest/services/DCMH/Desplazamientoforzado/FeatureServer/2",
-      "version": "pendiente",
-      "fecha_extracto": "pendiente",
-      "licencia": "No se localizó autorización expresa de redistribución",
-      "estado_licencia": "BLOQUEO: no redistribuir ni publicar sin permiso o sustitución",
-      "atribucion": "La atribución no sustituye la licencia",
-      "transformaciones": [
-        "Simplificación declarada en el SVG exportado: 0,00008°",
-        "Proyección a ems-epsg9377-svg (localCatalog) y a ems-robinson-svg (catalogRows), 5 decimales fijos",
-        "47 trazados poligonales en 40 entradas"
-      ],
-      "evidencia": [
-        "docs/audits/AUDITORIA_LICENCIAS_2026.md",
-        "docs/audits/ALTERNATIVAS_HIDROGRAFICAS.md",
-        "index.html, metadatos del SVG (L)"
-      ],
-      "pendientes": [
-        "Permiso escrito o sustitución por fuente abierta (propuesta: OSM; ver ALTERNATIVAS_HIDROGRAFICAS.md)",
-        "Fecha de consulta y cadena completa de transformación"
       ]
     },
     {
@@ -701,54 +675,6 @@
       }
     },
     {
-      "id": "js.catalogRows",
-      "variable": "const catalogRows",
-      "descripcion": "Catálogo CNMH proyectado en Robinson: 40 entradas y 47 trazados.",
-      "formato": "Literal JSON; paths con 5 decimales fijos",
-      "crs": "ems-robinson-svg",
-      "fuentes": [
-        "cnmh-rios"
-      ],
-      "uso": [
-        "Nombres, recuentos y marcas del selector de ríos (listRivers, updateCatalog)",
-        "Sus trazados se insertan ocultos en embeddedRivers en Robinson y nunca se muestran (H-13; 302 estados en alcance_catalogo_robinson.json)"
-      ],
-      "estado_uso": "solo_metadatos",
-      "duplicados": [
-        "Derivable de js.localCatalog: invertir EPSG:9377 y proyectar en Robinson reproduce los 272.039 vértices con error ≤ 5,6·10⁻⁶ unidades (relaciones_bloques.json)"
-      ],
-      "redistribucion": "BLOQUEO (CNMH)",
-      "ubicacion": {
-        "linea": 107,
-        "ancla": "const catalogRows=",
-        "tipo_literal": "json"
-      },
-      "medidas": {
-        "bytes": 5446190,
-        "gzip6": 1891638,
-        "gzip9": 1889319,
-        "sha256": "9b2c9de079c008103114bf831f5d436d0de5a2e13881274c1beb68c93075015e",
-        "huella_geometrica": "619e21aed74e4a334f450dc9762c5f4b11eda7abf9d678edbbd1bc9144453aca",
-        "numeros": 544118,
-        "decimales": {
-          "0": 40,
-          "5": 544078
-        },
-        "escritura": "mixto",
-        "escritura_coordenadas": "fijo-5",
-        "vertices": 272039,
-        "partes_cerradas": 3477,
-        "partes_abiertas": 0,
-        "extension": [
-          524.0484,
-          429.7597,
-          587.6044,
-          525.91759
-        ],
-        "entidades": 40
-      }
-    },
-    {
       "id": "js.localContext",
       "variable": "const localContext",
       "descripcion": "Versiones en EPSG:9377 de las cinco capas mundiales recortadas a 86° O–61° O, 9° S–18° N.",
@@ -767,7 +693,7 @@
       ],
       "redistribucion": "dominio público; procedimiento de reproyección pendiente",
       "ubicacion": {
-        "linea": 113,
+        "linea": 111,
         "ancla": "const localContext=",
         "tipo_literal": "json"
       },
@@ -796,54 +722,6 @@
       }
     },
     {
-      "id": "js.localCatalog",
-      "variable": "const localCatalog",
-      "descripcion": "Catálogo CNMH proyectado en EPSG:9377: 40 entradas y 47 trazados.",
-      "formato": "Literal JSON; paths con 5 decimales fijos",
-      "crs": "ems-epsg9377-svg",
-      "fuentes": [
-        "cnmh-rios"
-      ],
-      "uso": [
-        "embeddedRivers y catalogHighlight en vistas de Colombia (populateRiverPaths, updateCatalog)",
-        "Modo escolar: 31 entradas conservan esta geometría"
-      ],
-      "estado_uso": "visible",
-      "duplicados": [
-        "Misma geometría que js.catalogRows en otra proyección"
-      ],
-      "redistribucion": "BLOQUEO (CNMH)",
-      "ubicacion": {
-        "linea": 114,
-        "ancla": "const localCatalog=",
-        "tipo_literal": "json"
-      },
-      "medidas": {
-        "bytes": 5446190,
-        "gzip6": 1886254,
-        "gzip9": 1883858,
-        "sha256": "caf29f365dcf08770fb0fcb909dc4eedd4a13711394808526961f3e17dff3ebd",
-        "huella_geometrica": "67db456ba9d552ca1c86613f268d56c0ccd6848123e43a0c2531c23febbf0679",
-        "numeros": 544118,
-        "decimales": {
-          "0": 40,
-          "5": 544078
-        },
-        "escritura": "mixto",
-        "escritura_coordenadas": "fijo-5",
-        "vertices": 272039,
-        "partes_cerradas": 3477,
-        "partes_abiertas": 0,
-        "extension": [
-          518.24709,
-          438.22639,
-          584.29598,
-          525.69577
-        ],
-        "entidades": 40
-      }
-    },
-    {
       "id": "js.bogotaGeometry",
       "variable": "const bogotaGeometry",
       "descripcion": "Río Bogotá: MultiLineString de 4 trazados.",
@@ -853,13 +731,13 @@
         "osm-waterwaymap-bogota"
       ],
       "uso": [
-        "bogotaRow: se añade proyectado a catalogRows y localCatalog al cargar"
+        "bogotaRow: se añade proyectado a los catálogos de ríos (makeRiverCatalog)"
       ],
       "estado_uso": "visible",
       "duplicados": [],
       "redistribucion": "condicionada (ODbL)",
       "ubicacion": {
-        "linea": 120,
+        "linea": 117,
         "ancla": "const bogotaGeometry=",
         "tipo_literal": "json"
       },
@@ -910,7 +788,7 @@
       ],
       "redistribucion": "dominio público; procedimiento pendiente",
       "ubicacion": {
-        "linea": 180,
+        "linea": 189,
         "ancla": "const COLOMBIA_CONTEXT_PATH=`",
         "tipo_literal": "template"
       },
@@ -953,7 +831,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 181,
+        "linea": 190,
         "ancla": "const SAN_ANDRES_PATH=`",
         "tipo_literal": "template"
       },
@@ -999,7 +877,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 230,
+        "linea": 239,
         "ancla": "const islandCards=",
         "tipo_literal": "json"
       },
@@ -1040,7 +918,7 @@
         "natural-earth-10m-fisico"
       ],
       "uso": [
-        "selectRiverData: makeLines proyecta en Robinson (schoolWorld) y EPSG:9377 (schoolLocal)"
+        "makeRiverCatalog: proyecta en Robinson y en EPSG:9377 para el catálogo de ríos (Escolar; Detallada desactivada)"
       ],
       "estado_uso": "visible",
       "duplicados": [
@@ -1048,7 +926,7 @@
       ],
       "redistribucion": "dominio público; capa y edición pendientes",
       "ubicacion": {
-        "linea": 347,
+        "linea": 121,
         "ancla": "const riverLines=",
         "tipo_literal": "json"
       },
@@ -1123,8 +1001,18 @@
   ],
   "pendientes_generales": [
     "Ninguna fuente tiene versión, fecha de extracto y SHA-256 de origen registrados.",
-    "La redistribución de cnmh-rios está bloqueada; dane-mgn2025-via-ytolosa y osm-waterwaymap-bogota están condicionadas.",
-    "El historial de Git contiene estos datos desde el commit b3bded2; cualquier reorganización de archivos no los retira del historial.",
-    "Los créditos exigidos no aparecen en PNG ni PDF (H-03)."
+    "Los créditos exigidos no aparecen en PNG ni PDF (H-03).",
+    "La redistribución de dane-mgn2025-via-ytolosa y osm-waterwaymap-bogota está condicionada.",
+    "Los datos del CNMH retirados siguen en el historial de Git y en las referencias de PR; su retirada requiere actuación separada y autorizada (DECISIONES.md; procedimiento en el PR #22).",
+    "La atribución ODbL del río Bogotá no aparece en PNG ni PDF (pendiente registrado en DECISIONES.md)."
+  ],
+  "fuentes_retiradas": [
+    {
+      "id": "cnmh-rios",
+      "estado": "RETIRADA del código y de los datos vigentes (PR #22, decisión de Nicolás Rocha del 12-12-2026, issue #21)",
+      "motivo": "Sin permisos acreditados de redistribución.",
+      "alcance": "Originales, duplicados, simplificaciones y reproyecciones; los dos bloques con 47 trazados cada uno.",
+      "nota": "No se registran aquí enlaces, parámetros ni procedimientos de obtención. La retirada de copias históricas requiere actuación separada (DECISIONES.md)."
+    }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas de equivalencia cartográfica entre los datos de v2.0 y un candidato (T2 → T3/T6).
+"""Pruebas de equivalencia cartográfica entre los datos vigentes y un candidato (T2 → T3/T6).
 
 Uso:
   # Modo exacto (separación sin cambios, T3): las huellas de la forma normal deben coincidir.
@@ -11,9 +11,9 @@ Uso:
       --mm-por-unidad js.countries=0.13 --area-minima-mm2 0.01 [--json informe.json]
 
 Referencias:
-  * Modo exacto: tools/referencia/huellas_v2.json (sin coordenadas).
-  * Modo con tolerancia: geometría del blob v2.0, leída de Git (--original-git) o de un
-    archivo (--original). Nunca se copia al repositorio.
+  * Modo exacto: tools/referencia/huellas_actuales.json (sin coordenadas).
+  * Modo con tolerancia: geometría del index.html vigente, leída de un archivo
+    (--original) cuyo SHA-256 se verifica. Nunca se copia al repositorio.
 
 Comprobaciones del modo con tolerancia, por entidad (país, departamento, río...):
   1. Mismos identificadores y mismos atributos no geométricos (nombres, códigos, rótulos).
@@ -54,9 +54,9 @@ def candidate_blocks(args) -> dict[str, str]:
 
 
 def original_blocks(args) -> dict[str, str]:
-    text = ed.read_text(args.original) if args.original else ed.git_blob_text(args.original_git)
-    if ed.sha256_text(text) != ed.V2_SHA256:
-        raise SystemExit("La referencia geométrica no es el blob v2.0 auditado")
+    text = ed.read_text(args.original)
+    if ed.sha256_text(text) != ed.REFERENCE_SHA256:
+        raise SystemExit("La referencia geométrica no es el index.html de referencia vigente")
     return ed.extract_blocks(text)
 
 
@@ -280,8 +280,7 @@ def main() -> int:
     parser.add_argument("--area-minima-mm2", type=float, default=0.01)
     parser.add_argument("--longitud-minima-mm", type=float, default=0.5)
     ref = parser.add_mutually_exclusive_group()
-    ref.add_argument("--original", type=Path, help="Archivo HTML v2.0 de referencia geométrica")
-    ref.add_argument("--original-git", default=ed.V2_GIT_BLOB, help="Blob de Git v2.0 (por defecto)")
+    ref.add_argument("--original", type=Path, default=ed.ROOT / "index.html", help="index.html vigente de referencia geométrica (SHA-256 verificado)")
     parser.add_argument("--json", type=Path, help="Guarda el informe (sin coordenadas)")
     args = parser.parse_args()
 

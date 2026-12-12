@@ -1,6 +1,6 @@
 {
- "descripcion": "Huellas de la forma normal geométrica de v2.0 (tools/ems_datos.py). Las de entidad son los 16 primeros caracteres hexadecimales del SHA-256. No contienen coordenadas.",
- "origen_sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
+ "descripcion": "Huellas de la forma normal geométrica del index.html vigente (tools/ems_datos.py). Las de entidad son los 16 primeros caracteres hexadecimales del SHA-256. No contienen coordenadas.",
+ "origen_sha256": "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4",
  "bloques": {
   "svg.landLayer": {
    "bloque": "04807d5eef81dfac34d3634588e2d1455707ed1cbc63964e0aa7b5ea43f6e1b7"
@@ -327,51 +327,6 @@
   "js.embeddedNational": {
    "bloque": "d2a39d9ac60d031ec9696caf3d7f696d2e96efc320d3902a94f04869529d8f31"
   },
-  "js.catalogRows": {
-   "bloque": "619e21aed74e4a334f450dc9762c5f4b11eda7abf9d678edbbd1bc9144453aca",
-   "entidades": {
-    "RÍO AMAZONAS": "c7f85a74ae5393bc",
-    "RÍO APAPORIS": "10d32ba78ef2cc20",
-    "RÍO ARAUCA": "6167f7e8f60e3867",
-    "RÍO ARIARI": "4bbf10c8f2bca351",
-    "RÍO ATABAPO": "7b0dd847ac4842e8",
-    "RÍO ATRATO": "88145eaf7344b27e",
-    "RÍO ATRATO (BRAZO DE MURINDÓ": "0918f6bec117bdc7",
-    "RÍO CAGUÁN": "950761b9e856a351",
-    "RÍO CAQUETÁ": "75be79e54cb1c06f",
-    "RÍO CATATUMBO": "86ac0e7927f3b174",
-    "RÍO CAUCA": "3570b09e07569b68",
-    "RÍO CESAR": "ebdd5708f9c62c1d",
-    "RÍO CHICAMOCHA": "7e59ae2cd161d7d1",
-    "RÍO COTUHÉ": "8d4f99adb34dfd61",
-    "RÍO DE ORO": "de20d6b62a20c260",
-    "RÍO GUAMUEZ": "253092927ee048df",
-    "RÍO GUAVIARE": "a80c79bfbb769a81",
-    "RÍO GUAYABERO": "e9d0f60cad054a4e",
-    "RÍO GUAÍNIA": "d6f755c55d728a0e",
-    "RÍO INÍRIDA": "8d81814919f4eb58",
-    "RÍO MAGDALENA": "a911061f34c6b0c4",
-    "RÍO MANACACÍAS": "bafaaf0464f98595",
-    "RÍO META": "578362861ec4c017",
-    "RÍO NEGRO": "bfcb6c4be811574d",
-    "RÍO ORINOCO": "39400126103b3b76",
-    "RÍO PAPURÍ": "93a729302f9e5e19",
-    "RÍO PATÍA": "61eb6146d5de368e",
-    "RÍO PUTUMAYO": "d59b66986e9b8be5",
-    "RÍO RANCHERÍA": "f24d0d7c42cfbe60",
-    "RÍO SAN JORGE": "0daeac520c37eadd",
-    "RÍO SAN JUAN": "69128956378b13ba",
-    "RÍO SINÚ": "8fc655227372addb",
-    "RÍO SOGAMOSO": "62e1727ce1b89d1b",
-    "RÍO SUÁREZ": "d51b258b292ffb84",
-    "RÍO TARRA": "e7412f5ac6b8f5bc",
-    "RÍO TOMO": "409e96b534caad13",
-    "RÍO TUNÍA O MACAYÁ": "77390c300f3d5bd8",
-    "RÍO VAUPÉS": "bb0630147ddbdeb0",
-    "RÍO VICHADA": "e4dc62f58c91f1c5",
-    "RÍO YARÍ": "19c7e494baed4ddc"
-   }
-  },
   "js.localContext": {
    "bloque": "0e6e7ac759721c7690a0eee6cf30b775a52870a65b6526f02b68a41e9469dc94",
    "entidades": {
@@ -380,51 +335,6 @@
     "borderLayer": "cfb6f1914ba5af75",
     "riverLayer": "f174a28955e76a26",
     "lakeLayer": "03ed2e59abc0f569"
-   }
-  },
-  "js.localCatalog": {
-   "bloque": "67db456ba9d552ca1c86613f268d56c0ccd6848123e43a0c2531c23febbf0679",
-   "entidades": {
-    "RÍO AMAZONAS": "8e7ba9fdaafeafee",
-    "RÍO APAPORIS": "900efd2fda7cc62e",
-    "RÍO ARAUCA": "0e602d6857d3019b",
-    "RÍO ARIARI": "f2f4b52f27a7b503",
-    "RÍO ATABAPO": "d99a2fb2b63b369b",
-    "RÍO ATRATO": "c791f6b3dd48c10b",
-    "RÍO ATRATO (BRAZO DE MURINDÓ": "a656200e8dc1a832",
-    "RÍO CAGUÁN": "dfae78d6232e82d7",
-    "RÍO CAQUETÁ": "9d8b2b73e34398f1",
-    "RÍO CATATUMBO": "5d02b2df3027e601",
-    "RÍO CAUCA": "63c6f41fac5b8a77",
-    "RÍO CESAR": "3c4a26d32bcd1340",
-    "RÍO CHICAMOCHA": "6d7a689623933e5b",
-    "RÍO COTUHÉ": "37752f1a399ddc08",
-    "RÍO DE ORO": "b8203cc21b8128f3",
-    "RÍO GUAMUEZ": "dc02ab3c69050c88",
-    "RÍO GUAVIARE": "0476b4203f9769ed",
-    "RÍO GUAYABERO": "c88b20389b0e10cb",
-    "RÍO GUAÍNIA": "c7dc3a9875ec5c04",
-    "RÍO INÍRIDA": "bc5595e7c59ad85c",
-    "RÍO MAGDALENA": "81a072ce2a2c233f",
-    "RÍO MANACACÍAS": "14861ec7b872e39f",
-    "RÍO META": "959e64f8e969e475",
-    "RÍO NEGRO": "8dd9ebf7727b8a1b",
-    "RÍO ORINOCO": "d4b26667527e3e51",
-    "RÍO PAPURÍ": "fd05f7fd50028531",
-    "RÍO PATÍA": "03bc5b923e64404e",
-    "RÍO PUTUMAYO": "641ba1b014fd834d",
-    "RÍO RANCHERÍA": "1d51f69c7a9e7726",
-    "RÍO SAN JORGE": "17b00d50d16258d5",
-    "RÍO SAN JUAN": "a40218c08701dec1",
-    "RÍO SINÚ": "7f193b1266a94550",
-    "RÍO SOGAMOSO": "f9bf73cb71080092",
-    "RÍO SUÁREZ": "f0b9d8e7d7352942",
-    "RÍO TARRA": "946b826edee7df6e",
-    "RÍO TOMO": "84aa44a2235b0399",
-    "RÍO TUNÍA O MACAYÁ": "15b5dd82268516ea",
-    "RÍO VAUPÉS": "2e0ca5f0fbdb59ec",
-    "RÍO VICHADA": "031e9f5c17484968",
-    "RÍO YARÍ": "d457092fc6e87c87"
    }
   },
   "js.bogotaGeometry": {

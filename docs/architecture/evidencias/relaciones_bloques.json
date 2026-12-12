@@ -1,11 +1,5 @@
 {
- "origen_sha256": "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08",
- "catalogRows_derivado_de_localCatalog": {
-  "misma_estructura": true,
-  "vertices": 272039,
-  "max_diferencia_unidades": 5.527649420855596e-06,
-  "lectura": "Invertir EPSG:9377 y proyectar en Robinson reproduce catalogRows dentro del redondeo de 5 decimales."
- },
+ "origen_sha256": "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4",
  "riverLines_frente_a_riverLayer_unidades": {
   "RÍO MAGDALENA": {
    "n": 528,
@@ -75,12 +69,6 @@
   -61.0,
   18.0
  ],
- "js.localCatalog_extension_grados": [
-  -78.704,
-  -4.266,
-  -66.844,
-  11.559
- ],
  "COLOMBIA_CONTEXT_PATH_ventana": {
   "ventana_unidades": [
    440,
@@ -103,7 +91,7 @@
   "area_km2": 0,
   "divipola_dep_n": 0,
   "continent": 1,
-  "count": 1,
+  "count": 0,
   "anchor": 1,
   "box": 1
  },

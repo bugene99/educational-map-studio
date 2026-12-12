@@ -38,9 +38,9 @@ def blocks(text):
     return ed.extract_blocks(text)
 
 
-def test_localiza_los_18_bloques_sin_superposicion(text):
+def test_localiza_los_16_bloques_sin_superposicion(text):
     spans = ed.locate_all(text)
-    assert len(spans) == len(ed.BLOCKS) == 18
+    assert len(spans) == len(ed.BLOCKS) == 16
     ordered = sorted(spans.values())
     assert all(a[1] <= b[0] for a, b in zip(ordered, ordered[1:]))
     # Los bloques suman más del 99 % del archivo (tests/BASELINE.md: el código ocupa ~0,14 MB).
@@ -48,14 +48,14 @@ def test_localiza_los_18_bloques_sin_superposicion(text):
 
 
 def test_ancla_duplicada_falla(text):
-    spec = ed.BlockSpec("prueba", "const labels=", "json")  # aparece dos veces en v2.0
+    spec = ed.BlockSpec("prueba", "const labels=", "json")  # aparece dos veces en index.html
     with pytest.raises(ed.DataError, match="aparece 2 veces"):
         ed.locate(text, spec)
 
 
 def test_reconstruccion_identica_byte_a_byte(text, blocks):
     shell = ed.skeleton(text)
-    assert shell.count(ed.PLACEHOLDER.format(id="")[:-1]) == 18
+    assert shell.count(ed.PLACEHOLDER.format(id="")[:-1]) == 16
     rebuilt = ed.rebuild(shell, blocks)
     assert ed.sha256_text(rebuilt) == ed.sha256_text(text)
 
@@ -67,7 +67,7 @@ def test_cli_extrae_fuera_del_repo_y_reconstruye(tmp_path, text):
     first = run(str(TOOLS / "extraer_datos.py"), str(out))
     assert first.returncode == 0, first.stderr
     record = json.loads((out / "extraccion.json").read_text())
-    assert len(record["bloques"]) == 18
+    assert len(record["bloques"]) == 16
     second = run(str(TOOLS / "reconstruir_html.py"), str(out), str(tmp_path / "index.html"))
     assert second.returncode == 0, second.stdout + second.stderr
     assert (tmp_path / "index.html").read_bytes() == HTML.read_bytes()
@@ -105,7 +105,22 @@ def test_manifiesto_no_inventa_fuentes():
         # Ninguna versión externa se declara verificada sin evidencia: o «pendiente» o con notas.
         if source["id"] != "ems-propio":
             assert "pendiente" in json.dumps(source, ensure_ascii=False)
-    assert next(s for s in manifest["fuentes"] if s["id"] == "cnmh-rios")["estado_licencia"].startswith("BLOQUEO")
+    assert "cnmh-rios" not in ids
+    assert [r["id"] for r in manifest["fuentes_retiradas"]] == ["cnmh-rios"]
+
+
+def test_los_datos_retirados_del_cnmh_no_estan_ni_se_pueden_reintroducir(text):
+    assert "js.catalogRows" not in ed.BLOCKS_BY_ID and "js.localCatalog" not in ed.BLOCKS_BY_ID
+    assert re.search(r"const catalogRows=\[", text) is None  # ahora se calcula con makeRiverCatalog
+    assert ed.sha256_text(text) == ed.REFERENCE_SHA256
+    # Ninguna herramienta ni documento operativo conserva el identificador del blob retirado ni ofrece leerlo de Git.
+    old_blob = "ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b"
+    operative = [*TOOLS.glob("*.py"), TOOLS / "README.md", *(ed.ROOT / "data").glob("*.json"),
+                 *(ed.ROOT / "docs" / "architecture").glob("*.md")]
+    for path in operative:
+        content = path.read_text(encoding="utf-8")
+        assert old_blob not in content and "--git-blob" not in content and "--original-git" not in content, path
+        assert not hasattr(ed, "git_blob_text")
 
 
 def test_huella_no_depende_de_la_escritura(blocks):
