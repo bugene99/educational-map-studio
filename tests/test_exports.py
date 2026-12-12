@@ -7,11 +7,12 @@ import re
 import xml.etree.ElementTree as ET
 
 import fitz
+import numpy as np
 from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import download, select_region, tab, view_box
+from support import KnownBaselineFailure, MutationAssertion, download, internals, known_defect, select_region, tab, view_box
 
 PAPERS_CM = {
     "letter": (21.59, 27.94),
@@ -100,17 +101,17 @@ def assert_pdf(file, layout):
 
 @pytest.mark.parametrize(("paper", "orientation", "dpi"),
                          product(PAPERS_CM, ("portrait", "landscape"), (300, 600)))
-def test_export_matrix(page, artifacts, paper, orientation, dpi):
+def test_export_matrix(page, workdir, paper, orientation, dpi):
     layout = paper_options(page, paper, orientation, dpi, ratio=2)
     frame = view_box(page)
-    svg = svg_root(download(page, "svg", artifacts / "map.svg"), layout)
+    svg = svg_root(download(page, "svg", workdir / "map.svg"), layout)
     assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(frame)
-    validate_png(download(page, "png", artifacts / "map.png"), layout)
-    assert_pdf(download(page, "pdfDirect", artifacts / "map.pdf"), layout)
+    validate_png(download(page, "png", workdir / "map.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
     assert view_box(page) == pytest.approx(frame)
 
 
-def test_preview_pdf_and_invalid_fit(page, artifacts):
+def test_preview_pdf_and_invalid_fit(page, workdir):
     select_region(page, "colombia")
     layout = paper_options(page, "a4", "portrait", 300, ratio=1)
     frame = view_box(page)
@@ -122,7 +123,7 @@ def test_preview_pdf_and_invalid_fit(page, artifacts):
         "async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; }"
     )
     assert tuple(image_size) == layout.pixels
-    assert_pdf(download(page, "previewPDF", artifacts / "preview.pdf"), layout)
+    assert_pdf(download(page, "previewPDF", workdir / "preview.pdf"), layout)
     page.keyboard.press("Escape")
     expect(page.locator("#printDialog")).to_be_hidden()
     expect(page.locator("#quickPreview")).to_be_focused()
@@ -140,17 +141,17 @@ def test_preview_pdf_and_invalid_fit(page, artifacts):
     expect(page.locator("#pdfDirect")).to_be_enabled()
 
 
-def test_auto_and_manual_svg_after_zoom(page, artifacts):
+def test_auto_and_manual_svg_after_zoom(page, workdir):
     select_region(page, "colombia")
     initial = view_box(page)
     layout = paper_options(page, "a4", "landscape", 300, ratio=1)
     page.locator("#plus").click()
     zoomed = view_box(page)
     assert zoomed != initial
-    automatic = svg_root(download(page, "svg", artifacts / "auto.svg"), layout)
+    automatic = svg_root(download(page, "svg", workdir / "auto.svg"), layout)
     assert tuple(map(float, automatic.attrib["viewBox"].split())) == pytest.approx(initial)
     page.locator("#exportFrame").select_option("manual")
-    manual = svg_root(download(page, "svg", artifacts / "manual.svg"), layout)
+    manual = svg_root(download(page, "svg", workdir / "manual.svg"), layout)
     assert tuple(map(float, manual.attrib["viewBox"].split())) == pytest.approx(zoomed)
     assert view_box(page) == pytest.approx(zoomed)
 
@@ -164,7 +165,24 @@ NATIVE_ASPECTS = [
 ]
 
 
+def assert_native_margins(sheet, margin_cm):
+    # Independiente de printLayout: el usuario elige el margen y el PDF lo materializa.
+    dpi = 100
+    pixels = sheet.get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
+    gray = np.frombuffer(pixels.samples, dtype=np.uint8).reshape(pixels.h, pixels.w)
+    assert gray.min() < 200, "Página sin contenido visible"
+    # El borde de redondeo de Chromium en A4 puede llegar a gris 244.
+    ys, xs = np.where(gray < 235)
+    edges = (xs.min(), ys.min(), pixels.w - 1 - xs.max(), pixels.h - 1 - ys.max())
+    margins = tuple(round(float(value) * 25.4 / dpi, 2) for value in edges)
+    expected = margin_cm * 10
+    # El mapa centrado puede dejar más aire. Los créditos anclan el margen inferior.
+    if min(margins) < expected - 1 or abs(margins[3] - expected) > 1:
+        raise MutationAssertion(f"Márgenes izq/sup/der/inf {margins} mm, margen pedido {expected} mm")
+
+
 def assert_native_sheet(page, layout):
+    margin_cm = float(page.locator("#marginCm").input_value())
     with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
         assert len(pdf) == 1
         sheet = pdf[0]
@@ -173,6 +191,7 @@ def assert_native_sheet(page, layout):
         )
         text = sheet.get_text()
         assert "Natural Earth" in text and "Nicolás Rocha" in text
+        assert_native_margins(sheet, margin_cm)
         # Check map pixels separately from the attribution, which could survive a blank map.
         map_area = sheet.rect + (36, sheet.rect.height / 5, -36, -sheet.rect.height / 5)
         assert min(sheet.get_pixmap(dpi=60, colorspace=fitz.csGRAY, clip=map_area).samples) < 200
@@ -228,7 +247,7 @@ def test_native_print_exact_width_near_limit_matches_panel(page):
     status, propose = page.locator("#printValidation"), page.locator("#fitPrint")
     expect(status).to_contain_text("Ancho máximo para imprimir")
     expect(propose).to_be_visible()
-    maximum = page.evaluate("() => Math.floor(printLimit(printLayout()) * 100) / 100")
+    maximum = math.floor(internals(page).print_limit() * 100) / 100
     assert 13 < maximum < 14.2
     assert width.input_value() == "14.2"  # solo se propone; no se modifica
     with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
@@ -270,7 +289,7 @@ def test_native_print_without_room_is_consistent(page, width, height, margin):
     expect(status).to_contain_text("no queda espacio")
     expect(status).not_to_contain_text("cabe y quedará")
     expect(page.locator("#print")).to_be_disabled()
-    assert page.evaluate("() => printLimit(printLayout())") < 0.1
+    assert internals(page).print_limit() < 0.1
     rect, words, text = native_pdf_words(page)
     assert "no queda espacio" in " ".join(text.split())
     assert "no caben" not in text and "Ajustar a la hoja" not in text  # sin mensajes contradictorios
@@ -285,7 +304,7 @@ def test_native_print_invalid_dimensions_are_reported(page, width, height, margi
     expect(status).to_have_class(re.compile(r"\binvalid\b"))
     expect(status).not_to_contain_text("cabe y quedará")
     expect(page.locator("#fitPrint")).to_be_hidden()
-    assert page.evaluate("() => printLimit(printLayout())") == 0
+    assert internals(page).print_limit() == 0
     rect, words, text = native_pdf_words(page)
     assert "no caben" in " ".join(text.split())
     for x0, y0, x1, y1, *_ in words:
@@ -311,7 +330,8 @@ def river_credit_state(page, mode, river, show=True):
     if river:
         page.locator("#riverCatalog").select_option(label=river)
     page.locator("#showRivers").set_checked(show)
-    paper_options(page, "a4", "portrait", 300, ratio=page.evaluate("() => aspectRatio"))
+    frame = view_box(page)
+    paper_options(page, "a4", "portrait", 300, ratio=frame[2] / frame[3])
     return native_pdf_words(page)[2]
 
 
@@ -333,3 +353,60 @@ def test_native_print_credit_follows_visible_river_layer(page, mode, river, show
     assert (BOGOTA_CREDIT in text and "OpenStreetMap contributors" in text and "ODbL" in text) == bogota
     if not bogota:
         assert "OpenStreetMap" not in text
+
+
+@pytest.mark.parametrize("orientation", ["portrait", "landscape"])
+@pytest.mark.parametrize(("aspect", "ratio"), [("1.3333333333333333", 4 / 3), ("0.75", 0.75)], ids=["4-3", "3-4"])
+def test_export_matrix_other_aspect_ratios(page, workdir, aspect, ratio, orientation):
+    # RT1-07: la matriz principal solo usa 2:1. Las demás proporciones, en A4 a 300 DPI.
+    select_region(page, "colombia")
+    page.locator("#aspect").select_option(aspect)
+    layout = paper_options(page, "a4", orientation, 300, ratio=ratio)
+    frame = view_box(page)
+    svg_root(download(page, "svg", workdir / "map.svg"), layout)
+    validate_png(download(page, "png", workdir / "map.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
+    assert view_box(page) == pytest.approx(frame)
+
+
+def test_export_exact_size_valid(page, workdir):
+    # RT1-07: caso `exact` válido (el único probado era el inválido de 60 cm).
+    tab(page, "export-section")
+    page.locator("#paper").select_option("a4")
+    page.locator("#orientation").select_option("landscape")
+    page.locator("#marginCm").fill("1")
+    page.locator("#dpi").select_option("300")
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("20")
+    expect(page.locator("#printValidation")).to_contain_text("El mapa cabe")
+    layout = PaperLayout(29.7, 21.0, 20.0, 10.0, 300)
+    svg_root(download(page, "svg", workdir / "exact.svg"), layout)
+    validate_png(download(page, "png", workdir / "exact.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "exact.pdf"), layout)
+
+
+def test_credits_in_svg(page, workdir):
+    layout = paper_options(page, "a4", "landscape", 300, ratio=2)
+    svg = svg_root(download(page, "svg", workdir / "credits.svg"), layout)
+    assert "public domain" in svg.findtext(f"{SVG}desc")
+
+
+@known_defect("T5: el PNG de v2.0 no incluye el crédito de Natural Earth en sus metadatos")
+def test_credits_in_png(page, workdir):
+    paper_options(page, "a4", "landscape", 300, ratio=2)
+    with Image.open(download(page, "png", workdir / "credits.png")) as png:
+        assert png.format == "PNG"
+        assert any(low < 210 for low, _ in png.convert("RGB").getextrema()), "Mapa PNG vacío"
+        png_text = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
+    if "Natural Earth" not in png_text:
+        raise KnownBaselineFailure("T5: PNG sin crédito de Natural Earth en metadatos")
+
+
+@known_defect("T5: el PDF de v2.0 no incluye el crédito de Natural Earth en texto ni metadatos")
+def test_credits_in_pdf(page, workdir):
+    paper_options(page, "a4", "landscape", 300, ratio=2)
+    with fitz.open(download(page, "pdfDirect", workdir / "credits.pdf")) as pdf:
+        assert len(pdf) == 1
+        pdf_text = pdf[0].get_text() + " ".join(str(value) for value in pdf.metadata.values())
+    if "Natural Earth" not in pdf_text:
+        raise KnownBaselineFailure("T5: PDF sin crédito de Natural Earth en texto o metadatos")
