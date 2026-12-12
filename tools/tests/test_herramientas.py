@@ -8,6 +8,7 @@ geometrías se escribe en el repositorio.
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 import sys
@@ -79,6 +80,35 @@ def test_cli_se_niega_a_extraer_dentro_del_repo():
                             capture_output=True, text=True)
     assert result.returncode != 0 and "dentro del repositorio" in result.stderr
     assert not target.exists()
+
+
+def test_extraccion_rechaza_html_no_vigente_antes_de_escribir(tmp_path, text):
+    candidate = tmp_path / "candidato.html"
+    candidate.write_text(text + "<!-- bloque sintético no inventariado -->", encoding="utf-8")
+    out = tmp_path / "extraccion"
+    result = subprocess.run([sys.executable, str(TOOLS / "extraer_datos.py"),
+                             str(out), "--html", str(candidate)], capture_output=True, text=True)
+    assert result.returncode != 0 and "SHA-256" in result.stderr
+    assert not out.exists()
+
+
+def test_reconstruccion_rechaza_esqueleto_y_registro_modificados(tmp_path):
+    source = tmp_path / "extraccion"
+    subprocess.run([sys.executable, str(TOOLS / "extraer_datos.py"), str(source)],
+                   check=True, capture_output=True)
+    skeleton = source / "esqueleto.html"
+    altered = ed.read_text(skeleton) + "<!-- bloque sintético no inventariado -->"
+    skeleton.write_text(altered, encoding="utf-8")
+    manifest = source / "extraccion.json"
+    record = json.loads(manifest.read_text())
+    record["esqueleto_sha256"] = ed.sha256_text(altered)
+    manifest.write_text(json.dumps(record), encoding="utf-8")
+
+    out = tmp_path / "salida" / "index.html"
+    result = subprocess.run([sys.executable, str(TOOLS / "reconstruir_html.py"),
+                             str(source), str(out)], capture_output=True, text=True)
+    assert result.returncode != 0 and "SHA-256" in result.stderr
+    assert not out.parent.exists()
 
 
 def test_reconstruccion_detecta_bloque_alterado(tmp_path, text):
@@ -166,7 +196,7 @@ def test_tolerancia_acepta_desplazamiento_menor(blocks):
     candidate["js.embeddedDepartments"] = _move_first_vertex(blocks["js.embeddedDepartments"], "0.001")
     problems, report = _tolerance(candidate, blocks, ["js.embeddedDepartments"])
     assert problems == []
-    assert 0 < report["js.embeddedDepartments"]["hausdorff_max_mm"] <= 0.1
+    assert 0 < report["js.embeddedDepartments"]["hausdorff_cota_superior_mm"] <= 0.1
 
 
 def test_tolerancia_rechaza_desplazamiento_mayor(blocks):
@@ -174,6 +204,38 @@ def test_tolerancia_rechaza_desplazamiento_mayor(blocks):
     candidate["js.embeddedDepartments"] = _move_first_vertex(blocks["js.embeddedDepartments"], "0.05")
     problems, _ = _tolerance(candidate, blocks, ["js.embeddedDepartments"])
     assert any("Hausdorff" in p and "/05:" in p for p in problems)
+
+
+def test_hausdorff_captura_maximo_entre_los_extremos():
+    # El muestreo anterior solo veía los extremos: medía 0,095 mm.
+    # En el punto medio la distancia a cualquiera de los tramos supera 0,1 mm.
+    block = "js.bogotaGeometry"
+    reference = [[[0, 0], [0.099, 0]]]
+    candidate = [[[x, 0.090], [x, 0.095]] for x in (0, 0.099)]
+    original = {block: json.dumps({"type": "MultiLineString", "coordinates": reference})}
+    modified = {block: json.dumps({"type": "MultiLineString", "coordinates": candidate})}
+    options = SimpleNamespace(mm_por_unidad=[f"{block}=1"], tolerancia_mm=0.1,
+                              area_minima_mm2=0.01, longitud_minima_mm=0.5)
+
+    problems, report = ve.tolerance(modified, original, options, [block])
+    expected = math.hypot(0.099 / 2, 0.090)
+    assert report[block]["hausdorff_cota_inferior_mm"] > 0.1
+    assert report[block]["hausdorff_cota_inferior_mm"] <= expected <= report[block]["hausdorff_cota_superior_mm"]
+    assert len(problems) == 1 and "Hausdorff supera" in problems[0]
+
+
+@pytest.mark.parametrize("distance, passes", [(0.099999, True), (0.1, False), (0.100001, False)])
+def test_hausdorff_cotas_proximas_al_umbral(distance, passes):
+    reference = [("abierto", [(0.0, 0.0), (1.0, 0.0)])]
+    candidate = [("abierto", [(0.0, distance), (1.0, distance)])]
+
+    lower, upper = ve.hausdorff_bounds(reference, candidate, 0.1)
+    assert lower <= distance <= upper
+    assert (upper <= 0.1) is passes
+    if distance == 0.1:
+        assert lower <= 0.1 < upper
+    elif not passes:
+        assert lower > 0.1
 
 
 def test_tolerancia_rechaza_isla_eliminada(blocks):

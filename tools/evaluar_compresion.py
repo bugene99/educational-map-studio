@@ -316,12 +316,14 @@ def validate_lod(spec, simple: str, mm_per_unit: float) -> dict:
     entities = report[spec.id]["entidades"]
     return {
         "tolerancia_mm": 0.1, "mm_por_unidad": mm_per_unit, "area_minima_mm2": 0.01,
-        "hausdorff_max_mm": report[spec.id]["hausdorff_max_mm"],
+        "hausdorff_cota_inferior_mm": report[spec.id]["hausdorff_cota_inferior_mm"],
+        "hausdorff_cota_superior_mm": report[spec.id]["hausdorff_cota_superior_mm"],
         "entidades_cambiadas": len(entities),
         "problemas": len(problems),
         "problemas_por_tipo": {
             "partes_significativas": sum("partes significativas" in p for p in problems),
-            "hausdorff": sum("Hausdorff" in p for p in problems),
+            "hausdorff_supera": sum("Hausdorff supera" in p for p in problems),
+            "hausdorff_no_concluyente": sum("Hausdorff no concluyente" in p for p in problems),
             "extension": sum("extensión" in p for p in problems),
         },
         "ejemplos": problems[:8],

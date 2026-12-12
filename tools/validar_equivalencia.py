@@ -19,8 +19,8 @@ Comprobaciones del modo con tolerancia, por entidad (país, departamento, río..
   1. Mismos identificadores y mismos atributos no geométricos (nombres, códigos, rótulos).
   2. Mismo número de partes cerradas con área impresa ≥ --area-minima-mm2 (islas, lagos).
   3. Mismo número de partes abiertas con longitud impresa ≥ --longitud-minima-mm (ríos, costas).
-  4. Distancia de Hausdorff simétrica, muestreada cada tolerancia/2 sobre ambos trazados,
-     ≤ --tolerancia-mm (error de muestreo ≤ tolerancia/4).
+  4. Distancia de Hausdorff simétrica sobre ambos trazados,
+     con cotas adaptativas. Solo se acepta si la cota superior ≤ --tolerancia-mm.
   5. Desplazamiento de la extensión ≤ --tolerancia-mm.
 La validez topológica, la cobertura departamental y los puntos territoriales se
 comprueban además en el navegador con la suite T1 (tests/test_cartography.py).
@@ -33,6 +33,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -55,8 +56,7 @@ def candidate_blocks(args) -> dict[str, str]:
 
 def original_blocks(args) -> dict[str, str]:
     text = ed.read_text(args.original)
-    if ed.sha256_text(text) != ed.REFERENCE_SHA256:
-        raise SystemExit("La referencia geométrica no es el index.html de referencia vigente")
+    ed.require_reference_hash(ed.sha256_text(text))
     return ed.extract_blocks(text)
 
 
@@ -121,45 +121,58 @@ def strip_geometry(value):
     return ed.normal_form(value)
 
 
+def segments(parts):
+    for kind, points in parts:
+        if len(points) == 1:
+            yield points[0], points[0]
+        yield from zip(points, points[1:])
+        if kind == "cerrado" and len(points) > 1 and points[-1] != points[0]:
+            yield points[-1], points[0]
+
+
 class SegmentGrid:
     """Índice de segmentos en celdas de lado `cell` (recorrido conservador)."""
 
     def __init__(self, parts, cell):
         self.cell = cell
-        self.cells: dict[tuple[int, int], list] = {}
-        self.segments = []
-        for kind, pts in parts:
-            seq = pts + pts[:1] if kind == "cerrado" and len(pts) > 1 and pts[0] != pts[-1] else pts
-            if len(seq) == 1:
-                seq = seq * 2
-            for a, b in zip(seq, seq[1:]):
-                self._add(a, b)
+        self.cells: dict[tuple[int, int], list[int]] = {}
+        self.segments = list(segments(parts))
+        for index, (a, b) in enumerate(self.segments):
+            length = math.dist(a, b)
+            steps = max(1, math.ceil(2 * length / cell))
+            occupied = {self._cell(interpolate(a, b, i / steps)) for i in range(steps + 1)}
+            for key in occupied:
+                self.cells.setdefault(key, []).append(index)
 
-    def _add(self, a, b):
-        index = len(self.segments)
-        self.segments.append((a, b))
-        length = math.dist(a, b)
-        steps = max(1, int(length / (self.cell / 2)) + 1)
-        seen = set()
-        for i in range(steps + 1):
-            t = i / steps
-            cx = int(math.floor((a[0] + (b[0] - a[0]) * t) / self.cell))
-            cy = int(math.floor((a[1] + (b[1] - a[1]) * t) / self.cell))
-            if (cx, cy) not in seen:
-                seen.add((cx, cy))
-                self.cells.setdefault((cx, cy), []).append(index)
+    def _cell(self, point):
+        return tuple(math.floor(coordinate / self.cell) for coordinate in point)
 
-    def distance(self, p) -> float:
-        cx, cy = int(math.floor(p[0] / self.cell)), int(math.floor(p[1] / self.cell))
-        best = math.inf
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for index in self.cells.get((cx + dx, cy + dy), ()):
-                    best = min(best, point_segment(p, *self.segments[index]))
-        if best <= self.cell:
-            return best
-        # Más lejos que una celda: búsqueda completa (solo ocurre ante discrepancias reales).
-        return min(point_segment(p, a, b) for a, b in self.segments) if self.segments else math.inf
+    def nearest(self, point) -> tuple[float, int]:
+        cx, cy = self._cell(point)
+        # A distancia <= cell, el segmento más cercano tiene una muestra a
+        # <= 1,25 celdas del punto: basta un radio de dos índices por eje.
+        nearby = {
+            index
+            for dx in range(-2, 3)
+            for dy in range(-2, 3)
+            for index in self.cells.get((cx + dx, cy + dy), ())
+        }
+        best = self._nearest_in(point, nearby)
+        return best if best[0] <= self.cell else self._nearest_in(point, range(len(self.segments)))
+
+    def _nearest_in(self, point, indices) -> tuple[float, int]:
+        return min(((point_segment(point, *self.segments[i]), i) for i in indices), default=(math.inf, -1))
+
+    def distance(self, point) -> float:
+        return self.nearest(point)[0]
+
+
+def interpolate(a, b, fraction):
+    if fraction == 0:
+        return a
+    if fraction == 1:
+        return b
+    return tuple(x + (y - x) * fraction for x, y in zip(a, b))
 
 
 def point_segment(p, a, b) -> float:
@@ -170,29 +183,60 @@ def point_segment(p, a, b) -> float:
     return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
 
 
-def samples(parts, spacing):
-    for kind, pts in parts:
-        seq = pts + pts[:1] if kind == "cerrado" and len(pts) > 1 and pts[0] != pts[-1] else pts
-        if len(seq) == 1:
-            yield seq[0]
-        for a, b in zip(seq, seq[1:]):
-            n = max(1, int(math.dist(a, b) / spacing))
-            for i in range(n):
-                t = i / n
-                yield (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-        if seq:
-            yield seq[-1]
+class HausdorffBounds(NamedTuple):
+    lower: float
+    upper: float
+
+
+def directed_bounds(source, target, tol, margin):
+    lower, upper = 0.0, 0.0
+    resolution = max(tol / 65536, margin)
+    for a, b in source.segments:
+        length = math.dist(a, b)
+        pending = [(0.0, 1.0, target.nearest(a), target.nearest(b))]
+        while pending:
+            start, end, (d_a, segment_a), (d_b, segment_b) = pending.pop()
+            span = length * (end - start)
+            observed = max(d_a, d_b)
+            lower = max(lower, observed - margin)
+            # Distancia a un conjunto: 1-Lipschitz. Desde el extremo más próximo
+            # del intervalo se recorren como máximo span/2.
+            ceiling = observed + span / 2
+            if segment_a == segment_b:
+                # La distancia a un mismo segmento es convexa: basta el máximo
+                # de los extremos, incluso si hay otros segmentos más próximos.
+                ceiling = observed
+            ceiling += margin
+            if ceiling <= tol or (lower > tol and ceiling <= lower + resolution) or span <= resolution:
+                upper = max(upper, ceiling)
+                continue
+            middle = (start + end) / 2
+            sample = target.nearest(interpolate(a, b, middle))
+            pending.append((middle, end, sample, (d_b, segment_b)))
+            pending.append((start, middle, (d_a, segment_a), sample))
+    return HausdorffBounds(lower, upper)
+
+
+def hausdorff_bounds(parts_a, parts_b, tol) -> HausdorffBounds:
+    """Acota Hausdorff simétrica para las polilíneas en las dos direcciones."""
+    if not math.isfinite(tol) or tol <= 0:
+        raise ValueError("La tolerancia de Hausdorff debe ser positiva y finita")
+    # Margen de redondeo en las coordenadas cartográficas acotadas del inventario.
+    scale = max((abs(c) for parts in (parts_a, parts_b) for _, pts in parts for p in pts for c in p),
+                default=0.0)
+    margin = 64 * math.ulp(max(scale, tol))
+    grid_a, grid_b = SegmentGrid(parts_a, tol), SegmentGrid(parts_b, tol)
+    if not grid_a.segments or not grid_b.segments:
+        distance = math.inf if grid_a.segments or grid_b.segments else 0.0
+        return HausdorffBounds(distance, distance)
+    forward = directed_bounds(grid_a, grid_b, tol, margin)
+    reverse = directed_bounds(grid_b, grid_a, tol, margin)
+    return HausdorffBounds(max(forward.lower, reverse.lower), max(forward.upper, reverse.upper))
 
 
 def hausdorff(parts_a, parts_b, tol) -> float:
-    if not parts_a or not parts_b:
-        return 0.0 if not parts_a and not parts_b else math.inf
-    grid_b, grid_a = SegmentGrid(parts_b, tol), SegmentGrid(parts_a, tol)
-    spacing = tol / 2
-    return max(
-        max((grid_b.distance(p) for p in samples(parts_a, spacing)), default=0.0),
-        max((grid_a.distance(p) for p in samples(parts_b, spacing)), default=0.0),
-    )
+    """Cota superior de Hausdorff para comprobar el umbral."""
+    return hausdorff_bounds(parts_a, parts_b, tol).upper
 
 
 def significant_parts(parts, area_min, length_min) -> tuple[int, int]:
@@ -211,7 +255,11 @@ def bbox(parts):
 
 
 def tolerance(candidates, originals, args, ids=None) -> tuple[list[str], dict]:
-    scales = dict(item.split("=", 1) for item in args.mm_por_unidad)
+    if not math.isfinite(args.tolerancia_mm) or args.tolerancia_mm <= 0:
+        raise ValueError("--tolerancia-mm debe ser positivo y finito")
+    scales = {key: float(value) for key, value in (item.split("=", 1) for item in args.mm_por_unidad)}
+    if any(not math.isfinite(scale) or scale <= 0 for scale in scales.values()):
+        raise ValueError("--mm-por-unidad requiere escalas positivas y finitas")
     problems, report = [], {}
     for spec in selected(ids):
         if spec.id not in candidates:
@@ -226,7 +274,7 @@ def tolerance(candidates, originals, args, ids=None) -> tuple[list[str], dict]:
             problems.append(f"{spec.id}: cambia y no tiene --mm-por-unidad; no se puede evaluar la tolerancia")
             report[spec.id] = {"estado": "sin escala"}
             continue
-        mm_per_unit = float(scales[spec.id])
+        mm_per_unit = scales[spec.id]
         tol = args.tolerancia_mm / mm_per_unit
         area_min = args.area_minima_mm2 / mm_per_unit ** 2
         length_min = args.longitud_minima_mm / mm_per_unit
@@ -234,7 +282,7 @@ def tolerance(candidates, originals, args, ids=None) -> tuple[list[str], dict]:
         block = {"estado": "comparado", "tolerancia_unidades": tol, "entidades": {}}
         if set(ref_entities) != set(cand_entities):
             problems.append(f"{spec.id}: cambian las entidades {sorted(set(ref_entities) ^ set(cand_entities))}")
-        worst = 0.0
+        worst_lower, worst_upper = 0.0, 0.0
         for key in sorted(set(ref_entities) & set(cand_entities)):
             ref_e, cand_e = ref_entities[key], cand_entities[key]
             if ed.fingerprint(ref_e) == ed.fingerprint(cand_e):
@@ -250,11 +298,16 @@ def tolerance(candidates, originals, args, ids=None) -> tuple[list[str], dict]:
             entry["partes_significativas"] = {"referencia": sig_ref, "candidato": sig_cand}
             if sig_ref != sig_cand:
                 problems.append(f"{spec.id}/{key}: partes significativas {sig_ref} → {sig_cand} (islas, lagos o tramos)")
-            h = hausdorff(ref_parts, cand_parts, tol)
-            entry["hausdorff_mm"] = round(h * mm_per_unit, 4)
-            worst = max(worst, h)
-            if h > tol:
-                problems.append(f"{spec.id}/{key}: Hausdorff {h * mm_per_unit:.3f} mm > {args.tolerancia_mm} mm")
+            lower, upper = hausdorff_bounds(ref_parts, cand_parts, tol)
+            entry["hausdorff_cota_inferior_mm"] = lower * mm_per_unit
+            entry["hausdorff_cota_superior_mm"] = upper * mm_per_unit
+            worst_lower, worst_upper = max(worst_lower, lower), max(worst_upper, upper)
+            if lower > tol:
+                problems.append(f"{spec.id}/{key}: Hausdorff supera {args.tolerancia_mm:g} mm "
+                                f"(cota inferior {lower * mm_per_unit:.6g} mm)")
+            elif upper > tol:
+                problems.append(f"{spec.id}/{key}: Hausdorff no concluyente frente a {args.tolerancia_mm:g} mm "
+                                f"(cota superior {upper * mm_per_unit:.6g} mm)")
             b1, b2 = bbox(ref_parts), bbox(cand_parts)
             shift = max(abs(u - v) for u, v in zip(b1, b2)) if b1 and b2 else math.inf
             entry["desplazamiento_extension_mm"] = round(shift * mm_per_unit, 4)
@@ -263,7 +316,8 @@ def tolerance(candidates, originals, args, ids=None) -> tuple[list[str], dict]:
             entry["vertices"] = {"referencia": sum(len(p) for _, p in ref_parts),
                                  "candidato": sum(len(p) for _, p in cand_parts)}
             block["entidades"][key] = entry
-        block["hausdorff_max_mm"] = round(worst * mm_per_unit, 4)
+        block["hausdorff_cota_inferior_mm"] = worst_lower * mm_per_unit
+        block["hausdorff_cota_superior_mm"] = worst_upper * mm_per_unit
         report[spec.id] = block
     return problems, report
 
@@ -285,18 +339,25 @@ def main() -> int:
     args = parser.parse_args()
 
     candidates = candidate_blocks(args)
-    if args.tolerancia_mm is None:
-        problems, report = exact(candidates, json.loads(args.huellas.read_text(encoding="utf-8")))
-        mode = "exacto"
-    else:
-        problems, report = tolerance(candidates, original_blocks(args), args)
-        mode = "tolerancia"
+    try:
+        if args.tolerancia_mm is None:
+            problems, report = exact(candidates, json.loads(args.huellas.read_text(encoding="utf-8")))
+            mode = "exacto"
+        else:
+            problems, report = tolerance(candidates, original_blocks(args), args)
+            mode = "tolerancia"
+    except (ed.DataError, ValueError) as error:
+        parser.error(str(error))
     if args.json:
         args.json.write_text(json.dumps({"modo": mode, "problemas": problems, "bloques": report},
                                         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for bid, entry in report.items():
-        print(f"{bid:32} {entry.get('estado')}" + (f"  Hausdorff máx. {entry['hausdorff_max_mm']} mm"
-                                                    if "hausdorff_max_mm" in entry else ""))
+        detail = ""
+        if "hausdorff_cota_superior_mm" in entry:
+            lower = entry["hausdorff_cota_inferior_mm"]
+            upper = entry["hausdorff_cota_superior_mm"]
+            detail = f"  Hausdorff máx. entre {lower:.6g} y {upper:.6g} mm"
+        print(f"{bid:32} {entry.get('estado')}{detail}")
     for p in problems:
         print("FALLO:", p)
     print(f"Modo {mode}: {'EQUIVALENTE' if not problems else f'{len(problems)} problema(s)'}")

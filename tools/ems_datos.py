@@ -89,6 +89,11 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
+def require_reference_hash(actual: str) -> None:
+    if actual != REFERENCE_SHA256:
+        raise DataError(f"El SHA-256 no corresponde al HTML vigente (se esperaba {REFERENCE_SHA256})")
+
+
 def gzip_size(text: str, level: int = 6) -> int:
     return len(gzip.compress(text.encode("utf-8"), compresslevel=level, mtime=0))
 

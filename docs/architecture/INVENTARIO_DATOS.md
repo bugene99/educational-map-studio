@@ -22,7 +22,7 @@
 ## 1. Resumen
 
 1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,52 % del archivo. El código, el HTML y el CSS restantes ocupan 121.819 B (38.026 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
-2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `1f2ffcc2…`), desde el checkout y con `tools/tests`. La verificación en navegador corresponde a la suite de `tests/` de `main` (PR #22: 84 aprobadas, 21 XFAIL preexistentes, ejecutada por Codex y por revisión independiente), no a una repetición en esta rama.
+2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `1f2ffcc2…`), desde el checkout y con `tools/tests`. La revisión inicial usó los resultados de `main` (84 aprobadas y 21 XFAIL preexistentes). Consulta la receta T1 para verificar en navegador el HTML vigente y sus 20 referencias.
 3. **Bloques sin uso o duplicados** **[C]**:
    - `SAN_ANDRES_PATH` y `SAN_ANDRES_BOUNDS` no tienen referencias. Repiten la geometría de `islandCards`, con una diferencia ≤ 9·10⁻⁶ unidades.
    - `coastLayer` comparte el 98,6 % de sus vértices, como texto idéntico, con `landLayer`.
@@ -37,7 +37,7 @@
 - **Lectura estática.** `index.html` se lee como texto UTF-8, sin ejecutarlo. Los literales JSON se decodifican con `json.JSONDecoder.raw_decode`. Los atributos `d` y las plantillas JavaScript se delimitan por sus comillas.
 - **Medidas** **[C]:** bytes, gzip -6 y -9 (zlib, `mtime=0`), SHA-256 del texto, vértices y partes, extensión, decimales y una huella de la forma normal geométrica ([tools/README.md](../../tools/README.md#forma-normal-y-huellas)).
 - **Entorno.** Linux x86_64, Python 3.13.18 para las herramientas y 3.12.3 para T1, con los paquetes de `tests/requirements.txt` y `brotli` 1.1.0. Chrome for Testing **158.0.8127.88**, el que trae Playwright en este entorno. La línea base de T1 se verificó con Chromium 156.
-- **Línea base T1 histórica (v2.0, 11 de diciembre)**, reproducida antes del análisis original: `./tests/run.sh --baseline-v2` → **84 aprobadas, 21 XFAIL estrictos, 0 fallos**, idéntico a [tests/BASELINE.md](../../tests/BASELINE.md). Las 20 huellas SVG coinciden también con Chrome 158.
+- **Línea base T1 histórica (v2.0, 11 de diciembre).** El registro previo al retiro documentó 84 aprobadas y 21 XFAIL estrictos. Para volver a comprobar el HTML vigente, usa [la receta T1 actual](../../tools/README.md#pruebas-t1-sobre-el-html-reconstruido), que aplica las referencias SVG posteriores al retiro.
 
 ---
 

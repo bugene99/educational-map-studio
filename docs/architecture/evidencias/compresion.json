@@ -426,21 +426,23 @@
     "tolerancia_mm": 0.1,
     "mm_por_unidad": 0.12969999999999998,
     "area_minima_mm2": 0.01,
-    "hausdorff_max_mm": 0.328,
+    "hausdorff_cota_inferior_mm": 0.3280315257023333,
+    "hausdorff_cota_superior_mm": 0.3280315257061081,
     "entidades_cambiadas": 258,
     "problemas": 94,
     "problemas_por_tipo": {
      "partes_significativas": 72,
-     "hausdorff": 21,
+     "hausdorff_supera": 21,
+     "hausdorff_no_concluyente": 0,
      "extension": 1
     },
     "ejemplos": [
      "js.countries/AND: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)",
      "js.countries/ARE: partes significativas (2, 0) → (1, 0) (islas, lagos o tramos)",
      "js.countries/ARG: partes significativas (4, 0) → (2, 0) (islas, lagos o tramos)",
-     "js.countries/ARG: Hausdorff 0.100 mm > 0.1 mm",
+     "js.countries/ARG: Hausdorff supera 0.1 mm (cota inferior 0.100181 mm)",
      "js.countries/ATA: partes significativas (101, 0) → (51, 0) (islas, lagos o tramos)",
-     "js.countries/ATA: Hausdorff 0.328 mm > 0.1 mm",
+     "js.countries/ATA: Hausdorff supera 0.1 mm (cota inferior 0.328032 mm)",
      "js.countries/ATF: partes significativas (2, 0) → (1, 0) (islas, lagos o tramos)",
      "js.countries/ATG: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)"
     ]

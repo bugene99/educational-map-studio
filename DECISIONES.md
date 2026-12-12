@@ -1,5 +1,5 @@
 # Decisiones del proyecto
-Aprobadas por Nicolás Rocha el 11 de diciembre de 2026. La decisión posterior de adoptar código abierto sustituye la reserva exclusiva de derechos y la visibilidad privada permanente.
+Aprobadas por Nicolás Rocha el 11 de diciembre de 2026 y actualizadas el 12 de diciembre de 2026. La decisión posterior de adoptar código abierto sustituye la reserva exclusiva de derechos y la visibilidad privada permanente.
 
 - Propósito: herramienta web educativa, gratuita, sin publicidad, para crear, personalizar, imprimir y exportar mapas.
 - Autor y director: Nicolás Rocha. El código propio se licencia bajo GNU Affero General Public License, versión 3 (AGPL-3.0-only). Se conservan los derechos de autor y se conceden los permisos de dicha licencia. Los datos, textos, citas y componentes de terceros no quedan automáticamente relicenciados; se respetan sus condiciones y se verifica la compatibilidad y autorización antes de distribuir.
@@ -8,7 +8,9 @@ Aprobadas por Nicolás Rocha el 11 de diciembre de 2026. La decisión posterior 
 - Criterio territorial: referencia principal a resoluciones y documentos pertinentes de la ONU, con fecha y fuente; versiones alternativas documentadas y seleccionables cuando proceda. La ONU no ofrece una única geometría oficial para todas las disputas. Distinguir estatus jurídico, reconocimiento, reclamación y control efectivo. No inferir soberanía de una geometría.
 - Rediseño profesional manteniendo todas las funciones de la versión 2.0, salvo cambios aprobados.
 - Idiomas: español e inglés; español inicial, selector visible y traducción completa de interfaz, avisos y textos exportados.
-- Priorizar la versión web; PWA y modo sin conexión fuera del alcance de la primera publicación.
+- Priorizar la versión web y considerar conexiones a internet de calidad variable. La precisión cartográfica tiene prioridad sobre la velocidad.
+- Adaptar el nivel de detalle automáticamente según la región, la escala y las dimensiones de exportación. Los umbrales técnicos requieren aprobación posterior.
+- La PWA y una versión offline independiente quedan fuera del alcance actual. Las pruebas con impresoras físicas son opcionales.
 - Autoría y frase protegidas por procedimiento: conservar la firma original y “La lectura del mundo precede a la lectura de la palabra.” — Paulo Freire. No modificar sin aprobación escrita del director. Verificar fuente de la cita antes del lanzamiento; no corregirla unilateralmente.
 - Nicolás aprueba cada incorporación a main y la publicación. Ningún agente se atribuye autoría del proyecto.
 

@@ -4,7 +4,8 @@
 Uso:
   python3 tools/extraer_datos.py DESTINO [--html index.html]
 
-Escribe en DESTINO, que debe estar FUERA del repositorio:
+Verifica el SHA-256 del HTML vigente antes de escribir en DESTINO, que debe
+estar FUERA del repositorio:
   bloques/<id>.json|.txt   texto exacto de cada bloque, sin modificar
   esqueleto.html           index.html con cada bloque sustituido por ⟦EMS-DATOS:<id>⟧
   extraccion.json          SHA-256 de origen, posiciones, tamaños y SHA-256 por bloque
@@ -32,11 +33,13 @@ def extract(text: str, destination: Path) -> dict:
             f"Destino {destination} dentro del repositorio: la extracción contiene geometrías "
             "sin autorización de redistribución. Usa un directorio externo, por ejemplo /tmp/ems-datos."
         )
+    source_hash = ed.sha256_text(text)
+    ed.require_reference_hash(source_hash)
     spans = ed.locate_all(text)
     blocks_dir = destination / "bloques"
     blocks_dir.mkdir(parents=True, exist_ok=True)
     record = {
-        "origen_sha256": ed.sha256_text(text),
+        "origen_sha256": source_hash,
         "origen_bytes": len(text.encode("utf-8")),
         "marcador": ed.PLACEHOLDER,
         "bloques": {},
@@ -75,11 +78,12 @@ def main() -> int:
     args = parser.parse_args()
 
     text = ed.read_text(args.html)
-    record = extract(text, args.destino)
+    try:
+        record = extract(text, args.destino)
+    except ed.DataError as error:
+        parser.error(str(error))
     print(f"Origen {record['origen_sha256']} ({record['origen_bytes']:,} B)")
     print(f"{len(record['bloques'])} bloques y esqueleto de {record['esqueleto_bytes']:,} B en {args.destino}")
-    if record["origen_sha256"] != ed.REFERENCE_SHA256:
-        print("Aviso: el origen no es el index.html de referencia.")
     return 0
 
 

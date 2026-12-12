@@ -15,8 +15,8 @@ Scripts reproducibles para inventariar, extraer, reconstruir y validar los datos
 | `ems_datos.py` | Biblioteca común. Define los 16 bloques y sus anclas de texto únicas. Incluye la forma normal geométrica, las huellas SHA-256, el esqueleto y la reconstrucción. | — |
 | `ems_proyecciones.py` | Reimplementa `project` (Robinson por tabla) y `projectCol` (EPSG:9377), y añade la inversa numérica. Sirve para comparar bloques. | — |
 | `inventario_datos.py` | Mide cada bloque: línea, bytes, gzip, SHA-256, huella, vértices, partes, extensión y escritura de números. `--actualizar` reescribe las medidas de `data/manifiesto.json` y `tools/referencia/huellas_actuales.json`. `--comprobar` falla si no coinciden con el HTML. | Tabla; JSON opcional |
-| `extraer_datos.py DESTINO` | Extrae cada bloque **sin modificarlo** a `DESTINO/bloques/` y escribe `esqueleto.html` con marcadores `⟦EMS-DATOS:id⟧` y `extraccion.json`. Lee solo el `index.html` indicado (`--html`); no admite blobs de Git. | Directorio externo |
-| `reconstruir_html.py ORIGEN SALIDA` | Verifica el SHA-256 de cada bloque y del esqueleto, ensambla el HTML y exige el SHA-256 de origen. | HTML externo |
+| `extraer_datos.py DESTINO` | Extrae cada bloque **sin modificarlo** a `DESTINO/bloques/` y escribe `esqueleto.html` con marcadores `⟦EMS-DATOS:id⟧` y `extraccion.json`. Exige el SHA-256 del HTML vigente, también si se especifica `--html`. La comprobación ocurre antes de escribir el esqueleto o los bloques. | Directorio externo |
+| `reconstruir_html.py ORIGEN SALIDA` | Verifica bloques, esqueleto y origen. Escribe la reconstrucción solo si su SHA-256 coincide con el HTML vigente. | HTML externo |
 | `validar_equivalencia.py` | Equivalencia cartográfica. En modo **exacto**, compara las huellas por bloque y por entidad (para T3). En modo **con tolerancia**, mide en mm impresos (para T6): atributos, partes significativas (islas, lagos y tramos), Hausdorff y extensión. | Informe; JSON opcional |
 | `relaciones_bloques.py` | Duplicados, derivaciones, extensiones y atributos sin uso, calculados con los propios datos. | `docs/architecture/evidencias/relaciones_bloques.json` |
 | `evaluar_compresion.py` | Mide gzip y Brotli, la recodificación entera sin pérdida con verificación de ida y vuelta, los escenarios de carga y los niveles de detalle. `--validar-lod` valida el nivel mundial con la tolerancia. | `docs/architecture/evidencias/compresion.json` |
@@ -49,19 +49,25 @@ python3 -m pytest -q -p no:cacheprovider tools/tests
 
 ### Pruebas T1 sobre el HTML reconstruido
 
-La reconstrucción es idéntica byte a byte. Aun así, para comprobar las huellas SVG en el navegador se sirve una copia externa con la suite T1. Los comandos siguen [tests/README.md](../tests/README.md):
+Usa el `index.html` vigente y las referencias SVG de T1 posteriores al retiro del CNMH. El arnés combina `tests/svg-baseline.json` con las cinco referencias vigentes de `tests/svg-after-cnmh.json` al ejecutarse con sus opciones por defecto. Instala las dependencias y prepara Chromium según [tests/README.md](../tests/README.md).
+
+Desde la raíz, comprueba el SHA-256 del HTML reconstruido antes de seguir con T1.
 
 ```sh
-mkdir -p /tmp/ems-rebuild-checkout && cp -r tests /tmp/ems-rebuild-checkout/
+sha256sum -c <<'EOF'
+1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4  /tmp/ems-rebuild/index.html
+EOF
 ```
 
 ```sh
-cp /tmp/ems-rebuild/index.html /tmp/ems-rebuild-checkout/index.html
+workdir=$(mktemp -d /tmp/ems-t1.XXXXXXXX)
+cp -r tests "$workdir/tests"
+cp /tmp/ems-rebuild/index.html "$workdir/index.html"
+cd "$workdir"
+./tests/run.sh -p no:cacheprovider -k 'svg_reference or topology or control_points'
 ```
 
-```sh
-cd /tmp/ems-rebuild-checkout && ./tests/run.sh --baseline-v2 -k "svg_reference or topology or control_points"
-```
+Para ejecutar todo T1 sobre esa misma copia, usa `./tests/run.sh -p no:cacheprovider`. Conserva las referencias versionadas.
 
 ## Forma normal y huellas
 
@@ -77,6 +83,7 @@ La huella no sustituye a las huellas SVG de T1. El SVG exportado depende tambié
 
 ## Límites
 
-- `validar_equivalencia.py` mide la distancia de Hausdorff con un muestreo cada tolerancia/2, así que el error de muestreo es ≤ tolerancia/4. Compara entidad por entidad: no detecta huecos ni solapes **entre** entidades vecinas. Esos casos los cubre `tests/test_cartography.py` para los departamentos. Para países aún falta una prueba de topología (ver ARQUITECTURA_V3.md §8).
+- `validar_equivalencia.py` acota Hausdorff en los dos sentidos. En cada intervalo de longitud ℓ, las distancias de sus extremos dan una cota inferior y su máximo más ℓ/2 da una cota superior, porque la distancia a un conjunto cambia como máximo lo recorrido. Si ambos extremos tienen el mismo segmento como testigo, basta el máximo de sus distancias a ese segmento por convexidad. Se subdividen los intervalos inciertos hasta resolver el umbral o alcanzar la resolución numérica. Solo una cota superior dentro del umbral certifica equivalencia. Un intervalo que cruza el umbral se reporta como no concluyente y no pasa.
+- La comparación se realiza por entidad en coordenadas euclidianas de los bloques con la escala indicada. Las pruebas de cobertura, fronteras compartidas y salida proyectada se detallan en ARQUITECTURA_V3.md §8. T1 incluye topología de departamentos.
 - `ems_proyecciones.py` reproduce las fórmulas de la aplicación. No se valida contra PROJ: eso lo hace T1.
 - La simplificación de `evaluar_compresion.py` es una estimación por anillo. No es el algoritmo propuesto para producción.
