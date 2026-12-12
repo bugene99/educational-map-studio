@@ -16,6 +16,8 @@ Aprobadas por Nicolás Rocha el 11 de diciembre de 2026. La decisión posterior 
 
 Nicolás Rocha aprueba retirar toda geometría derivada del CNMH por falta de permisos acreditados de redistribución. La decisión abarca originales, duplicados, simplificaciones y reproyecciones. Se ejecuta sin esperar una fuente de reemplazo definitiva. La retirada de copias históricas será objeto de una revisión y autorización separadas. [Issue #21](https://github.com/bugene99/educational-map-studio/issues/21).
 
+Tras la retirada, la hidrografía integrada cubre 10 ríos (9 de Natural Earth y el Bogotá de WaterwayMap / OpenStreetMap). La opción Detallada del selector queda desactivada temporalmente, con su código conservado, hasta contar con una fuente con permisos. La interfaz avisa en ES/EN de la cobertura parcial.
+
 ## Pendientes antes de publicar
 - Revisar el historial y las demás copias accesibles, documentar los datos con permisos pendientes y someter su retirada a aprobación.
 - Verificar derechos de cada fuente cartográfica, atribución y permisos de redistribución; registrar evidencia.
@@ -23,3 +25,4 @@ Nicolás Rocha aprueba retirar toda geometría derivada del CNMH por falta de pe
 - Aprobar versión final, créditos y disponibilidad del código fuente correspondiente, avisos AGPL y licencias de terceros. La firma y cita se conservan en el proyecto oficial; no imponer restricciones adicionales a las libertades de AGPL en derivados.
 
 Las propuestas técnicas de PLAN.md son revisables; no son decisiones adicionales de Nicolás. Registrar cambios de criterio aquí con fecha y aprobación.
+- Atribución ODbL visible del río Bogotá (WaterwayMap / OpenStreetMap) en las exportaciones PNG y PDF: hoy figura en la interfaz y en los metadatos SVG; falta incorporarla de forma legible y verificarla.

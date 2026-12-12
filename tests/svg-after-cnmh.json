@@ -1,22 +1,22 @@
 {
   "antioquia": {
-    "bytes": 490975,
-    "sha256": "bf8b9df3bec470910c6a7cc03981800f1abe4962ac51f1ad9b85e135525b5d7f"
+    "bytes": 490990,
+    "sha256": "b8cae12ae63e308a1f3788cadc0da39589770d6383ee4eee626d2a33cf25717b"
   },
   "bogota": {
-    "bytes": 276082,
-    "sha256": "96952b3175a3184fed4cf544d459d92e1cdabfde776c5b20cc1a7bcfa378518f"
+    "bytes": 276097,
+    "sha256": "43620fa78412a85f9c2c5da42e729fb9d9eb663107b3819a2f7e96eddf86b963"
   },
   "colombia": {
-    "bytes": 4827110,
-    "sha256": "896d0330297772f28339178daa23abfcd9aca9c25868312fe2ba765468c3cfda"
+    "bytes": 4827125,
+    "sha256": "c69f50353007580cd4205da3baec3b823242b771fdbffe0cbd0d4efb510d5e13"
   },
   "colombia-fisico": {
-    "bytes": 4827110,
-    "sha256": "496fbb95613b37de7f74df075b0c1bbd2f7b68821596246c758983b80b9a8d68"
+    "bytes": 4827125,
+    "sha256": "35f7cbd8023eff4a07911d5f9684f22d20192595ea5bfabae7570cb2ef9749b6"
   },
   "san-andres": {
-    "bytes": 228843,
-    "sha256": "a5c39e73774720af642a0b28715c866cf29c68a7a6c49ecf379e1e09f3706284"
+    "bytes": 228858,
+    "sha256": "80fe990340497a59fb87f2f6148cb5628b5b7a9c849d1de2c93685217aafc404"
   }
 }

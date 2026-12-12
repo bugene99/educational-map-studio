@@ -149,7 +149,11 @@ def test_river_catalog_and_representations(page):
     page.locator("#riverSourceOptions summary").click()
     representation = page.locator("#riverRepresentation")
     school_paths = None
-    for mode in ("school", "detail", "school"):
+    expect(representation.locator("option:not([hidden])")).to_have_text(["Escolar · trazados disponibles"])
+    assert representation.locator("option[value=detail]").evaluate("o => o.hidden && o.disabled")
+    expect(page.locator("#riverCoverageNote")).to_contain_text("10 ríos")
+    expect(page.locator("#riverCoverageNote")).to_contain_text("10 rivers")
+    for mode in ("school", "school"):
         representation.select_option(mode)
         expect(catalog.locator("option:checked")).to_have_text("Río Magdalena")
         expect(paths).to_have_count(2)
