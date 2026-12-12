@@ -128,25 +128,60 @@ def test_river_catalog_and_representations(page):
         expect(page.locator(f"#{layer}")).to_be_visible()
     page.locator("#riverMode").select_option("one")
     catalog = page.locator("#riverCatalog")
+    search = page.locator("#riverSearch")
     paths = page.locator("#catalogHighlight path")
-    page.locator("#riverSearch").fill("bogota")
+    names = [
+        "Elige un río", "Río Amazonas", "Río Atrato", "Río Caquetá", "Río Cauca",
+        "Río Magdalena", "Río Meta", "Río Orinoco", "Río Putumayo", "Río Vaupés",
+        "Río Bogotá",
+    ]
+    expect(catalog.locator("option")).to_have_text(names)
+    search.fill("murindo")
+    expect(catalog.locator("option")).to_have_text(["Elige un río"])
+    search.fill("bogota")
     catalog.select_option(label="Río Bogotá")
     expect(paths).to_have_count(4)
     expect(page.locator("#catalogStatus")).to_contain_text("WaterwayMap")
     page.locator("#riverMode").select_option("highlight")
     expect(page.locator("#catalogHighlight")).to_have_attribute("stroke", "#c05a18")
-    page.locator("#riverSearch").fill("magdalena")
+    search.fill("magdalena")
     catalog.select_option(label="Río Magdalena")
     page.locator("#riverSourceOptions summary").click()
-    page.locator("#riverRepresentation").select_option("school")
+    representation = page.locator("#riverRepresentation")
+    school_paths = None
+    expect(representation.locator("option:not([hidden])")).to_have_text(["Escolar · trazados disponibles"])
+    assert representation.locator("option[value=detail]").evaluate("o => o.hidden && o.disabled")
+    expect(page.locator("#riverCoverageNote")).to_contain_text("10 ríos")
+    expect(page.locator("#riverCoverageNote")).to_contain_text("10 rivers")
+    for mode in ("school", "school"):
+        representation.select_option(mode)
+        expect(catalog.locator("option:checked")).to_have_text("Río Magdalena")
+        expect(paths).to_have_count(2)
+        expect(page.locator("#catalogStatus")).to_contain_text("Natural Earth")
+        assert paths.evaluate_all("paths => paths.every(path => path.getAttribute('fill') === 'none')")
+        actual = paths.evaluate_all("paths => paths.map(path => path.getAttribute('d'))")
+        if school_paths is None:
+            school_paths = actual
+        assert actual == school_paths
+        description = page.evaluate("""async () => {
+            const svg = await svgBlob('19cm', '19cm').text();
+            return new DOMParser().parseFromString(svg, 'image/svg+xml')
+                .querySelector('desc').textContent;
+        }""")
+        assert "CNMH" not in description
+        assert "Natural Earth" in description
+        assert "OpenStreetMap contributors" in description
+        assert f"Modo seleccionado: {mode}" in description
+    select_region(page, "world")
+    expect(page.locator("#embeddedRivers")).to_be_hidden()
+    expect(page.locator("#riverLayer")).to_be_visible()
+    select_region(page, "colombia")
+    tab(page, "water-section")
     expect(paths).to_have_count(2)
-    expect(page.locator("#catalogStatus")).to_contain_text("Natural Earth")
-    school = paths.first.get_attribute("d")
-    page.locator("#riverRepresentation").select_option("detail")
-    expect(paths).to_have_count(2)
-    assert paths.first.get_attribute("d") != school
+    assert paths.evaluate_all("paths => paths.map(path => path.getAttribute('d'))") == school_paths
     page.locator("#riverMode").select_option("all")
     expect(page.locator("#catalogHighlight")).to_be_hidden()
+    expect(page.locator("#embeddedRivers path[data-line-river]")).to_have_count(19)
 
 
 @pytest.mark.parametrize(("mode", "paths", "note"), [
