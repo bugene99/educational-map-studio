@@ -221,4 +221,4 @@ python3 tools/reconstruir_html.py /tmp/ems-extraccion /tmp/ems-rebuild/index.htm
 python3 -m pytest -q -p no:cacheprovider tools/tests
 ```
 
-El primer comando falla si `data/manifiesto.json` o `tools/referencia/huellas_actuales.json` dejan de corresponder al HTML. En cada PR que modifique datos, el autor debe ejecutar `--actualizar` y revisar el diff.
+Cuando cambie `index.html`, se sigue [ACTUALIZACION_REFERENCIA.md](ACTUALIZACION_REFERENCIA.md); el SHA-256 de referencia no se flexibiliza. El primer comando falla si `data/manifiesto.json` o `tools/referencia/huellas_actuales.json` dejan de corresponder al HTML. En cada PR que modifique datos, el autor debe ejecutar `--actualizar` y revisar el diff.

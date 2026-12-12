@@ -21,6 +21,10 @@ Scripts reproducibles para inventariar, extraer, reconstruir y validar los datos
 | `relaciones_bloques.py` | Duplicados, derivaciones, extensiones y atributos sin uso, calculados con los propios datos. | `docs/architecture/evidencias/relaciones_bloques.json` |
 | `evaluar_compresion.py` | Mide gzip y Brotli, la recodificación entera sin pérdida con verificación de ida y vuelta, los escenarios de carga y los niveles de detalle. `--validar-lod` valida el nivel mundial con la tolerancia. | `docs/architecture/evidencias/compresion.json` |
 
+## Cuando cambia `index.html`
+
+El SHA-256 de referencia es fijo y **no se flexibiliza**. Tras cualquier cambio aprobado de `index.html` (por ejemplo, el PR #26) hay que seguir [ACTUALIZACION_REFERENCIA.md](../docs/architecture/ACTUALIZACION_REFERENCIA.md).
+
 ## Uso reproducible
 
 Desde la raíz del repositorio:
