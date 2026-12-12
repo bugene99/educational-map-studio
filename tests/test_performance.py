@@ -18,13 +18,23 @@ BASELINE_TRANSFER_LIMIT = 13_000_000
 
 
 def transfer(page):
-    return page.evaluate("""() => performance.getEntriesByType('navigation')
-        .concat(performance.getEntriesByType('resource'))
-        .reduce((total, request) => total + request.transferSize, 0)""")
+    """Bytes de red con cabeceras (`transferSize`) y del cuerpo codificado (`encodedBodySize`), por separado.
+
+    `transferSize` incluye cabeceras HTTP (~300 B por respuesta) y es la cifra del presupuesto de v2.0.
+    `encodedBodySize` es el cuerpo tal como viajó (gzip) y es el valor comparable con la meta de T6.
+    `decodedBodySize` es el contenido descomprimido.
+    """
+    return page.evaluate("""() => {
+        const entries = performance.getEntriesByType('navigation')
+            .concat(performance.getEntriesByType('resource'));
+        const sum = key => entries.reduce((total, request) => total + request[key], 0);
+        return {transfer: sum('transferSize'), encoded: sum('encodedBodySize'), decoded: sum('decodedBodySize'),
+                requests: entries.length};
+    }""")
 
 
 @pytest.mark.parametrize("profile", ["escritorio", "cpu-x4", "movil-10mbps"])
-def test_cold_load_and_export_budget(engine, launch_options, app_url, artifacts, profile):
+def test_cold_load_and_export_budget(engine, launch_options, app_url, workdir, profile):
     samples = []
     count = int(os.environ.get("EMS_PERF_SAMPLES", 5))
     assert count >= 1, "Se requiere al menos una muestra"
@@ -32,8 +42,12 @@ def test_cold_load_and_export_budget(engine, launch_options, app_url, artifacts,
         problems = []
         with engine.launch(**launch_options) as browser:
             mobile = profile == "movil-10mbps"
-            page = browser.new_page(viewport={"width": 390, "height": 844} if mobile else
-                                    {"width": 1440, "height": 900}, accept_downloads=True)
+            # Perfil móvil: viewport, `is_mobile` y toque; CPU y red se limitan más abajo por CDP.
+            context = browser.new_context(
+                viewport={"width": 390, "height": 844} if mobile else {"width": 1440, "height": 900},
+                device_scale_factor=1, is_mobile=mobile, has_touch=mobile, accept_downloads=True,
+            )
+            page = context.new_page()
             page.on("pageerror", lambda error: problems.append(str(error)))
             page.on("console", lambda event: problems.append(event.text) if event.type == "error" else None)
 
@@ -59,8 +73,13 @@ def test_cold_load_and_export_budget(engine, launch_options, app_url, artifacts,
             page.locator("#plus").click()
             expect(page.locator("#zoomLabel")).to_contain_text("133")
             interactive_ms = round((perf_counter() - start) * 1000)
-            initial_bytes = transfer(page)
+            initial = transfer(page)
+            initial_bytes = initial["transfer"]
             assert 0 < initial_bytes <= BASELINE_TRANSFER_LIMIT
+            # El cuerpo codificado es menor que la transferencia total; la diferencia son solo cabeceras.
+            assert 0 < initial["encoded"] <= BASELINE_TRANSFER_LIMIT
+            assert 0 <= initial_bytes - initial["encoded"] <= 400 * initial["requests"]
+            assert initial["decoded"] > initial["encoded"], "Se esperaba contenido comprimido con gzip"
             dcl_ms = page.evaluate("performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd")
             assert 0 < dcl_ms <= interactive_ms + 10
             cdp.send("HeapProfiler.collectGarbage")
@@ -72,7 +91,7 @@ def test_cold_load_and_export_budget(engine, launch_options, app_url, artifacts,
             select_region(page, "colombia")
             expect(page.locator("#zoomLabel")).to_contain_text("Colombia")
             colombia_ms = round((perf_counter() - start) * 1000)
-            colombia_bytes = transfer(page) - initial_bytes
+            colombia_bytes = transfer(page)["transfer"] - initial_bytes
             assert colombia_bytes >= 0
 
             tab(page, "export-section")
@@ -81,12 +100,13 @@ def test_cold_load_and_export_budget(engine, launch_options, app_url, artifacts,
             export_times = {}
             for format, control in [("png", "png"), ("pdf", "pdfDirect")]:
                 start = perf_counter()
-                download(page, control, artifacts / f"timing.{format}")
+                download(page, control, workdir / f"timing.{format}")
                 export_times[f"{format}_300_ms"] = round((perf_counter() - start) * 1000)
 
             assert not problems
             samples.append({
-                "initial_bytes": initial_bytes, "dcl_ms": round(dcl_ms),
+                "initial_bytes": initial_bytes, "initial_encoded_body_bytes": initial["encoded"],
+                "initial_decoded_body_bytes": initial["decoded"], "dcl_ms": round(dcl_ms),
                 "first_action_ms": interactive_ms, "colombia_ms": colombia_ms,
                 "colombia_bytes": colombia_bytes, "js_heap_mib": heap_mib, **export_times,
             })

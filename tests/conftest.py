@@ -1,68 +1,22 @@
 """Entorno aislado por prueba y servidor de solo lectura bajo la ruta de Pages."""
 
-from functools import cached_property
-import gzip
 import hashlib
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import mimetypes
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
+import platform
+import re
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 import pytest
 
+from appserver import PREFIX, AppServer
+
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "/educational-map-studio/"
 BASELINE_SHA256 = "9cbd8546eab649c9e40ffb1dba953bacd9ab687ef43c80eeabca0b58758e3a08"
-
-
-class AppHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        path = unquote(urlsplit(self.path).path)
-        if path in ("/favicon.ico", f"{PREFIX}favicon.ico"):
-            self.send_response(204)
-            self.end_headers()
-            return
-        if not path.startswith(PREFIX):
-            self.send_error(404)
-            return
-        relative = PurePosixPath(path.removeprefix(PREFIX) or "index.html")
-        asset = (ROOT / relative).resolve()
-        if (
-            not asset.is_relative_to(ROOT)
-            or any(part.startswith(".") for part in relative.parts)
-            or not relative.parts
-            or relative.parts[0] in {"tests", "docs"}
-            or not asset.is_file()
-        ):
-            self.send_error(404)
-            return
-        compressed = asset == ROOT / "index.html" and "gzip" in self.headers.get("Accept-Encoding", "")
-        data = self.server.home_gzip if compressed else asset.read_bytes()
-        content_type = mimetypes.guess_type(asset)[0] or "application/octet-stream"
-        if content_type.startswith("text/"):
-            content_type += "; charset=utf-8"
-        self.send_response(200)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        if compressed:
-            self.send_header("Content-Encoding", "gzip")
-        self.end_headers()
-        self.wfile.write(data)
-
-    def log_message(self, *_):
-        pass
-
-
-class AppServer(ThreadingHTTPServer):
-    @cached_property
-    def home_gzip(self):
-        return gzip.compress((ROOT / "index.html").read_bytes(), compresslevel=6, mtime=0)
 
 
 def pytest_addoption(parser):
@@ -70,6 +24,37 @@ def pytest_addoption(parser):
     parser.addoption(
         "--record-svg", type=Path, help="Guarda nuevas huellas SVG en un JSON fuera del repositorio"
     )
+
+
+def browser_version():
+    """Versión del navegador que usarán las pruebas, con el mismo ejecutable que `launch_options`."""
+    try:
+        with sync_playwright() as playwright:
+            options = {"headless": True}
+            if executable := os.environ.get("EMS_CHROMIUM"):
+                options["executable_path"] = executable
+            with playwright.chromium.launch(**options) as browser:
+                return f"Chromium {browser.version}" + (f" ({executable})" if executable else " (Playwright)")
+    except Exception as error:  # Un informe sin navegador debe seguir mostrando el resto.
+        return f"no disponible ({type(error).__name__})"
+
+
+def pytest_report_header(config):
+    html = (ROOT / "index.html").read_bytes()
+    # Identidad del blob de git (sha1 de "blob <n>\0" + contenido) y SHA-256 del contenido.
+    blob = hashlib.sha1(b"blob %d\0" % len(html) + html).hexdigest()
+    try:
+        from importlib.metadata import version
+
+        playwright_version = version("playwright")
+    except Exception:
+        playwright_version = "no instalado"
+    return [
+        f"ems: navegador={browser_version()}",
+        f"ems: python={platform.python_version()} playwright={playwright_version}",
+        f"ems: index.html blob={blob} sha256={hashlib.sha256(html).hexdigest()}"
+        f" ({'v2.0 auditado' if hashlib.sha256(html).hexdigest() == BASELINE_SHA256 else 'distinto de v2.0'})",
+    ]
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -82,9 +67,9 @@ def baseline(request):
 
 @pytest.fixture(scope="session")
 def app_url():
-    with AppServer(("127.0.0.1", 0), AppHandler) as server:
+    with AppServer(("127.0.0.1", 0), ROOT) as server:
         # Precomprimir antes de medir, como en el servidor de la auditoría.
-        server.home_gzip
+        server.warm("index.html")
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -102,6 +87,14 @@ def artifacts():
         pytest.fail("Los artefactos de prueba requieren un directorio temporal externo")
     with TemporaryDirectory(prefix="ems-regression-", dir=external) as directory:
         yield Path(directory)
+
+
+@pytest.fixture
+def workdir(artifacts, request):
+    """Directorio propio de cada prueba, dentro de la raíz temporal externa (sin colisiones de nombres)."""
+    path = artifacts / re.sub(r"[^\w.-]+", "_", request.node.nodeid)[:120]
+    path.mkdir(parents=True, exist_ok=False)
+    return path
 
 
 @pytest.fixture(scope="session")

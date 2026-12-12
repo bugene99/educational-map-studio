@@ -46,3 +46,64 @@ Con un GeoJSON sintético de **19.998.261 bytes**, el máximo intervalo entre fo
 - **Revisión §7.2.8.** Los puntos de control de San Andrés y Providencia están cubiertos. Los puntos de Malpelo y Gorgona quedan fuera del contorno nacional embebido. Son dos casos esperados separados de la prueba de topología de los 33 departamentos. Se comprobó cobertura en esos puntos, sin certificar la presencia o ausencia en todas las capas de datos ni el alcance jurídico de los polígonos.
 
 Los casos de rendimiento y las limitaciones están descritos en el [README](README.md). Los perfiles temporales no equivalen a una medición en dispositivos físicos. La revisión de fuentes y el criterio territorial quedan sujetos a las decisiones del proyecto.
+
+# T1.1 · Endurecimiento del arnés ([Issue #17](https://github.com/bugene99/educational-map-studio/issues/17))
+
+**Rama:** `test/regression-v2-hardening` desde `main` (`02676c2`). **HTML sin cambios:** blob `ff903cf5d0a32161b52bd58d0c1fdf76342dcf5b`, SHA-256 `9cbd8546…8a08`. Solo se modificó `tests/`.
+
+**Entorno:** 12 de diciembre de 2026, Linux x86_64, Python 3.12.3, pytest 9.0.2, Playwright 1.62.0, **Chrome for Testing 158.0.8127.88** (`EMS_CHROMIUM=/opt/pw-browsers/chromium`; no se usó el Chromium 156 de la línea base), axe-core 4.10.3. Cada ejecución imprime esos datos en su cabecera.
+
+```sh
+./tests/run.sh --baseline-v2 -q
+EMS_SUITE=performance ./tests/run.sh --baseline-v2 -q -s
+python tests/mutation_check.py
+```
+
+## Recuentos (dos ejecuciones por suite, invocaciones separadas)
+
+| Ejecución | Funcionales aprobadas | XFAIL estrictos | Fallos o XPASS | Rendimiento aprobado |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 130 | 22 | 0 | 4 |
+| 2 | 130 | 22 | 0 | 4 |
+
+Pasan de 84 + 21 (105) a **130 + 22 (152)** funcionales. La comparación por identificador de JUnit dio resultados idénticos en ambas. Los 84 + 21 originales mantienen su resultado salvo dos cambios de identificador: `estilo-mono` → `colombia-azul` y el punto `(-78.64, 15.88)` pasó de `test_v2_de_facto_control_points` a una prueba propia de SER/BJN. El **único XFAIL nuevo** es `test_credits_in_svg_png_and_pdf` (T5: PNG y PDF sin crédito en texto ni metadatos). Los XFAIL de Malpelo y Gorgona conservan la marca estricta con la razón redactada como «pendiente de decisión cartográfica».
+
+Pruebas nuevas: 18 de servidor gzip, contrato de símbolos, 4 de escala, rueda, PNG rápido, 10 de márgenes nativos, 4 de solape de rótulos (3 nuevas), 4:3 y 3:4 en A4 (4 casos), `exact` válido, créditos, huellas distintas y diagnóstico por capa, y SER/BJN.
+
+## Huellas SVG
+
+Las 19 huellas anteriores **no cambiaron**. `estilo-mono` era idéntico a `mundo` (el estilo inicial es mono) y se sustituyó por `colombia-azul`, con huella nueva registrada. Hay 20 huellas distintas. Se añadió el resumen por capa al mismo JSON. No hay diferencias que justificar en datos ni en la aplicación.
+
+## Mutaciones (copias temporales, `tests/mutation_check.py`)
+
+| ID | Resultado |
+| --- | --- |
+| M1 inversa de Robinson | Detectada: falla la escala de Japón (1 prueba de 4) |
+| M2 rueda desactivada | Detectada (1 fallo) |
+| M3 PNG rápido sin efecto | Detectada (1 fallo) |
+| M4 margen de 25 mm | Detectada en las **10** combinaciones |
+| M5 cita de Freire alterada | Detectada (1 fallo) |
+
+Se ejecutó la prueba correspondiente a cada mutación, no la suite completa (`--full` la ejecuta).
+
+## Transferencia y rendimiento
+
+Cuatro pruebas de rendimiento aprobadas en cada ejecución. En los 30 muestreos de cada una: `transferSize` **12.482.753 B** (igual que v2.0), `encodedBodySize` **12.482.453 B**, `decodedBodySize` 36.099.407 B, y 0 B adicionales al cambiar a Colombia. Medianas de cinco muestras (ms; heap en MiB). El perfil móvil ahora usa `is_mobile` y toque, por lo que no es comparable con el de la línea base de Codex.
+
+| Ejecución y perfil | DCL | Primera acción | Colombia | PNG 300 | PDF 300 | Heap JS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 · escritorio | 730 | 891 | 127 | 516 | 472 | 22,35 |
+| 1 · cpu-x4 | 3.585 | 3.772 | 455 | 2.026 | 2.021 | 22,63 |
+| 1 · movil-10mbps | 11.531 | 11.761 | 461 | 2.015 | 1.960 | 22,66 |
+| 2 · escritorio | 684 | 859 | 119 | 530 | 475 | 22,35 |
+| 2 · cpu-x4 | 3.646 | 3.841 | 462 | 2.036 | 2.045 | 22,63 |
+| 2 · movil-10mbps | 11.595 | 11.821 | 469 | 2.014 | 2.122 | 22,66 |
+
+Importación sintética de 19.998.261 bytes: intervalo máximo entre fotogramas 1.567 ms y 1.650 ms; importación completa 5.581 ms y 5.634 ms.
+
+## Limitaciones
+
+- Solo Chromium; **Firefox y WebKit no se ejecutaron** (RT1-06, tarea posterior). No hay dispositivos reales.
+- No se verificó la presencia visible de créditos dentro del ráster del PNG ni del PDF (requeriría OCR); solo texto y metadatos.
+- Los tiempos no son comparables con los de Codex (otro navegador y otra máquina). Solo los bytes y los contratos lo son.
+- El instalador de Playwright no se ejecutó (la red del entorno no alcanza su CDN); lo que el README afirma sobre su versión procede de la revisión del PR #15.

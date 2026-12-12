@@ -100,17 +100,17 @@ def assert_pdf(file, layout):
 
 @pytest.mark.parametrize(("paper", "orientation", "dpi"),
                          product(PAPERS_CM, ("portrait", "landscape"), (300, 600)))
-def test_export_matrix(page, artifacts, paper, orientation, dpi):
+def test_export_matrix(page, workdir, paper, orientation, dpi):
     layout = paper_options(page, paper, orientation, dpi, ratio=2)
     frame = view_box(page)
-    svg = svg_root(download(page, "svg", artifacts / "map.svg"), layout)
+    svg = svg_root(download(page, "svg", workdir / "map.svg"), layout)
     assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(frame)
-    validate_png(download(page, "png", artifacts / "map.png"), layout)
-    assert_pdf(download(page, "pdfDirect", artifacts / "map.pdf"), layout)
+    validate_png(download(page, "png", workdir / "map.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
     assert view_box(page) == pytest.approx(frame)
 
 
-def test_preview_pdf_and_invalid_fit(page, artifacts):
+def test_preview_pdf_and_invalid_fit(page, workdir):
     select_region(page, "colombia")
     layout = paper_options(page, "a4", "portrait", 300, ratio=1)
     frame = view_box(page)
@@ -122,7 +122,7 @@ def test_preview_pdf_and_invalid_fit(page, artifacts):
         "async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; }"
     )
     assert tuple(image_size) == layout.pixels
-    assert_pdf(download(page, "previewPDF", artifacts / "preview.pdf"), layout)
+    assert_pdf(download(page, "previewPDF", workdir / "preview.pdf"), layout)
     page.keyboard.press("Escape")
     expect(page.locator("#printDialog")).to_be_hidden()
     expect(page.locator("#quickPreview")).to_be_focused()
@@ -140,17 +140,17 @@ def test_preview_pdf_and_invalid_fit(page, artifacts):
     expect(page.locator("#pdfDirect")).to_be_enabled()
 
 
-def test_auto_and_manual_svg_after_zoom(page, artifacts):
+def test_auto_and_manual_svg_after_zoom(page, workdir):
     select_region(page, "colombia")
     initial = view_box(page)
     layout = paper_options(page, "a4", "landscape", 300, ratio=1)
     page.locator("#plus").click()
     zoomed = view_box(page)
     assert zoomed != initial
-    automatic = svg_root(download(page, "svg", artifacts / "auto.svg"), layout)
+    automatic = svg_root(download(page, "svg", workdir / "auto.svg"), layout)
     assert tuple(map(float, automatic.attrib["viewBox"].split())) == pytest.approx(initial)
     page.locator("#exportFrame").select_option("manual")
-    manual = svg_root(download(page, "svg", artifacts / "manual.svg"), layout)
+    manual = svg_root(download(page, "svg", workdir / "manual.svg"), layout)
     assert tuple(map(float, manual.attrib["viewBox"].split())) == pytest.approx(zoomed)
     assert view_box(page) == pytest.approx(zoomed)
 
@@ -189,3 +189,50 @@ def test_native_print_colombia_default(page):
             raise KnownBaselineFailure("La vista de Colombia por defecto se imprime en dos páginas")
         assert len(pdf) == 1
         assert min(pdf[0].get_pixmap(dpi=60, colorspace=fitz.csGRAY).samples) < 200
+
+
+@pytest.mark.parametrize("orientation", ["portrait", "landscape"])
+@pytest.mark.parametrize(("aspect", "ratio"), [("1.3333333333333333", 4 / 3), ("0.75", 0.75)], ids=["4-3", "3-4"])
+def test_export_matrix_other_aspect_ratios(page, workdir, aspect, ratio, orientation):
+    # RT1-07: la matriz principal solo usa 2:1. Las demás proporciones, en A4 a 300 DPI.
+    select_region(page, "colombia")
+    page.locator("#aspect").select_option(aspect)
+    layout = paper_options(page, "a4", orientation, 300, ratio=ratio)
+    frame = view_box(page)
+    svg_root(download(page, "svg", workdir / "map.svg"), layout)
+    validate_png(download(page, "png", workdir / "map.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
+    assert view_box(page) == pytest.approx(frame)
+
+
+def test_export_exact_size_valid(page, workdir):
+    # RT1-07: caso `exact` válido (el único probado era el inválido de 60 cm).
+    tab(page, "export-section")
+    page.locator("#paper").select_option("a4")
+    page.locator("#orientation").select_option("landscape")
+    page.locator("#marginCm").fill("1")
+    page.locator("#dpi").select_option("300")
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("20")
+    expect(page.locator("#printValidation")).to_contain_text("El mapa cabe")
+    layout = PaperLayout(29.7, 21.0, 20.0, 10.0, 300)
+    svg_root(download(page, "svg", workdir / "exact.svg"), layout)
+    validate_png(download(page, "png", workdir / "exact.png"), layout)
+    assert_pdf(download(page, "pdfDirect", workdir / "exact.pdf"), layout)
+
+
+@known_defect("T5: PNG y PDF de v2.0 no incluyen el crédito de Natural Earth en texto ni metadatos")
+def test_credits_in_svg_png_and_pdf(page, workdir):
+    # RT1-07 y AGENTS.md: los créditos exigidos por licencia deben acompañar las exportaciones.
+    # v2.0 solo los escribe en el `<desc>` del SVG; PNG y PDF son una imagen sin texto ni metadatos.
+    # La presencia visible dentro del ráster no se verifica aquí (requeriría OCR). Pendiente de T5.
+    layout = paper_options(page, "a4", "landscape", 300, ratio=2)
+    svg = svg_root(download(page, "svg", workdir / "credits.svg"), layout)
+    assert "public domain" in svg.findtext(f"{SVG}desc")
+    with Image.open(download(page, "png", workdir / "credits.png")) as png:
+        png_text = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
+    with fitz.open(download(page, "pdfDirect", workdir / "credits.pdf")) as pdf:
+        pdf_text = pdf[0].get_text() + " ".join(str(value) for value in pdf.metadata.values())
+    missing = [name for name, text in (("PNG", png_text), ("PDF", pdf_text)) if "Natural Earth" not in text]
+    if missing:
+        raise KnownBaselineFailure(f"T5: {', '.join(missing)} sin crédito de Natural Earth en texto o metadatos")

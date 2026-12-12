@@ -5,7 +5,7 @@ from math import isfinite
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, known_defect, select_region, tab
+from support import KnownBaselineFailure, internals, known_defect, select_region, tab
 
 TITLE = '#mapDecorations [aria-label="Título del mapa"]'
 LABELS = "#labelLayer text"
@@ -59,21 +59,24 @@ def test_title_scale_compass_and_labels(page):
     expect(labels).to_have_count(0)
 
 
-def test_colombia_labels_do_not_overlap_one_another(page):
-    select_region(page, "colombia")
+@pytest.mark.parametrize(("scope", "label", "minimum"), [
+    ("colombia", None, 15), ("world", None, 1), ("country", "Japón", 1), ("department", "Antioquia", 1),
+], ids=["colombia", "mundo", "japon", "antioquia"])
+def test_labels_do_not_overlap_one_another(page, scope, label, minimum):
+    select_region(page, scope, label)
     tab(page, "layers")
     page.locator("#showLabels").check()
     sizes = page.locator(LABELS).evaluate_all("""labels => labels.map(label => {
         const box = label.getBBox();
         return {x:box.x, y:box.y, w:box.width, h:box.height};
     })""")
-    assert len(sizes) >= 15
+    assert len(sizes) >= minimum
     for i, a in enumerate(sizes):
         assert a["w"] > 0 and a["h"] > 0
         for b in sizes[:i]:
             width = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
             height = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
-            assert min(width, height) <= 0.05, "Dos rótulos departamentales se solapan"
+            assert min(width, height) <= 0.05, "Dos rótulos se solapan"
 
 
 @known_defect("H-19: 80 caracteres anchos desbordan la placa")
@@ -134,14 +137,13 @@ def test_printed_text_reaches_six_points(page, scope, name, selector, observed):
     page.locator("#sizeMode").select_option("fit")
 
     # Conversión de REVISION_CLAUDE_V2: unidades SVG × cm/unidad × 72/2,54.
-    sizes = page.locator(selector).evaluate_all("""texts => {
+    sizes = page.locator(selector).evaluate_all("""(texts, ptPerUnit) => {
         const map = document.querySelector('#map');
         const scale = transform => Math.hypot(transform.a, transform.b);
-        const ptPerUnit = printLayout().w / exportView().w / 2.54 * 72;
         return texts.filter(t => t.getBBox().width > 0).map(t =>
             parseFloat(getComputedStyle(t).fontSize) * scale(t.getCTM()) /
             scale(map.getCTM()) * ptPerUnit);
-    }""")
+    }""", internals(page).print_points_per_unit())
     assert sizes and all(isfinite(size) and size > 0 for size in sizes)
     minimum = min(sizes)
     if observed[0] <= minimum <= observed[1]:
