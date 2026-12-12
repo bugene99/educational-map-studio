@@ -10,7 +10,7 @@ El modo «Ajustar a la hoja» reserva sitio para los créditos. En modo «Ancho 
 ./tests/run.sh -k native_print
 ```
 
-La matriz de impresión usa Playwright con Chromium 156.0.8078.79. Cada PDF se rasterizó con MuPDF y Poppler a 45 DPI. Se comprobaron el tamaño de la hoja, el centrado y las dimensiones del fondo del mapa, la proporción, los márgenes, los títulos, las escalas, los puntos cardinales y los créditos. Las opciones automáticas de orientación y proporción forman parte de la matriz. Las capturas se rasterizaron con Poppler a 1050 px en el lado mayor.
+La matriz original de Codex usó Playwright con Chromium 156.0.8078.79 (su script no está versionado). La matriz reproducible de este directorio usa el Chromium indicado en `matriz_resultados.json` (ver «Procedencia de las versiones»). Cada PDF se rasterizó con MuPDF y Poppler a 45 DPI. Se comprobaron el tamaño de la hoja, el centrado y las dimensiones del fondo del mapa, la proporción, los márgenes, los títulos, las escalas, los puntos cardinales y los créditos. Las opciones automáticas de orientación y proporción forman parte de la matriz. Las capturas se rasterizaron con Poppler a 1050 px en el lado mayor.
 
 La auditoría local comparó por SHA-256 los 16 bloques cartográficos contra `main` en `ffd44de`. Se usó el arnés de #19 en una copia temporal y las evidencias se generaron con el HTML posterior al retiro del CNMH.
 
@@ -38,7 +38,7 @@ La revisión del PR #26 halló que el panel decía «El mapa cabe» en casos don
 
 - Script: [`matriz_impresion.py`](matriz_impresion.py). Resultados: [`matriz_resultados.json`](matriz_resultados.json).
 - **Procedencia:** script **nuevo**, escrito en esta revisión. El script original de las 270 combinaciones de Codex no está versionado ni disponible. Esta matriz cubre las mismas dimensiones (3 regiones × 5 papeles × 3 orientaciones × 6 proporciones = 270), pero no reproduce literalmente sus comprobaciones. Usa solo MuPDF.
-- **Resultado en Chromium 156:** 270 combinaciones principales sin fallos (hoja única, tamaño, proporción, mapa y créditos dentro del margen, créditos de texto, atribución de WaterwayMap/OSM solo con río visible, contenido y márgenes). 180 casos límite sin fallos: para 90 combinaciones de Colombia, el ancho exacto en `floor(máximo, 2 decimales)` imprime y `+0,05 cm` avisa, en el panel y en la hoja.
+- **Resultado en Chromium 158.0.8127.88** (`matriz_resultados.json`): 270 combinaciones principales sin fallos (hoja única, tamaño, proporción, mapa y créditos dentro del margen, créditos de texto, atribución de WaterwayMap/OSM solo si la capa del río Bogotá es visible, contenido y márgenes). 180 casos límite sin fallos: para 90 combinaciones de Colombia, el ancho exacto en `floor(máximo, 2 decimales)` imprime y `+0,05 cm` avisa, en el panel y en la hoja.
 - Comando:
 
 ```sh
@@ -47,7 +47,7 @@ EMS_CHROMIUM=/ruta/a/chromium python docs/audits/evidence/print-page-fit/matriz_
 
 ### Pruebas del árbol (`tests/` de `main`)
 
-`./tests/run.sh`: 93 aprobadas y 14 XFAIL, incluida la prueba nueva `test_native_print_exact_width_near_limit_matches_panel`. Los 16 bloques cartográficos conservan el SHA-256 de `main`.
+`./tests/run.sh`: 109 aprobadas y 14 XFAIL (93 antes de esta corrección más 16 pruebas de regresión nuevas), incluidas las pruebas de exportación PNG, SVG y PDF directo y las huellas SVG sin cambios. Los 16 bloques cartográficos conservan el SHA-256 de `main`.
 
 ### Adaptación pendiente del PR #19 (sin modificar esa rama)
 
@@ -61,3 +61,24 @@ Al integrar este PR con el arnés del #19 hay que adaptar, en una tarea de Codex
 ### Decisiones del proyecto aplicadas
 
 Las pruebas con impresoras físicas son opcionales y no condicionan la aprobación. Se prioriza la calidad de los archivos digitales (SVG, PNG, PDF) para Word, Google Docs y Canva, que no cambian. Un solo mensaje describe cada situación.
+
+## Corrección de la segunda revisión (commit posterior a `2b4cd77`)
+
+La revisión de Codex sobre `2b4cd77` halló tres problemas.
+
+1. **Hoja sin espacio.** Con papel de 3 × 3 cm y margen de 1 cm, el panel decía «El mapa cabe» aunque, tras reservar los créditos, no quedaba espacio, y el PDF mostraba un aviso recortado. Ahora `setPaper()` usa el mismo cálculo que `beforeprint`: si `printLimit()` es menor que 0,1 cm, el panel dice «En esta hoja no queda espacio para el mapa y sus créditos», deshabilita «Imprimir» y oculta el botón de ancho máximo. El aviso de impresión usa el mismo texto y se adapta al tamaño de la hoja (relleno y tipografía), sin recortarse. Medidas vacías, negativas o con margen igual o mayor que la mitad de la hoja se declaran inválidas en ambos sitios. Las descargas digitales no cambian.
+2. **Atribución hidrográfica.** El crédito de WaterwayMap/OpenStreetMap (ODbL) del río Bogotá se añadía siempre que había ríos visibles en Colombia. Ahora `bogotaVisible()` lo exige solo si esa capa se dibuja: ríos activados, modo «Un río» o «Resaltar un río» y río Bogotá elegido. Con solo el Magdalena, con todos los ríos (ejes de Natural Earth) o sin ríos no aparece. Natural Earth y la autoría se mantienen siempre. Casos probados: Magdalena, Bogotá, Bogotá resaltado sobre los demás ríos, todos los ríos y sin ríos. **Pendiente (DECISIONES.md):** el crédito ODbL dentro del PNG y del PDF directo sigue sin implementarse; este cambio solo afecta a la impresión nativa. **Limitación:** la descripción `<desc>` de los metadatos SVG (texto no visible, fijado por las huellas `svg-after-cnmh.json` y por `test_river_catalog_and_representations`) sigue citando WaterwayMap/OSM siempre que haya ríos en Colombia: sobreatribuye, no omite nada exigido por la licencia. Ajustarla exigiría volver a registrar las huellas SVG; queda como decisión pendiente.
+3. **Versión de Chromium.** Dos entornos distintos generaron evidencias. Codex verificó con Chromium 156.0.8078.79. El `matriz_resultados.json` del commit `7a190b7` lo generó el entorno de Claude Code con Chromium **158.0.8127.88** (`/opt/pw-browsers/chromium`), pero este README decía 156 por error. Se corrige el texto, no el resultado: el JSON anterior se conserva sin cambios como `matriz_resultados_2b4cd77.json` (270 y 180 sin fallos, solo con el script de entonces). `matriz_resultados.json` es la nueva ejecución, con las comprobaciones nuevas, y registra versión y ejecutable. No se afirma que 156 y 158 den resultados idénticos; la comparación entre ambas versiones queda como pendiente de Codex si la quiere.
+
+### Procedencia de las versiones
+
+| Evidencia | Chromium | Quién |
+| --- | --- | --- |
+| Matriz original de 270 combinaciones (script no versionado) | 156.0.8078.79 | Codex |
+| `matriz_resultados_2b4cd77.json` | 158.0.8127.88 | Claude Code |
+| `matriz_resultados.json` (esta corrección) | 158.0.8127.88 | Claude Code |
+
+### Resultados de esta corrección
+
+- Matriz: 270 principales, 180 límite, 6 de atribución y 10 de hojas pequeñas o inválidas, sin fallos.
+- Pruebas de regresión nuevas en `tests/test_exports.py` (hojas sin espacio, medidas inválidas, hoja pequeña válida y seis combinaciones de ríos). Fallan con el código anterior y pasan con el nuevo.

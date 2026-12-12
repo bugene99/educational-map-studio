@@ -243,3 +243,93 @@ def test_native_print_exact_width_near_limit_matches_panel(page):
     width.fill("14.2")
     expect(page.locator("#pdfDirect")).to_be_enabled()
     expect(page.locator("#svg")).to_be_enabled()
+
+
+def native_pdf_words(page):
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
+        assert len(pdf) == 1
+        sheet = pdf[0]
+        return sheet.rect, sheet.get_text("words"), sheet.get_text()
+
+
+def small_sheet(page, width, height, margin):
+    tab(page, "export-section")
+    page.locator("#paper").select_option("custom")
+    page.locator("#paperW").fill(str(width))
+    page.locator("#paperH").fill(str(height))
+    page.locator("#orientation").select_option("portrait")
+    page.locator("#marginCm").fill(str(margin))
+    page.locator("#sizeMode").select_option("fit")
+
+
+@pytest.mark.parametrize(("width", "height", "margin"), [(3, 3, 1), (3, 3, 0.9), (3.5, 3.5, 1.2), (4, 3, 1.4)])
+def test_native_print_without_room_is_consistent(page, width, height, margin):
+    # Hoja diminuta: el panel no puede decir que cabe cuando el PDF nativo no dibuja el mapa.
+    small_sheet(page, width, height, margin)
+    status = page.locator("#printValidation")
+    expect(status).to_contain_text("no queda espacio")
+    expect(status).not_to_contain_text("cabe y quedará")
+    expect(page.locator("#print")).to_be_disabled()
+    assert page.evaluate("() => printLimit(printLayout())") < 0.1
+    rect, words, text = native_pdf_words(page)
+    assert "no queda espacio" in " ".join(text.split())
+    assert "no caben" not in text and "Ajustar a la hoja" not in text  # sin mensajes contradictorios
+    for x0, y0, x1, y1, *_ in words:  # aviso sin recortar
+        assert -0.5 <= x0 and x1 <= rect.width + 0.5 and -0.5 <= y0 and y1 <= rect.height + 0.5
+
+
+@pytest.mark.parametrize(("width", "height", "margin"), [(3, 3, 1.5), (3, 3, -1), (2, 5, 0), (3, 3, ""), ("", 10, 1)])
+def test_native_print_invalid_dimensions_are_reported(page, width, height, margin):
+    small_sheet(page, width, height, margin)
+    status = page.locator("#printValidation")
+    expect(status).to_have_class(re.compile(r"\binvalid\b"))
+    expect(status).not_to_contain_text("cabe y quedará")
+    expect(page.locator("#fitPrint")).to_be_hidden()
+    assert page.evaluate("() => printLimit(printLayout())") == 0
+    rect, words, text = native_pdf_words(page)
+    assert "no caben" in " ".join(text.split())
+    for x0, y0, x1, y1, *_ in words:
+        assert -0.5 <= x0 and x1 <= rect.width + 0.5 and -0.5 <= y0 and y1 <= rect.height + 0.5
+
+
+def test_native_print_small_sheet_with_room_still_prints(page):
+    small_sheet(page, 8, 8, 1)
+    expect(page.locator("#printValidation")).to_contain_text("El mapa cabe")
+    expect(page.locator("#print")).to_be_enabled()
+    rect, words, text = native_pdf_words(page)
+    text = " ".join(text.split())
+    assert "Natural Earth" in text and "no caben" not in text and "no queda" not in text
+
+
+BOGOTA_CREDIT = "WaterwayMap"
+
+
+def river_credit_state(page, mode, river, show=True):
+    select_region(page, "colombia")
+    tab(page, "water-section")
+    page.locator("#riverMode").select_option(mode)  # al cambiar de modo se activan los ríos
+    if river:
+        page.locator("#riverCatalog").select_option(label=river)
+    page.locator("#showRivers").set_checked(show)
+    paper_options(page, "a4", "portrait", 300, ratio=page.evaluate("() => aspectRatio"))
+    return native_pdf_words(page)[2]
+
+
+@pytest.mark.parametrize(
+    ("mode", "river", "show", "bogota"),
+    [
+        ("one", "Río Magdalena", True, False),
+        ("highlight", "Río Magdalena", True, False),
+        ("one", "Río Bogotá", True, True),
+        ("highlight", "Río Bogotá", True, True),
+        ("all", None, True, False),
+        ("one", "Río Bogotá", False, False),
+    ],
+    ids=["magdalena", "magdalena-resaltado", "bogota", "bogota-resaltado", "todos-sin-bogota", "ninguno"],
+)
+def test_native_print_credit_follows_visible_river_layer(page, mode, river, show, bogota):
+    text = " ".join(river_credit_state(page, mode, river, show).split())
+    assert "Natural Earth" in text and "Nicolás Rocha" in text  # créditos obligatorios permanentes
+    assert (BOGOTA_CREDIT in text and "OpenStreetMap contributors" in text and "ODbL" in text) == bogota
+    if not bogota:
+        assert "OpenStreetMap" not in text

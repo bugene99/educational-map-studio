@@ -10,7 +10,9 @@ Uso (Python 3.12, playwright, pymupdf, numpy; Chromium en EMS_CHROMIUM o el de P
 
 Matriz principal: 3 regiones x 5 papeles x 3 orientaciones x 6 proporciones = 270. Comprobaciones:
 página única, tamaño de hoja, proporción del mapa, caja del mapa y banda de créditos dentro del margen,
-créditos de texto (WaterwayMap/OSM solo si hay río visible), contenido del mapa y márgenes del contenido.
+créditos de texto (WaterwayMap/OSM solo si la capa del río Bogotá es visible), contenido del mapa y márgenes del contenido.
+Casos adicionales: 6 de atribución hidrográfica (Magdalena, Bogotá, ambos, todos los ríos, ninguno) y 9 de
+hojas pequeñas o inválidas (panel, impresión y aviso sin recortar).
 Casos límite: ancho exacto en floor(máximo, 2 decimales) debe imprimir; +0,05 cm debe avisar, en el panel y en la hoja.
 """
 import argparse, itertools, json, math, os, re, sys, datetime
@@ -61,7 +63,7 @@ def imprimir(pg):
 
 def comprobar(pg, etiqueta):
     L = pg.evaluate("() => { const L = printLayout(); return {pw: L.pw, ph: L.ph, m: L.m}; }")
-    rios = pg.evaluate("() => regionalHydro() && $('showRivers').checked")
+    rios = pg.evaluate("() => bogotaVisible()")
     escala = pg.evaluate("() => $('showNumericScale').checked")
     pdf, seen = imprimir(pg)
     fallos = []
@@ -100,6 +102,62 @@ def comprobar(pg, etiqueta):
                     "rios": bool(rios), "escala_numerica": bool(escala) and "1 :" in texto}
 
 
+def palabras_dentro(hoja):
+    r = hoja.rect
+    return all(-.5 <= x0 and x1 <= r.width + .5 and -.5 <= y0 and y1 <= r.height + .5 for x0, y0, x1, y1, *_ in hoja.get_text("words"))
+
+
+def atribucion_rios(pg, fallos):
+    """Crédito ODbL del río Bogotá solo si su capa es visible; Natural Earth y autoría siempre."""
+    casos = [("Magdalena", "one", "Río Magdalena", True, False), ("Magdalena resaltado", "highlight", "Río Magdalena", True, False),
+             ("Bogotá", "one", "Río Bogotá", True, True), ("Bogotá resaltado + ríos", "highlight", "Río Bogotá", True, True),
+             ("Todos los ríos", "all", None, True, False), ("Sin ríos", "one", "Río Bogotá", False, False)]
+    salida = []
+    for nombre, modo, rio, ver, bogota in casos:
+        preparar(pg, "colombia", None, "auto", "a4", "portrait")
+        pg.locator("#tab-water-section").click()
+        pg.locator("#riverMode").select_option(modo)
+        if rio:
+            pg.locator("#riverCatalog").select_option(label=rio)
+        pg.locator("#showRivers").set_checked(ver)
+        pdf, _ = imprimir(pg)
+        texto = " ".join(pdf[0].get_text().split())
+        ok = (len(pdf) == 1 and "Natural Earth" in texto and "Nicolás Rocha" in texto
+              and ("WaterwayMap" in texto and "ODbL" in texto) == bogota)
+        if not ok:
+            fallos.append(f"atribucion/{nombre}: bogota_en_pdf={'WaterwayMap' in texto}, esperado={bogota}")
+        salida.append({"caso": nombre, "credito_bogota_esperado": bogota, "ok": ok})
+    return salida
+
+
+def hojas_pequenas(pg, fallos):
+    """Hojas sin espacio útil o inválidas: panel, botón, PDF y aviso sin recortar, sin mensajes contradictorios."""
+    casos = [(3, 3, 1, "sin_espacio"), (3, 3, .9, "sin_espacio"), (3.5, 3.5, 1.2, "sin_espacio"), (4, 3, 1.4, "sin_espacio"),
+             (3, 3, 1.5, "invalida"), (3, 3, -1, "invalida"), (2, 5, 0, "invalida"), (3, 3, "", "invalida"), ("", 10, 1, "invalida"),
+             (8, 8, 1, "cabe")]
+    salida = []
+    for a, b, m, tipo in casos:
+        pg.locator("#tab-export-section").click()
+        pg.locator("#paper").select_option("custom")
+        pg.locator("#paperW").fill(str(a)); pg.locator("#paperH").fill(str(b)); pg.locator("#marginCm").fill(str(m))
+        pg.locator("#orientation").select_option("portrait"); pg.locator("#sizeMode").select_option("fit")
+        panel = " ".join(pg.locator("#printValidation").inner_text().split())
+        pdf, _ = imprimir(pg)
+        texto = " ".join(pdf[0].get_text().split())
+        bloqueado = pg.locator("#print").is_disabled()
+        if tipo == "sin_espacio":
+            ok = "no queda espacio" in panel and "cabe y quedará" not in panel and bloqueado and "no queda espacio" in texto and "no caben" not in texto
+        elif tipo == "invalida":
+            ok = "cabe y quedará" not in panel and bloqueado and "no caben" in texto
+        else:
+            ok = "El mapa cabe" in panel and not bloqueado and "Natural Earth" in texto and "no caben" not in texto and "no queda" not in texto
+        ok = ok and len(pdf) == 1 and palabras_dentro(pdf[0])
+        if not ok:
+            fallos.append(f"hoja_pequena/{a}x{b}/m{m}: panel «{panel[:70]}»")
+        salida.append({"caso": f"{a}x{b} m{m}", "tipo": tipo, "ok": ok})
+    return salida
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--html", type=Path, default=Path("index.html"))
@@ -112,6 +170,7 @@ def main():
         opciones = {"executable_path": os.environ["EMS_CHROMIUM"]} if os.environ.get("EMS_CHROMIUM") else {}
         nav = p.chromium.launch(**opciones)
         resultado["navegador"] = f"Chromium {nav.version}"
+        resultado["navegador_ejecutable"] = opciones.get("executable_path", "Chromium de Playwright")
         pg = nav.new_page(viewport={"width": 1440, "height": 900})
         pg.goto(html.as_uri())
         for nombre, scope, label in REGIONES:
@@ -137,8 +196,11 @@ def main():
                 if not (cabe or avisa) or len(pdf) != 1:
                     resultado["fallos"].append(f"{etiqueta}: panel «{panel[:60]}», invalido={seen['invalid']}, páginas={len(pdf)}")
                 resultado["limites"].append({"caso": etiqueta, "ancho_cm": round(ancho, 2), "ok": cabe or avisa})
+        resultado["atribucion_rios"] = atribucion_rios(pg, resultado["fallos"])
+        resultado["hojas_pequenas"] = hojas_pequenas(pg, resultado["fallos"])
         nav.close()
     resultado["resumen"] = {"principal": len(resultado["principal"]), "limites": len(resultado["limites"]),
+                            "atribucion_rios": len(resultado["atribucion_rios"]), "hojas_pequenas": len(resultado["hojas_pequenas"]),
                             "fallos": len(resultado["fallos"])}
     args.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(resultado["resumen"]), *resultado["fallos"][:20], sep="\n")

@@ -817,8 +817,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -827,7 +827,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 12.97,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -836,7 +836,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 14.591,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -845,7 +845,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -853,17 +853,17 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
    "caso": "colombia/letter/auto/0.75",
    "ok": true,
-   "ancho_cm": 18.198,
-   "alto_cm": 24.264,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -871,8 +871,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -880,8 +880,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -889,8 +889,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -898,8 +898,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -907,17 +907,17 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
    "caso": "colombia/letter/portrait/0.75",
    "ok": true,
-   "ancho_cm": 18.198,
-   "alto_cm": 24.264,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -926,7 +926,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -935,7 +935,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 12.97,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -944,7 +944,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 14.591,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -953,7 +953,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -962,7 +962,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -971,7 +971,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -979,8 +979,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -989,7 +989,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 15.51,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -998,7 +998,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 17.449,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1007,7 +1007,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1015,8 +1015,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1024,8 +1024,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1033,8 +1033,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1042,8 +1042,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1051,8 +1051,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1060,8 +1060,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1069,8 +1069,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1078,8 +1078,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1088,7 +1088,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1097,7 +1097,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 15.51,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1106,7 +1106,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 17.449,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1115,7 +1115,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1124,7 +1124,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1133,7 +1133,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1141,8 +1141,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1151,7 +1151,7 @@
    "ancho_cm": 33.56,
    "alto_cm": 16.78,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1160,7 +1160,7 @@
    "ancho_cm": 33.07,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1169,7 +1169,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1177,8 +1177,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1186,8 +1186,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1195,8 +1195,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1204,8 +1204,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1213,8 +1213,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1222,8 +1222,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1231,8 +1231,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1240,8 +1240,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1250,7 +1250,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1259,7 +1259,7 @@
    "ancho_cm": 33.56,
    "alto_cm": 16.78,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1268,7 +1268,7 @@
    "ancho_cm": 33.07,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1277,7 +1277,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1286,7 +1286,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1295,7 +1295,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1303,8 +1303,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1313,7 +1313,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 13.85,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1322,7 +1322,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 15.581,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1331,7 +1331,7 @@
    "ancho_cm": 24.016,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1339,8 +1339,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1348,8 +1348,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 25.333,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1357,8 +1357,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1366,8 +1366,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 9.5,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1375,8 +1375,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 10.688,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1384,8 +1384,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 14.25,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1393,8 +1393,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1402,8 +1402,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 25.333,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1412,7 +1412,7 @@
    "ancho_cm": 18.012,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1421,7 +1421,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 13.85,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1430,7 +1430,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 15.581,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1439,7 +1439,7 @@
    "ancho_cm": 24.016,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1448,7 +1448,7 @@
    "ancho_cm": 18.012,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1457,7 +1457,7 @@
    "ancho_cm": 13.509,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1466,7 +1466,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1475,7 +1475,7 @@
    "ancho_cm": 30,
    "alto_cm": 15,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1484,7 +1484,7 @@
    "ancho_cm": 30,
    "alto_cm": 16.875,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1493,7 +1493,7 @@
    "ancho_cm": 26.683,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1502,7 +1502,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1511,7 +1511,7 @@
    "ancho_cm": 21,
    "alto_cm": 28,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1520,7 +1520,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1529,7 +1529,7 @@
    "ancho_cm": 21,
    "alto_cm": 10.5,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1538,7 +1538,7 @@
    "ancho_cm": 21,
    "alto_cm": 11.812,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1547,7 +1547,7 @@
    "ancho_cm": 21,
    "alto_cm": 15.75,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1556,7 +1556,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1565,7 +1565,7 @@
    "ancho_cm": 21,
    "alto_cm": 28,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1574,7 +1574,7 @@
    "ancho_cm": 20.012,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1583,7 +1583,7 @@
    "ancho_cm": 30,
    "alto_cm": 15,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1592,7 +1592,7 @@
    "ancho_cm": 30,
    "alto_cm": 16.875,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1601,7 +1601,7 @@
    "ancho_cm": 26.683,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1610,7 +1610,7 @@
    "ancho_cm": 20.012,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1619,7 +1619,7 @@
    "ancho_cm": 15.009,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1627,8 +1627,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1637,7 +1637,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 12.97,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1646,7 +1646,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 14.591,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1655,7 +1655,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1663,17 +1663,17 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
    "caso": "antioquia/letter/auto/0.75",
    "ok": true,
-   "ancho_cm": 18.198,
-   "alto_cm": 24.264,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1681,8 +1681,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1690,8 +1690,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1699,8 +1699,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1708,8 +1708,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1717,17 +1717,17 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
    "caso": "antioquia/letter/portrait/0.75",
    "ok": true,
-   "ancho_cm": 18.198,
-   "alto_cm": 24.264,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1736,7 +1736,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1745,7 +1745,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 12.97,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1754,7 +1754,7 @@
    "ancho_cm": 25.94,
    "alto_cm": 14.591,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1763,7 +1763,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1772,7 +1772,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1781,7 +1781,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1789,8 +1789,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1799,7 +1799,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 15.51,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1808,7 +1808,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 17.449,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1817,7 +1817,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1825,8 +1825,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1834,8 +1834,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1843,8 +1843,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1852,8 +1852,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1861,8 +1861,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1870,8 +1870,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1879,8 +1879,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1888,8 +1888,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1898,7 +1898,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1907,7 +1907,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 15.51,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1916,7 +1916,7 @@
    "ancho_cm": 31.02,
    "alto_cm": 17.449,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1925,7 +1925,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1934,7 +1934,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1943,7 +1943,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1951,8 +1951,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1961,7 +1961,7 @@
    "ancho_cm": 33.56,
    "alto_cm": 16.78,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1970,7 +1970,7 @@
    "ancho_cm": 33.07,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1979,7 +1979,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1987,8 +1987,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -1996,8 +1996,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2005,8 +2005,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2014,8 +2014,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 9.795,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2023,8 +2023,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 11.019,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2032,8 +2032,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 14.693,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2041,8 +2041,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 19.59,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2050,8 +2050,8 @@
    "ok": true,
    "ancho_cm": 19.59,
    "alto_cm": 26.12,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2060,7 +2060,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2069,7 +2069,7 @@
    "ancho_cm": 33.56,
    "alto_cm": 16.78,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2078,7 +2078,7 @@
    "ancho_cm": 33.07,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2087,7 +2087,7 @@
    "ancho_cm": 24.803,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2096,7 +2096,7 @@
    "ancho_cm": 18.602,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2105,7 +2105,7 @@
    "ancho_cm": 13.952,
    "alto_cm": 18.602,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2113,8 +2113,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2123,7 +2123,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 13.85,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2132,7 +2132,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 15.581,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2141,7 +2141,7 @@
    "ancho_cm": 24.016,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2149,8 +2149,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2158,8 +2158,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 25.333,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2167,8 +2167,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2176,8 +2176,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 9.5,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2185,8 +2185,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 10.688,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2194,8 +2194,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 14.25,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2203,8 +2203,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 19,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2212,8 +2212,8 @@
    "ok": true,
    "ancho_cm": 19,
    "alto_cm": 25.333,
-   "creditos_cm": 0.688,
-   "rios": true,
+   "creditos_cm": 0.344,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2222,7 +2222,7 @@
    "ancho_cm": 18.012,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2231,7 +2231,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 13.85,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2240,7 +2240,7 @@
    "ancho_cm": 27.7,
    "alto_cm": 15.581,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2249,7 +2249,7 @@
    "ancho_cm": 24.016,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2258,7 +2258,7 @@
    "ancho_cm": 18.012,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2267,7 +2267,7 @@
    "ancho_cm": 13.509,
    "alto_cm": 18.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2276,7 +2276,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2285,7 +2285,7 @@
    "ancho_cm": 30,
    "alto_cm": 15,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2294,7 +2294,7 @@
    "ancho_cm": 30,
    "alto_cm": 16.875,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2303,7 +2303,7 @@
    "ancho_cm": 26.683,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2312,7 +2312,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2321,7 +2321,7 @@
    "ancho_cm": 21,
    "alto_cm": 28,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2330,7 +2330,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2339,7 +2339,7 @@
    "ancho_cm": 21,
    "alto_cm": 10.5,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2348,7 +2348,7 @@
    "ancho_cm": 21,
    "alto_cm": 11.812,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2357,7 +2357,7 @@
    "ancho_cm": 21,
    "alto_cm": 15.75,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2366,7 +2366,7 @@
    "ancho_cm": 21,
    "alto_cm": 21,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2375,7 +2375,7 @@
    "ancho_cm": 21,
    "alto_cm": 28,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2384,7 +2384,7 @@
    "ancho_cm": 20.012,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2393,7 +2393,7 @@
    "ancho_cm": 30,
    "alto_cm": 15,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2402,7 +2402,7 @@
    "ancho_cm": 30,
    "alto_cm": 16.875,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2411,7 +2411,7 @@
    "ancho_cm": 26.683,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2420,7 +2420,7 @@
    "ancho_cm": 20.012,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   },
   {
@@ -2429,7 +2429,7 @@
    "ancho_cm": 15.009,
    "alto_cm": 20.012,
    "creditos_cm": 0.344,
-   "rios": true,
+   "rios": false,
    "escala_numerica": false
   }
  ],
@@ -2486,12 +2486,12 @@
   },
   {
    "caso": "limite/letter/auto/0.75/maximo",
-   "ancho_cm": 18.19,
+   "ancho_cm": 18.71,
    "ok": true
   },
   {
    "caso": "limite/letter/auto/0.75/+0.05",
-   "ancho_cm": 18.24,
+   "ancho_cm": 18.76,
    "ok": true
   },
   {
@@ -2546,12 +2546,12 @@
   },
   {
    "caso": "limite/letter/portrait/0.75/maximo",
-   "ancho_cm": 18.19,
+   "ancho_cm": 18.71,
    "ok": true
   },
   {
    "caso": "limite/letter/portrait/0.75/+0.05",
-   "ancho_cm": 18.24,
+   "ancho_cm": 18.76,
    "ok": true
   },
   {
@@ -3337,9 +3337,96 @@
  ],
  "fallos": [],
  "navegador": "Chromium 158.0.8127.88",
+ "navegador_ejecutable": "/opt/pw-browsers/chromium",
+ "atribucion_rios": [
+  {
+   "caso": "Magdalena",
+   "credito_bogota_esperado": false,
+   "ok": true
+  },
+  {
+   "caso": "Magdalena resaltado",
+   "credito_bogota_esperado": false,
+   "ok": true
+  },
+  {
+   "caso": "Bogotá",
+   "credito_bogota_esperado": true,
+   "ok": true
+  },
+  {
+   "caso": "Bogotá resaltado + ríos",
+   "credito_bogota_esperado": true,
+   "ok": true
+  },
+  {
+   "caso": "Todos los ríos",
+   "credito_bogota_esperado": false,
+   "ok": true
+  },
+  {
+   "caso": "Sin ríos",
+   "credito_bogota_esperado": false,
+   "ok": true
+  }
+ ],
+ "hojas_pequenas": [
+  {
+   "caso": "3x3 m1",
+   "tipo": "sin_espacio",
+   "ok": true
+  },
+  {
+   "caso": "3x3 m0.9",
+   "tipo": "sin_espacio",
+   "ok": true
+  },
+  {
+   "caso": "3.5x3.5 m1.2",
+   "tipo": "sin_espacio",
+   "ok": true
+  },
+  {
+   "caso": "4x3 m1.4",
+   "tipo": "sin_espacio",
+   "ok": true
+  },
+  {
+   "caso": "3x3 m1.5",
+   "tipo": "invalida",
+   "ok": true
+  },
+  {
+   "caso": "3x3 m-1",
+   "tipo": "invalida",
+   "ok": true
+  },
+  {
+   "caso": "2x5 m0",
+   "tipo": "invalida",
+   "ok": true
+  },
+  {
+   "caso": "3x3 m",
+   "tipo": "invalida",
+   "ok": true
+  },
+  {
+   "caso": "x10 m1",
+   "tipo": "invalida",
+   "ok": true
+  },
+  {
+   "caso": "8x8 m1",
+   "tipo": "cabe",
+   "ok": true
+  }
+ ],
  "resumen": {
   "principal": 270,
   "limites": 180,
+  "atribucion_rios": 6,
+  "hojas_pequenas": 10,
   "fallos": 0
  }
 }
