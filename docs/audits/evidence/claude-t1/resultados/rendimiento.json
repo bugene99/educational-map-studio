@@ -1,0 +1,133 @@
+{
+  "escritorio": {
+    "initial_bytes": {
+      "min": 12482753,
+      "median": 12482753,
+      "max": 12482753
+    },
+    "dcl_ms": {
+      "min": 830,
+      "median": 879,
+      "max": 905
+    },
+    "first_action_ms": {
+      "min": 1063,
+      "median": 1099,
+      "max": 1125
+    },
+    "colombia_ms": {
+      "min": 143,
+      "median": 246,
+      "max": 275
+    },
+    "colombia_bytes": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "js_heap_mib": {
+      "min": 22.34,
+      "median": 22.35,
+      "max": 22.35
+    },
+    "png_300_ms": {
+      "min": 598,
+      "median": 633,
+      "max": 664
+    },
+    "pdf_300_ms": {
+      "min": 535,
+      "median": 591,
+      "max": 667
+    }
+  },
+  "cpu-x4": {
+    "initial_bytes": {
+      "min": 12482753,
+      "median": 12482753,
+      "max": 12482753
+    },
+    "dcl_ms": {
+      "min": 4279,
+      "median": 4374,
+      "max": 4421
+    },
+    "first_action_ms": {
+      "min": 4494,
+      "median": 4650,
+      "max": 4744
+    },
+    "colombia_ms": {
+      "min": 519,
+      "median": 1001,
+      "max": 1067
+    },
+    "colombia_bytes": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "js_heap_mib": {
+      "min": 22.53,
+      "median": 22.61,
+      "max": 22.63
+    },
+    "png_300_ms": {
+      "min": 2327,
+      "median": 2474,
+      "max": 2510
+    },
+    "pdf_300_ms": {
+      "min": 2407,
+      "median": 2493,
+      "max": 2650
+    }
+  },
+  "movil-10mbps": {
+    "initial_bytes": {
+      "min": 12482753,
+      "median": 12482753,
+      "max": 12482753
+    },
+    "dcl_ms": {
+      "min": 12058,
+      "median": 12192,
+      "max": 12256
+    },
+    "first_action_ms": {
+      "min": 12288,
+      "median": 12460,
+      "max": 12545
+    },
+    "colombia_ms": {
+      "min": 558,
+      "median": 573,
+      "max": 606
+    },
+    "colombia_bytes": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "js_heap_mib": {
+      "min": 22.53,
+      "median": 22.63,
+      "max": 22.63
+    },
+    "png_300_ms": {
+      "min": 2300,
+      "median": 2430,
+      "max": 2480
+    },
+    "pdf_300_ms": {
+      "min": 2457,
+      "median": 2491,
+      "max": 2535
+    }
+  },
+  "importacion-sintetica": {
+    "import_bytes": 19998261,
+    "max_frame_gap_ms": 2117,
+    "import_elapsed_ms": 6965
+  }
+}
