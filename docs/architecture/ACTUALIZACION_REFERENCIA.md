@@ -29,6 +29,16 @@ La rama del PR #16 integró `main` (`7edd353`) con un merge normal y aplicó est
 
 La columna «Anterior» es un **registro histórico** de la referencia previa aprobada, posterior al retiro del CNMH (PR #22); no es un criterio vigente ni se ha alterado ninguna evidencia. Los valores del criterio de datos actuales son los de `tools/ems_datos.py`, `data/manifiesto.json` y `tools/referencia/huellas_actuales.json`.
 
+### Transición de #34 (atribuciones cartográficas), sobre `main` `2a322af`
+
+| Dato | Anterior (`2a322af`) | Vigente (rama `fix/cartographic-attribution`) |
+| --- | --- | --- |
+| SHA-256 | `c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835` | `c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a` |
+| Bytes | 25.211.289 | 25.216.992 |
+| Datos (16 bloques) | 25.084.347 B | 25.084.347 B, sin cambios |
+
+Antes de rotar se extrajeron los 16 bloques del HTML anterior y del nuevo con `ems_datos.extract_blocks`: los 16 literales son idénticos (mismo SHA-256, vértices, partes y medidas por bloque; huellas actuales idénticas salvo `origen_sha256`). El cambio de `index.html` es solo de código, CSS y texto de la interfaz (créditos). Los valores anteriores quedan como registro histórico.
+
 El diff de `index.html` entre ambas referencias es de +94/−12 líneas, sin líneas con coordenadas ni estructuras `Feature`. Los 16 bloques conservan su SHA-256 y su huella geométrica.
 
 ### Finales de línea (CRLF) en Windows

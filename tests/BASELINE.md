@@ -166,3 +166,14 @@ Codex integró `e962613` en el worktree de `test/regression-v2-hardening` sobre 
 Transferencia inicial de 8.704.137 bytes, cuerpo gzip de 8.703.837 bytes y 25.211.858 bytes decodificados. Al cambiar a Colombia se midieron 0 bytes adicionales. Para la importación de 19.998.261 bytes las duraciones fueron 15.319 y 13.534 ms, con intervalos máximos entre fotogramas de 6.766 y 6.533 ms. El presupuesto de 10 s se aplica al intervalo. Los tiempos son locales y variables. No se evaluó el rendimiento de un teléfono físico.
 
 No se ejecutaron Linux, Actions, Firefox, WebKit ni impresoras físicas. La instalación desde cero queda sin probar. No se recuperó el HTML histórico del CNMH ni se regeneraron huellas.
+
+## Evidencia de #34 (atribuciones cartográficas)
+
+Rama `fix/cartographic-attribution` sobre `main` `2a322af`; `index.html` SHA-256 `c0f3c15a…65613a` (LF, 25.216.992 B). Chromium 151 (Playwright 1.62.0), Windows 11. Firefox y WebKit no instalados en este entorno: no ejecutados.
+
+- Antes del cambio, `test_credits_in_png` y `test_credits_in_pdf` figuraban como XFAIL estricto (T5: sin crédito en PNG/PDF). Con los créditos de #34 pasan; se retiró solo su marca `known_defect`, sin reducir aserciones. Los demás XFAIL no se modificaron.
+- Pruebas dirigidas (`test_attribution.py`, `test_exports.py`, `test_guards.py`, `test_cartography.py`, sin rendimiento): 114 passed, 2 xfailed (Malpelo y Gorgona, preexistentes). Incluye las 20 huellas SVG sin cambios (`svgBlob(w,h)` sin créditos es idéntico) y el contrato de 8 símbolos internos.
+- `test_attribution.py`: 18 pruebas (8 escenarios SVG, tamaño del crédito, PNG con texto rasterizado y metadatos tEXt, PDF con crédito rasterizado y `/Subject`, crédito limitado a su franja inferior, impresión nativa, panel ES/EN, vista móvil).
+- `tools/tests`: 27 passed. `inventario_datos.py --comprobar`, reconstrucción byte a byte y equivalencia exacta/tolerancia: correctas. Los 16 literales de datos son idénticos antes y después.
+- Limitación: el crédito se superpone con halo blanco en el borde inferior del marco; en el mapamundi puede tocar el océano o la Antártida.
+
