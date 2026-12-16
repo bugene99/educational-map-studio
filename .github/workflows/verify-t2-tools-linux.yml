@@ -1,0 +1,152 @@
+name: Verificación temporal de herramientas T2 en Linux
+
+on:
+  push:
+    branches: [verify/t2-tools-linux]
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    name: Inventario y herramientas T2
+    if: ${{ toJSON(github.event.repository.private) == 'false' && github.event.created == true && github.run_attempt == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_COMMIT: 2a322af26abaf7e2931174bc1d8ff97de3ef2b0e
+      EXPECTED_HTML_SHA256: c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835
+
+    steps:
+      - name: Obtener únicamente la referencia vigente
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: 2a322af26abaf7e2931174bc1d8ff97de3ef2b0e
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Comprobar la referencia
+        run: |
+          commit="$(git rev-parse HEAD)"
+          html_sha="$(sha256sum index.html | cut -d ' ' -f 1)"
+          {
+            printf '### Identidad de la verificación\n\n'
+            printf -- '- Commit del workflow: %s\n' "$GITHUB_WORKFLOW_SHA"
+            printf -- '- Commit probado: %s\n' "$commit"
+            printf -- '- SHA-256 de index.html: %s\n' "$html_sha"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$commit" = "$EXPECTED_COMMIT"
+          test "$html_sha" = "$EXPECTED_HTML_SHA256"
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar únicamente las dependencias fijadas de pytest
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/ems-t2-tools.XXXXXXXX")"
+          mkdir "$scratch/tmp"
+          python -m venv "$scratch/venv"
+          awk '/^(pytest|iniconfig|packaging|pluggy|Pygments)==[[:alnum:].]+$/' \
+            tests/requirements.txt > "$scratch/requirements.txt"
+          test "$(wc -l < "$scratch/requirements.txt")" -eq 5
+          grep -Fxq 'pytest==9.0.2' "$scratch/requirements.txt"
+          "$scratch/venv/bin/python" -m pip --disable-pip-version-check install \
+            --no-cache-dir --no-deps -r "$scratch/requirements.txt"
+          "$scratch/venv/bin/python" -m pip check
+          {
+            printf 'EMS_T2_SCRATCH=%s\n' "$scratch"
+            printf 'TMPDIR=%s\n' "$scratch/tmp"
+          } >> "$GITHUB_ENV"
+          echo "$scratch/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Ejecutar y publicar solo el resumen seguro
+        run: |
+          inventory_log="$EMS_T2_SCRATCH/inventory.log"
+          tests_log="$EMS_T2_SCRATCH/pytest.log"
+          inventory_rc=0
+          python tools/inventario_datos.py --comprobar >"$inventory_log" 2>&1 || inventory_rc=$?
+          tests_rc=0
+          python -m pytest -q -p no:cacheprovider tools/tests \
+            --basetemp "$EMS_T2_SCRATCH/pytest-tmp" --tb=no --show-capture=no \
+            --color=no -r fE >"$tests_log" 2>&1 || tests_rc=$?
+
+          diagnostic_log="$EMS_T2_SCRATCH/gzip.log"
+          if (( inventory_rc != 0 )); then
+            python - "$inventory_log" >"$diagnostic_log" 2>&1 <<'PY' || true
+          import json
+          from pathlib import Path
+          import re
+          import sys
+
+          sys.path.insert(0, "tools")
+          import ems_datos as ed
+
+          errors = Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
+          block_error = re.compile(r"ERROR: ((?:js|svg)\.[A-Za-z0-9_]+)\.medidas no coincide con el HTML")
+          changed_blocks = {match[1] for line in errors if (match := block_error.fullmatch(line))}
+          origin_changed = "ERROR: origen.medidas no coincide con el HTML" in errors
+          if not (origin_changed or changed_blocks):
+              raise SystemExit()
+
+          html = ed.read_text(Path("index.html"))
+          manifest = json.loads(ed.MANIFEST.read_text(encoding="utf-8"))
+
+          def compare(field, expected, actual):
+              if expected != actual:
+                  print(f"{field} esperado={expected} obtenido={actual}")
+
+          if origin_changed:
+              origin = manifest["origen"]["medidas"]
+              rest = ed.skeleton(html)
+              for spec in ed.BLOCKS:
+                  rest = rest.replace(ed.PLACEHOLDER.format(id=spec.id), "")
+              compare("origen.gzip6", origin["gzip6"], ed.gzip_size(html, 6))
+              compare("origen.resto_gzip6", origin["resto_gzip6"], ed.gzip_size(rest, 6))
+
+          if changed_blocks:
+              blocks = ed.extract_blocks(html)
+              for block in manifest["bloques"]:
+                  name = block["id"]
+                  if name in changed_blocks:
+                      for level in (6, 9):
+                          field = f"gzip{level}"
+                          compare(f"{name}.{field}", block["medidas"][field], ed.gzip_size(blocks[name], level))
+          PY
+          fi
+
+          {
+            printf '\n### Resultados en Ubuntu 24.04\n\n'
+            python -c 'import sys, zlib, pytest; print(f"- Python {sys.version.split()[0]}, pytest {pytest.__version__}, zlib {zlib.ZLIB_RUNTIME_VERSION}")'
+            printf -- '- Inventario (--comprobar), código de retorno: %d\n' "$inventory_rc"
+            awk '
+              /^Manifiesto coherente con index\.html \([0-9a-f]+…\), [0-9]+ bloques\.$/ {print "  - " $0}
+              /^ERROR: (origen\.medidas|tools\/referencia\/huellas_actuales\.json|(js|svg)\.[A-Za-z0-9_]+\.(ubicacion|medidas)) no coincide con el HTML$/ {print "  - " $0}
+            ' "$inventory_log"
+            if [[ -f "$diagnostic_log" ]]; then
+              awk '/^(origen\.(resto_)?gzip6|(js|svg)\.[A-Za-z0-9_]+\.gzip[69]) esperado=[0-9]+ obtenido=[0-9]+$/ {print "  - " $0}' "$diagnostic_log"
+            fi
+            printf -- '- pytest tools/tests, código de retorno: %d\n' "$tests_rc"
+            awk '
+              /^(FAILED|ERROR) / && $2 ~ /^tools\/tests\/test_[A-Za-z0-9_]+\.py(::test_[A-Za-z0-9_]+(\[[A-Za-z0-9_.+-]+\])?)?$/ {
+                print "  - " $1 " " $2
+              }
+              {
+                line = $0
+                sub(/^=+ /, "", line)
+                sub(/ =+$/, "", line)
+                if (line ~ /^([0-9]+ (passed|failed|errors?|skipped|xfailed|xpassed|deselected|warnings?), )*[0-9]+ (passed|failed|errors?|skipped|xfailed|xpassed|deselected|warnings?) in [0-9.]+s( \([0-9:]+\))?$/) {
+                  print "  - " line
+                }
+              }
+            ' "$tests_log"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if (( inventory_rc != 0 || tests_rc != 0 )); then
+            exit 1
+          fi
