@@ -41,14 +41,23 @@ El SHA-256 de referencia corresponde a `index.html` con finales de línea LF, ta
 
 ```powershell
 $commit = 'origin/main'                         # o el commit que se quiere comprobar
-$wt = Join-Path $env:TEMP 'ems-ref-lf'
+$wt = Join-Path $env:TEMP ('ems-ref-lf-' + [guid]::NewGuid().ToString('N'))
+if (Test-Path -LiteralPath $wt) { throw "La ruta temporal ya existe: $wt" }
 git -c core.autocrlf=false worktree add --detach $wt $commit
-(Get-Item "$wt\index.html").Length
-(Get-FileHash -Algorithm SHA256 "$wt\index.html").Hash.ToLower()
-git worktree remove --force $wt
+if ($LASTEXITCODE -ne 0) { throw "git worktree add fallo (codigo $LASTEXITCODE). No se retira nada." }
+try {
+    (Get-Item -LiteralPath "$wt\index.html").Length
+    (Get-FileHash -Algorithm SHA256 -LiteralPath "$wt\index.html").Hash.ToLower()
+}
+finally {
+    git worktree remove $wt
+    if ($LASTEXITCODE -ne 0) { Write-Warning "No se pudo retirar el worktree temporal. Se conserva en $wt (no usar --force)." }
+}
 ```
 
-El tamaño y el SHA-256 deben coincidir con los de `REFERENCE_SHA256` y `data/manifiesto.json` (25.211.289 B y `c393f09e…3835` para `7edd353` y `232dfc6`). La receta se validó en Windows PowerShell 5.1.26100 con `core.autocrlf=true` global: tamaño y SHA-256 coincidieron, la configuración global no cambió y el worktree temporal se eliminó. Para ejecutar las herramientas sobre ese HTML, hágase antes de `git worktree remove` y con el worktree dedicado como directorio de trabajo.
+Control de errores: la ruta es única (GUID) y se comprueba que no exista antes de crear. Si `worktree add` falla, el script se detiene **antes** del `try`, de modo que no se retira nada. El `finally` retira exclusivamente el worktree creado por esa ejecución, sin `--force` y comprobando el código de salida. Si el worktree no está limpio o la retirada falla, se conserva y se informa. No se usa `Remove-Item` recursivo ni se altera la configuración global de Git.
+
+El tamaño y el SHA-256 deben coincidir con los de `REFERENCE_SHA256` y `data/manifiesto.json` (25.211.289 B y `c393f09e…3835` para `7edd353` y `232dfc6`). La receta se validó en Windows PowerShell 5.1.26100 con `core.autocrlf=true` global: tamaño y SHA-256 coincidieron, la configuración global no cambió y el worktree temporal se retiró sin `--force`. Se probaron también, en un repositorio sintético y en temporales propios, el fallo de creación (sin retirar un worktree ajeno preexistente) y la retirada de un worktree no limpio (se conserva y avisa). Para ejecutar las herramientas sobre ese HTML, hágase dentro del bloque `try`, antes de la retirada, con el worktree dedicado como directorio de trabajo.
 
 El repositorio no tiene `.gitattributes`. Una regla persistente (por ejemplo, `index.html -text`) queda como propuesta a Nicolás y ChatGPT, fuera de este PR.
 
@@ -140,7 +149,7 @@ Comprobar además con `git diff`:
 Esta rama no ejecuta ninguna reversión. Solo se documenta el método y cualquier reversión requiere autorización expresa de Nicolás.
 
 - **Antes del merge:** cerrar o descartar el PR. No revertir el merge de actualización `eb8b980`: `git revert -m 1 eb8b980` también revertiría los cambios de `index.html`, del arnés y de la evidencia de impresión traídos desde `main`, y provocaría regresiones. Tampoco revertir `31975ef` de forma aislada: dejaría el HTML vigente con la referencia antigua y las herramientas lo rechazarían.
-- **Después de un merge autorizado:** revertir **solo la contribución neta de T2**, según el método real de integración (merge, squash o rebase) y calculada contra la base de `main` en ese momento. Verificar antes las dependencias: `REFERENCE_SHA256`, manifiesto, huellas, evidencias, documentos de arquitectura que los citan y cualquier trabajo posterior (T3) que las use. Comprobar con `inventario_datos.py --comprobar` y las pruebas de herramientas, y solicitar autorización antes de integrar la reversión.
+- **Después de un merge autorizado:** revertir **solo la contribución neta de T2**, según el método real de integración (merge, squash o rebase) y calculada contra la base de `main` en ese momento. Verificar antes las dependencias: `REFERENCE_SHA256`, manifiesto, huellas, evidencias, documentos de arquitectura que los citan y cualquier trabajo posterior (T3) que las use. Comprobar con `inventario_datos.py --comprobar` y las pruebas de herramientas **únicamente si esas herramientas permanecen en el árbol tras revertir**; si la reversión las retira, esa validación no aplica y se verifican los archivos que queden. Solicitar autorización antes de integrar la reversión.
 
 ## 7. Fuera de este procedimiento
 
