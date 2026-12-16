@@ -1,0 +1,3345 @@
+{
+ "procedencia": "Script nuevo de la revisión independiente del PR #26; no es el script original de Codex",
+ "fecha": "2026-12-12",
+ "principal": [
+  {
+   "caso": "mundo/letter/auto/auto",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/auto/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/auto/0.75",
+   "ok": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 18.714,
+   "alto_cm": 24.952,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/auto",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/letter/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/auto",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/legal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/auto",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/uslegal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/auto",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 9.5,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/2",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 9.5,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 10.688,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 14.25,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/auto",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.012,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/a4/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.509,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/auto",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/auto/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/auto",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 10.5,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/2",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 10.5,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 11.812,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 15.75,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/auto",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/1",
+   "ok": true,
+   "ancho_cm": 20.012,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "mundo/custom/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 15.009,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": false,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/auto/0.75",
+   "ok": true,
+   "ancho_cm": 18.198,
+   "alto_cm": 24.264,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 18.198,
+   "alto_cm": 24.264,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/letter/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/legal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/uslegal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/auto",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/2",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 9.5,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 10.688,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 14.25,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.012,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.012,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/a4/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.509,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/auto",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/auto/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/auto",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/2",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 10.5,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 11.812,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 15.75,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/auto",
+   "ok": true,
+   "ancho_cm": 20.012,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/1",
+   "ok": true,
+   "ancho_cm": 20.012,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "colombia/custom/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 15.009,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/auto/0.75",
+   "ok": true,
+   "ancho_cm": 18.198,
+   "alto_cm": 24.264,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 18.198,
+   "alto_cm": 24.264,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/2",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 12.97,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 25.94,
+   "alto_cm": 14.591,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/letter/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/2",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 15.51,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 31.02,
+   "alto_cm": 17.449,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/legal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/2",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 9.795,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 11.019,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 14.693,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/1",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 19.59,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19.59,
+   "alto_cm": 26.12,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/2",
+   "ok": true,
+   "ancho_cm": 33.56,
+   "alto_cm": 16.78,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 33.07,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.803,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.602,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/uslegal/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.952,
+   "alto_cm": 18.602,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/auto",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/auto/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/auto",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/2",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 9.5,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 10.688,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 14.25,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/1",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 19,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 19,
+   "alto_cm": 25.333,
+   "creditos_cm": 0.688,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/auto",
+   "ok": true,
+   "ancho_cm": 18.012,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/2",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 13.85,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 27.7,
+   "alto_cm": 15.581,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 24.016,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/1",
+   "ok": true,
+   "ancho_cm": 18.012,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/a4/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 13.509,
+   "alto_cm": 18.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/auto",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/auto/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/auto",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/2",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 10.5,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 11.812,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 15.75,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/1",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 21,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/portrait/0.75",
+   "ok": true,
+   "ancho_cm": 21,
+   "alto_cm": 28,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/auto",
+   "ok": true,
+   "ancho_cm": 20.012,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/2",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 15,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/1.7777777777777777",
+   "ok": true,
+   "ancho_cm": 30,
+   "alto_cm": 16.875,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/1.3333333333333333",
+   "ok": true,
+   "ancho_cm": 26.683,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/1",
+   "ok": true,
+   "ancho_cm": 20.012,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  },
+  {
+   "caso": "antioquia/custom/landscape/0.75",
+   "ok": true,
+   "ancho_cm": 15.009,
+   "alto_cm": 20.012,
+   "creditos_cm": 0.344,
+   "rios": true,
+   "escala_numerica": false
+  }
+ ],
+ "limites": [
+  {
+   "caso": "limite/letter/auto/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/2/maximo",
+   "ancho_cm": 25.94,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/2/+0.05",
+   "ancho_cm": 25.99,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1.7777777777777777/maximo",
+   "ancho_cm": 25.94,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1.7777777777777777/+0.05",
+   "ancho_cm": 25.99,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/0.75/maximo",
+   "ancho_cm": 18.19,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/auto/0.75/+0.05",
+   "ancho_cm": 18.24,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/2/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/2/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1.7777777777777777/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1.7777777777777777/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1.3333333333333333/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1.3333333333333333/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/0.75/maximo",
+   "ancho_cm": 18.19,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/portrait/0.75/+0.05",
+   "ancho_cm": 18.24,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/auto/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/auto/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/2/maximo",
+   "ancho_cm": 25.94,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/2/+0.05",
+   "ancho_cm": 25.99,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1.7777777777777777/maximo",
+   "ancho_cm": 25.94,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1.7777777777777777/+0.05",
+   "ancho_cm": 25.99,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/1/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/0.75/maximo",
+   "ancho_cm": 13.95,
+   "ok": true
+  },
+  {
+   "caso": "limite/letter/landscape/0.75/+0.05",
+   "ancho_cm": 14.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/2/maximo",
+   "ancho_cm": 31.02,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/2/+0.05",
+   "ancho_cm": 31.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1.7777777777777777/maximo",
+   "ancho_cm": 31.02,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1.7777777777777777/+0.05",
+   "ancho_cm": 31.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/0.75/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/auto/0.75/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/2/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/2/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1.7777777777777777/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1.7777777777777777/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1.3333333333333333/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1.3333333333333333/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/0.75/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/portrait/0.75/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/auto/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/auto/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/2/maximo",
+   "ancho_cm": 31.02,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/2/+0.05",
+   "ancho_cm": 31.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1.7777777777777777/maximo",
+   "ancho_cm": 31.02,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1.7777777777777777/+0.05",
+   "ancho_cm": 31.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/1/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/0.75/maximo",
+   "ancho_cm": 13.95,
+   "ok": true
+  },
+  {
+   "caso": "limite/legal/landscape/0.75/+0.05",
+   "ancho_cm": 14.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/2/maximo",
+   "ancho_cm": 33.56,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/2/+0.05",
+   "ancho_cm": 33.61,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1.7777777777777777/maximo",
+   "ancho_cm": 33.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1.7777777777777777/+0.05",
+   "ancho_cm": 33.12,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/0.75/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/auto/0.75/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/auto/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/auto/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/2/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/2/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1.7777777777777777/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1.7777777777777777/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1.3333333333333333/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1.3333333333333333/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/1/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/0.75/maximo",
+   "ancho_cm": 19.59,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/portrait/0.75/+0.05",
+   "ancho_cm": 19.64,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/auto/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/auto/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/2/maximo",
+   "ancho_cm": 33.56,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/2/+0.05",
+   "ancho_cm": 33.61,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1.7777777777777777/maximo",
+   "ancho_cm": 33.07,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1.7777777777777777/+0.05",
+   "ancho_cm": 33.12,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1.3333333333333333/maximo",
+   "ancho_cm": 24.8,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1.3333333333333333/+0.05",
+   "ancho_cm": 24.85,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1/maximo",
+   "ancho_cm": 18.6,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/1/+0.05",
+   "ancho_cm": 18.65,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/0.75/maximo",
+   "ancho_cm": 13.95,
+   "ok": true
+  },
+  {
+   "caso": "limite/uslegal/landscape/0.75/+0.05",
+   "ancho_cm": 14.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/auto/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/auto/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/2/maximo",
+   "ancho_cm": 27.7,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/2/+0.05",
+   "ancho_cm": 27.75,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1.7777777777777777/maximo",
+   "ancho_cm": 27.7,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1.7777777777777777/+0.05",
+   "ancho_cm": 27.75,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1.3333333333333333/maximo",
+   "ancho_cm": 24.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1.3333333333333333/+0.05",
+   "ancho_cm": 24.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/1/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/0.75/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/auto/0.75/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/auto/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/auto/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/2/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/2/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1.7777777777777777/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1.7777777777777777/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1.3333333333333333/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1.3333333333333333/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/1/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/0.75/maximo",
+   "ancho_cm": 19.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/portrait/0.75/+0.05",
+   "ancho_cm": 19.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/auto/maximo",
+   "ancho_cm": 18.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/auto/+0.05",
+   "ancho_cm": 18.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/2/maximo",
+   "ancho_cm": 27.7,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/2/+0.05",
+   "ancho_cm": 27.75,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1.7777777777777777/maximo",
+   "ancho_cm": 27.7,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1.7777777777777777/+0.05",
+   "ancho_cm": 27.75,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1.3333333333333333/maximo",
+   "ancho_cm": 24.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1.3333333333333333/+0.05",
+   "ancho_cm": 24.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1/maximo",
+   "ancho_cm": 18.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/1/+0.05",
+   "ancho_cm": 18.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/0.75/maximo",
+   "ancho_cm": 13.5,
+   "ok": true
+  },
+  {
+   "caso": "limite/a4/landscape/0.75/+0.05",
+   "ancho_cm": 13.55,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/auto/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/auto/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/2/maximo",
+   "ancho_cm": 30.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/2/+0.05",
+   "ancho_cm": 30.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1.7777777777777777/maximo",
+   "ancho_cm": 30.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1.7777777777777777/+0.05",
+   "ancho_cm": 30.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1.3333333333333333/maximo",
+   "ancho_cm": 26.68,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1.3333333333333333/+0.05",
+   "ancho_cm": 26.73,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/1/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/0.75/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/auto/0.75/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/auto/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/auto/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/2/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/2/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1.7777777777777777/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1.7777777777777777/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1.3333333333333333/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1.3333333333333333/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/1/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/0.75/maximo",
+   "ancho_cm": 21.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/portrait/0.75/+0.05",
+   "ancho_cm": 21.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/auto/maximo",
+   "ancho_cm": 20.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/auto/+0.05",
+   "ancho_cm": 20.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/2/maximo",
+   "ancho_cm": 30.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/2/+0.05",
+   "ancho_cm": 30.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1.7777777777777777/maximo",
+   "ancho_cm": 30.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1.7777777777777777/+0.05",
+   "ancho_cm": 30.05,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1.3333333333333333/maximo",
+   "ancho_cm": 26.68,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1.3333333333333333/+0.05",
+   "ancho_cm": 26.73,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1/maximo",
+   "ancho_cm": 20.01,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/1/+0.05",
+   "ancho_cm": 20.06,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/0.75/maximo",
+   "ancho_cm": 15.0,
+   "ok": true
+  },
+  {
+   "caso": "limite/custom/landscape/0.75/+0.05",
+   "ancho_cm": 15.05,
+   "ok": true
+  }
+ ],
+ "fallos": [],
+ "navegador": "Chromium 158.0.8127.88",
+ "resumen": {
+  "principal": 270,
+  "limites": 180,
+  "fallos": 0
+ }
+}
