@@ -27,17 +27,47 @@ La rama del PR #16 integró `main` (`7edd353`) con un merge normal y aplicó est
 | Resto (HTML, CSS, JS) | 121.819 B (38.026 B con gzip -6) | 126.942 B (39.642 B con gzip -6) |
 | Datos (16 bloques) | 25.084.347 B | 25.084.347 B, sin cambios |
 
+La columna «Anterior» es un **registro histórico** de la referencia previa aprobada, posterior al retiro del CNMH (PR #22); no es un criterio vigente ni se ha alterado ninguna evidencia. Los valores del criterio de datos actuales son los de `tools/ems_datos.py`, `data/manifiesto.json` y `tools/referencia/huellas_actuales.json`.
+
 El diff de `index.html` entre ambas referencias es de +94/−12 líneas, sin líneas con coordenadas ni estructuras `Feature`. Los 16 bloques conservan su SHA-256 y su huella geométrica.
 
 ### Finales de línea (CRLF) en Windows
 
-El SHA-256 de referencia corresponde a `index.html` con finales de línea LF, tal como está en Git. Con `core.autocrlf=true` (habitual en Windows) el checkout lo convierte a CRLF (25.211.858 B) y las herramientas lo rechazan con el aviso de SHA-256, por diseño. Para trabajar con el archivo en Windows: `git -c core.autocrlf=false checkout -- index.html` en un worktree dedicado, o `git show origin/main:index.html > index.html`. No se relaja la comprobación (§1). El repositorio no tiene `.gitattributes`; añadir `* -text` o `index.html -text` se deja como propuesta a Nicolás y ChatGPT, fuera de este PR.
+El SHA-256 de referencia corresponde a `index.html` con finales de línea LF, tal como está en Git. Con `core.autocrlf=true` (habitual en Windows) el checkout lo convierte a CRLF (25.211.858 B) y las herramientas lo rechazan con el aviso de SHA-256, por diseño. No se relaja esa comprobación (§1), no se edita ni normaliza el `index.html` del árbol de trabajo y no se cambia la configuración global de Git.
+
+**No usar** `git show <commit>:index.html > index.html` en Windows PowerShell 5.1: el operador `>` recodifica la salida a UTF-16LE y corrompe el archivo.
+
+**Comprobación reproducible en Windows PowerShell 5.1.** Se hace en un worktree temporal fuera del repositorio, con checkout LF aplicado solo a ese comando (`-c core.autocrlf=false`). No imprime geometría: solo el tamaño, el SHA-256 y recuentos.
+
+```powershell
+$commit = 'origin/main'                         # o el commit que se quiere comprobar
+$wt = Join-Path $env:TEMP 'ems-ref-lf'
+git -c core.autocrlf=false worktree add --detach $wt $commit
+(Get-Item "$wt\index.html").Length
+(Get-FileHash -Algorithm SHA256 "$wt\index.html").Hash.ToLower()
+git worktree remove --force $wt
+```
+
+El tamaño y el SHA-256 deben coincidir con los de `REFERENCE_SHA256` y `data/manifiesto.json` (25.211.289 B y `c393f09e…3835` para `7edd353` y `232dfc6`). La receta se validó en Windows PowerShell 5.1.26100 con `core.autocrlf=true` global: tamaño y SHA-256 coincidieron, la configuración global no cambió y el worktree temporal se eliminó. Para ejecutar las herramientas sobre ese HTML, hágase antes de `git worktree remove` y con el worktree dedicado como directorio de trabajo.
+
+El repositorio no tiene `.gitattributes`. Una regla persistente (por ejemplo, `index.html -text`) queda como propuesta a Nicolás y ChatGPT, fuera de este PR.
+
+### Comparación con la referencia anterior aprobada
+
+El cambio de `index.html` debe compararse con la **referencia anterior aprobada posterior al PR #22**, y no solo con `origin/main` tras sincronizar. Si `main` ya se integró en la rama, `git diff --stat origin/main -- index.html` puede quedar vacío aunque el HTML haya cambiado desde la referencia anterior. No se usan referencias anteriores al PR #22 ni se recuperan blobs del CNMH. Para la rotación vigente la referencia anterior es `60799e3` (SHA-256 `1f2ffcc2…84bfe4`):
+
+```powershell
+git diff --numstat 60799e3 $commit -- index.html
+(git diff -U0 60799e3 $commit -- index.html | Select-String -Pattern '^[-+].*(coordinates|"type"\s*:\s*"Feature")' | Measure-Object).Count
+```
+
+Resultado de la rotación vigente: `94  12  index.html` y 0 líneas con coordenadas o `Feature`. Los comandos solo emiten números, de modo que los registros y los comentarios no exponen geometría. Un recuento distinto de cero obliga a detenerse (§3, paso 1).
 
 ## 3. Procedimiento
 
 Desde la raíz del repositorio, con el `index.html` ya aprobado en el árbol de trabajo.
 
-1. **Confirmar el alcance.** Revisar `git diff --stat origin/main -- index.html`. Si el cambio toca algún bloque cartográfico, detenerse: no es una actualización de referencia, sino un cambio de datos que requiere aprobación, licencias y T1/E1.
+1. **Confirmar el alcance.** Comparar con la referencia anterior aprobada (véase «Comparación con la referencia anterior aprobada»), no solo con `origin/main`. Si el cambio toca algún bloque cartográfico, detenerse: no es una actualización de referencia, sino un cambio de datos que requiere aprobación, licencias y T1/E1.
 2. **Calcular el SHA-256 nuevo:**
 
    ```sh
@@ -102,9 +132,16 @@ Comprobar además con `git diff`:
 1. Los seis comandos de §4 terminan en verde y `cmp` no muestra diferencias (reconstrucción idéntica byte a byte).
 2. Los 16 bloques conservan SHA-256 y huella, salvo cambio de datos aprobado aparte.
 3. No hay vías nuevas para leer un HTML con otro SHA-256, ni blobs de Git, ni datos del CNMH. `test_los_datos_retirados_del_cnmh_no_estan_ni_se_pueden_reintroducir` sigue en verde.
-4. Los documentos no conservan el SHA-256 ni los tamaños anteriores.
+4. Los documentos vigentes no conservan el SHA-256 ni los tamaños anteriores. Solo se admiten como registro histórico rotulado, como el de §2.
 5. Revisión independiente y aprobación de Nicolás antes del merge.
 
-## 6. Fuera de este procedimiento
+## 6. Reversión
+
+Esta rama no ejecuta ninguna reversión. Solo se documenta el método y cualquier reversión requiere autorización expresa de Nicolás.
+
+- **Antes del merge:** cerrar o descartar el PR. No revertir el merge de actualización `eb8b980`: `git revert -m 1 eb8b980` también revertiría los cambios de `index.html`, del arnés y de la evidencia de impresión traídos desde `main`, y provocaría regresiones. Tampoco revertir `31975ef` de forma aislada: dejaría el HTML vigente con la referencia antigua y las herramientas lo rechazarían.
+- **Después de un merge autorizado:** revertir **solo la contribución neta de T2**, según el método real de integración (merge, squash o rebase) y calculada contra la base de `main` en ese momento. Verificar antes las dependencias: `REFERENCE_SHA256`, manifiesto, huellas, evidencias, documentos de arquitectura que los citan y cualquier trabajo posterior (T3) que las use. Comprobar con `inventario_datos.py --comprobar` y las pruebas de herramientas, y solicitar autorización antes de integrar la reversión.
+
+## 7. Fuera de este procedimiento
 
 Cambios en las geometrías, las fuentes, las licencias o los criterios territoriales; la suite de navegador (`tests/`, PR #19) y las pruebas de impresión (PR #26); y la retirada de las copias históricas del CNMH, que requiere actuación separada (DECISIONES.md).

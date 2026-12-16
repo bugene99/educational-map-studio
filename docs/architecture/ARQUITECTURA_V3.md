@@ -2,7 +2,9 @@
 
 **Autor de la propuesta inicial:** Claude Code. **Fecha:** 11 de diciembre de 2026. **Actualización:** 12 de diciembre de 2026, tras la revisión independiente de T2.
 
-Las [decisiones aprobadas](../../DECISIONES.md) priorizan la web y la precisión frente a la velocidad, exigen adaptar el detalle a región, escala y exportación, y contemplan redes de calidad variable. La versión offline independiente queda fuera del alcance actual y las pruebas con impresoras físicas son opcionales. Los formatos, umbrales y pasos de esta propuesta requieren las aprobaciones indicadas en §10.
+**Autoridad vigente.** Hasta que se integre el PR de gobernanza que actualizará [DECISIONES.md](../../DECISIONES.md), la referencia de las decisiones de arquitectura es el [registro de Nicolás en el issue #27](https://github.com/bugene99/educational-map-studio/issues/27#issuecomment-7782252115) (16/12/2026): carga por capas y regiones como objetivo, separación exacta primero (T3a) y carga bajo demanda después (T3b), y Cloudflare Workers Static Assets como alojamiento previsto (#28), sin autorizar despliegues, vistas previas públicas, conexión automática ni costos. Este documento no modifica `DECISIONES.md`.
+
+Se priorizan la web de escritorio y el PNG de alta resolución, y la precisión cartográfica frente a la velocidad. El detalle debe adaptarse a región, escala y exportación, con redes de calidad variable. La versión offline independiente queda fuera del alcance actual. Las pruebas físicas avanzadas (por ejemplo, con impresoras) no bloquean EMS 3.0 mientras el PNG de alta resolución satisfaga el propósito docente. Esto no crea una exención más amplia: las comprobaciones automatizadas de tamaño, orientación, márgenes y créditos siguen vigentes. Los formatos, umbrales, pilotos y pasos de esta propuesta son decisiones pendientes y requieren las aprobaciones indicadas en §10; ninguna cifra de compresión o rendimiento es una promesa hasta medirla en el entorno real.
 
 Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](../../data/manifiesto.json), [tools/](../../tools/README.md) y las evidencias [compresion.json](evidencias/compresion.json) y [relaciones_bloques.json](evidencias/relaciones_bloques.json).
 
@@ -14,7 +16,7 @@ Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](.
 
 1. Separar los datos del código **sin cambiar el comportamiento** (T3). Las mismas huellas SVG y los mismos resultados de T1.
 2. Reducir la descarga inicial hacia la meta propuesta en PLAN.md (≤ 3.000.000 B comprimidos), **sin perder precisión** donde se usa (T6).
-3. Mantener HTML, CSS y JS estáticos, sin framework, sin compilador obligatorio y sin backend. Rutas relativas válidas bajo `/educational-map-studio/` en GitHub Pages.
+3. Mantener HTML, CSS y JS estáticos, sin framework, sin compilador obligatorio y sin backend. Rutas relativas y recursos servidos por HTTP, válidos bajo `/educational-map-studio/` y en la raíz de un servidor estático. Esto mantiene la compatibilidad con GitHub Pages (entorno previo) y con el alojamiento previsto, Cloudflare Workers Static Assets (futuro, sin desplegar).
 4. Trazar cada archivo de datos hasta su fuente y licencia. Poder **retirar o sustituir una fuente** sin tocar las demás (como ya ocurrió con el CNMH en el PR #22).
 5. No incorporar geometrías nuevas sin autorización. Los archivos de `data/` que contengan geometría de terceros solo se crearán en T3, con la aprobación de Nicolás y el estado de licencia registrado.
 
@@ -73,7 +75,7 @@ EMS.datos.registrar("js.countries", [{"id":"0", … }]);   // literal idéntico 
 - **Sincronía.** Los `<script src>` clásicos se ejecutan en orden y de forma síncrona. Es la misma semántica que el monolito: no obliga a convertir en asíncronas las 30+ funciones que leen datos al cargar. Es el cambio de menor riesgo para T3.
 - **Ámbito.** Las constantes declaradas con `const` en el nivel superior de scripts clásicos comparten el ámbito global. Aun así se propone un registro explícito (`EMS.datos`) para no crear 16 globales nuevas. Los bloques que hoy están dentro de funciones autoejecutables (`COLOMBIA_CONTEXT_PATH`, `islandCards`, `riverLines`) pasan a leerse del registro con una línea cada uno.
 - **Identidad de los valores.** `extraer_datos.py` ya produce el texto exacto de cada literal. Envolverlo no cambia el valor que ve el código, de modo que el DOM, y con él el SVG serializado, no cambia.
-- **Entorno objetivo.** La verificación de T3a se realiza por HTTP bajo la subruta de Pages. Una apertura local con `file://` puede comprobarse como compatibilidad adicional. JSON por HTTP sigue siendo una opción posterior si se aprueba por separado.
+- **Entorno objetivo.** La verificación de T3a se realiza por HTTP bajo la subruta `/educational-map-studio/` (compatibilidad con GitHub Pages) y también desde la raíz de un servidor estático (portabilidad hacia el alojamiento previsto). Una apertura local con `file://` puede comprobarse como compatibilidad adicional. JSON por HTTP sigue siendo una opción posterior si se aprueba por separado.
 
 **Capas SVG estáticas.** Hoy el atributo `d` va dentro del marcado de la línea 44. En T3 el marcado conserva `<g id="landLayer" …><path/></g>`, y `capas-ne.js` asigna `d` antes del primer script de la aplicación, que es donde la línea 116 guarda `originals`. La serialización del SVG da el mismo resultado: el mismo elemento con el mismo atributo.
 
@@ -164,8 +166,8 @@ La recodificación sola supera el presupuesto propuesto en el escenario medido. 
 ### 6.3 Compresión del alojamiento
 
 - El monolito es 42 % menor con Brotli 11 que con gzip -6. Los paquetes recodificados ganan menos (11 %).
-- **Pendiente verificar** qué codificación sirve GitHub Pages en cada tipo MIME. No se debe planificar el presupuesto con Brotli hasta medirlo en el despliegue (PLAN.md, fase 6).
-- Usar **gzip** como referencia de presupuesto de laboratorio. Confirmar la codificación real con las cabeceras de respuesta de Pages antes de trasladar los tamaños al presupuesto web.
+- **Pendiente verificar** qué codificación sirve cada alojamiento en cada tipo MIME: Cloudflare Workers Static Assets (previsto, sin desplegar) y GitHub Pages (entorno previo). No se debe planificar el presupuesto con Brotli hasta medirlo en el entorno real autorizado (PLAN.md, fase 6).
+- Usar **gzip** como referencia de presupuesto de laboratorio. Confirmar la codificación real con las cabeceras de respuesta del alojamiento antes de trasladar los tamaños al presupuesto web.
 
 ---
 
@@ -217,7 +219,7 @@ Recalcular la escala con el encuadre, márgenes, orientación y tamaño reales d
 - **Validez, partes y cobertura.** Verificar anillos cerrados y válidos, huecos contenidos y geometrías sin autointersecciones. Comparar la cobertura de países o departamentos con la referencia, dentro del mismo encuadre y variante. Medir diferencias de unión y exigir cero huecos o solapes internos nuevos. Registrar por identificador y área las excepciones preexistentes aprobadas, sin convertirlas en tolerancia general.
 - **Fronteras compartidas.** Verificar que cada frontera común se referencia mediante la misma secuencia de arcos y vértices, invertida cuando cambia la orientación. Exigir continuidad en uniones triples y validar costa, límite y relleno contra el mismo arco cuando compartan origen y significado. Distinguir las líneas en disputa y comprobar cada variante por separado.
 - **Islas y territorios pequeños.** Definir un catálogo protegido por identificador, referencia y puntos interiores. Conservar identidad, ubicación, anillos y presencia de cada isla o territorio protegido, aunque su área quede por debajo del umbral. Comprobar islas, enclaves, exclaves, microestados y territorios en disputa en región, recuadros y exportaciones. Las carencias de la referencia vigente, como los XFAIL insulares de T1, se registran como tales y requieren decisión cartográfica aparte.
-- **Salida.** Ejecutar E4–E7 en las escalas y tamaños certificados, incluidos Carta/A4, A3 y formatos grandes cuando correspondan, con PNG a 300/600 DPI, PDF y SVG. Las pruebas automatizadas verifican dimensiones, geometría y referencias visuales. Las impresiones físicas son opcionales.
+- **Salida.** Ejecutar E4–E7 en las escalas y tamaños certificados, incluidos Carta/A4, A3 y formatos grandes cuando correspondan, con PNG a 300/600 DPI, PDF y SVG. Las pruebas automatizadas verifican dimensiones, geometría y referencias visuales. Las pruebas físicas avanzadas no bloquean EMS 3.0 mientras el PNG de alta resolución satisfaga el propósito docente (sin exención más amplia).
 
 ## 9. Riesgos
 
@@ -231,7 +233,7 @@ Recalcular la escala con el encuadre, márgenes, orientación y tamaño reales d
 | Datos con licencia pendiente en nuevos archivos | Alta | Alto | Un archivo por fuente, aviso en cabecera y fuente retirable; ningún dato sin permiso acreditado (el CNMH ya se retiró, PR #22); publicación bloqueada hasta resolver (DECISIONES.md) |
 | El historial de Git y las referencias de PR conservan los datos del CNMH retirados | Cierta | Alto | Actuación separada y autorizada. La verificación de T2 usa solo el HTML vigente. |
 | Brotli supuesto y no disponible | Media | Medio | Presupuesto con gzip |
-| Subruta, MIME o caché inadecuados en el alojamiento | Media | Alto | Validar el artefacto y GitHub Pages según §10.3 |
+| Subruta, MIME o caché inadecuados en el alojamiento | Media | Alto | Validar el artefacto localmente y, con autorización expresa, en el alojamiento previsto según §10.3 |
 | Manifiesto desactualizado | Media | Medio | `inventario_datos.py --comprobar` en cada PR de datos |
 
 ---
@@ -246,17 +248,17 @@ Recalcular la escala con el encuadre, márgenes, orientación y tamaño reales d
 
 ### 10.2 Para cerrar T3a y T3b
 
-**T3a, separación pura.** Conservar el orden síncrono y preparar las capas SVG antes de `originals`. Extraer los literales autorizados mediante un adaptador E1, comprobar E2 con las 20 huellas vigentes y repetir T1 bajo la subruta de Pages. Mantener créditos, autoría, firma y cita. Registrar SHA-256 y procedencia por archivo. Probar Chromium, Firefox y WebKit, con tamaños representativos de móvil y escritorio.
+**T3a, separación pura.** Conservar el orden síncrono y preparar las capas SVG antes de `originals`. Extraer los literales autorizados mediante un adaptador E1, comprobar E2 con las 20 huellas vigentes y repetir T1 bajo la subruta `/educational-map-studio/` y desde la raíz del servidor, según §10.3. Mantener créditos, autoría, firma y cita. Registrar SHA-256 y procedencia por archivo. Probar Chromium, Firefox y WebKit, con tamaños representativos de móvil y escritorio.
 
-**T3b, carga regional.** Abrir un PR separado. El arranque mundial pide código y paquetes mundiales. Verificar en el registro de red que Colombia viaja al necesitarse y que volver a la región reutiliza paquetes válidos. Probar en red lenta e intermitente según §7, incluidas exportaciones completas y las 20 huellas SVG vigentes. Medir al menos cinco muestras frías y cinco calientes en condiciones reproducibles de red rápida, móvil limitada e intermitente. Registrar perfiles de red y CPU, navegador, solicitudes, bytes transferidos, tiempo hasta primera interacción, latencia de cambio regional y memoria. Los presupuestos de velocidad y transferencia son objetivos sujetos a resultados y a preservar la precisión.
+**T3b, carga por capas y regiones.** Abrir un PR separado, después de cerrar T3a. La carga bajo demanda por capas y regiones es el objetivo aprobado; el formato de paquetes, el orden de las capas, los umbrales y cualquier piloto son decisiones pendientes. El arranque mundial pide código y paquetes mundiales. Verificar en el registro de red que Colombia viaja al necesitarse y que volver a la región reutiliza paquetes válidos. Probar en red lenta e intermitente según §7, incluidas exportaciones completas y las 20 huellas SVG vigentes. Medir al menos cinco muestras frías y cinco calientes en condiciones reproducibles de red rápida, móvil limitada e intermitente. Registrar perfiles de red y CPU, navegador, solicitudes, bytes transferidos, tiempo hasta primera interacción, latencia de cambio regional y memoria. Los presupuestos de velocidad y transferencia son objetivos sujetos a resultados y a preservar la precisión.
 
 Cada paso puede revertirse por separado. La herramienta de reconstrucción regenera el monolito vigente a partir de su extracción verificada.
 
-### 10.3 Validación futura en GitHub Pages
+### 10.3 Validación futura del alojamiento
 
-Antes de publicar, reproducir localmente la subruta `/educational-map-studio/` con el artefacto que se desplegaría. Tras la autorización expresa, confirmar los mismos recorridos en la URL HTTPS de Pages. Verificar rutas relativas y recarga directa, estado HTTP, tipos MIME, SRI, compresión real por recurso, caché fría y caliente, y ausencia de dependencias a la raíz del dominio. Comprobar que se sirven solo los recursos autorizados, incluidos avisos y acceso al código fuente correspondiente. Excluir pruebas, herramientas y documentación interna del artefacto.
+Antes de publicar, reproducir localmente, por HTTP, la subruta `/educational-map-studio/` y la raíz con el artefacto que se desplegaría. Tras la autorización expresa de Nicolás, confirmar los mismos recorridos en la URL HTTPS del alojamiento autorizado. Verificar rutas relativas y recarga directa, estado HTTP, tipos MIME, SRI, compresión real por recurso, caché fría y caliente, y ausencia de dependencias a la raíz del dominio. Comprobar que se sirven solo los recursos autorizados, incluidos avisos y acceso al código fuente correspondiente. Excluir pruebas, herramientas y documentación interna del artefacto.
 
-GitHub Pages y sus métricas quedan como requisito futuro. `file://` es una comprobación opcional de compatibilidad local. Una PWA o versión offline independiente queda fuera del alcance actual.
+El alojamiento previsto es Cloudflare Workers Static Assets ([#28](https://github.com/bugene99/educational-map-studio/issues/28)). Está **sin desplegar** y no se autorizan despliegues, vistas previas públicas, conexión automática ni costos. GitHub Pages queda como entorno previo y de compatibilidad, y GitHub sigue siendo el repositorio y el centro de trabajo. Las métricas del alojamiento quedan como requisito futuro. `file://` es una comprobación opcional de compatibilidad local. Una PWA o versión offline independiente queda fuera del alcance actual.
 
 ### 10.4 Fuera de T3
 
@@ -266,7 +268,7 @@ L3–L5, la recodificación, los niveles de detalle, la topología completa de p
 
 ## 11. Límites de la evidencia
 
-- Los tamaños de §6 son de laboratorio. Falta medir el decodificador, el análisis del navegador, la memoria y las respuestas reales de Pages.
+- Los tamaños de §6 son de laboratorio. Falta medir el decodificador, el análisis del navegador, la memoria y las respuestas reales del alojamiento.
 - El LOD de laboratorio usa Douglas-Peucker por anillo y el validador lo rechaza. Estos tamaños ilustran el ahorro posible.
 - El validador T2 acota la distancia por entidad. La cobertura compartida y la salida visual son comprobaciones separadas.
 - La receta T1 del HTML vigente se documenta en [tools/README.md](../../tools/README.md). Las comprobaciones multi-navegador y en dispositivos reales de la arquitectura se harán en T3.
