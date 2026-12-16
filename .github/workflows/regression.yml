@@ -1,0 +1,85 @@
+name: Regresión EMS
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  functional:
+    name: Regresión funcional (Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      TMPDIR: ${{ runner.temp }}
+
+    steps:
+      - name: Obtener el commit de prueba
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar el entorno del arnés
+        run: |
+          venv="$RUNNER_TEMP/ems-test"
+          python -m venv "$venv"
+          source "$venv/bin/activate"
+          {
+            echo "### Entorno de regresión"
+            printf '\n- Commit probado: %s\n' "$(git rev-parse HEAD)"
+            printf -- '- %s\n' "$(python --version)"
+            printf -- '- npm %s\n' "$(npm --version)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+          python -m pip install -r tests/requirements.txt
+          npm install --prefix "$venv" --no-audit --no-fund --save-exact axe-core@4.10.3
+          python -m playwright install --with-deps chromium
+
+          echo "$venv/bin" >> "$GITHUB_PATH"
+          echo "EMS_AXE_PATH=$venv/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+
+      - name: Ejecutar la suite funcional
+        id: pytest
+        run: |
+          python -m pytest tests -m 'not performance' -v --tb=short --show-capture=no \
+            | tee "$RUNNER_TEMP/ems-pytest.log"
+
+      - name: Resumir la ejecución
+        if: ${{ always() }}
+        env:
+          PYTEST_OUTCOME: ${{ steps.pytest.outcome }}
+        run: |
+          log="$RUNNER_TEMP/ems-pytest.log"
+          {
+            printf '\n### Suite funcional\n\n'
+            printf -- '- Estado del paso pytest: %s\n' "$PYTEST_OUTCOME"
+            if [[ -f "$log" ]]; then
+              awk '
+                /^ems: python=|^ems: navegador=/ { print "- " substr($0, 6) }
+                /^tests\/test_cartography\.py::test_serialized_svg_reference\[/ && / PASSED / { svg++ }
+                /^=+ .* in [0-9.]+s( \([^)]*\))? =+$/ { summary = $0 }
+                END {
+                  printf "- Huellas SVG aprobadas: %d\n", svg
+                  if (summary != "") {
+                    sub(/^=+ /, "", summary)
+                    sub(/ =+$/, "", summary)
+                    print "- " summary
+                  } else {
+                    print "- pytest no emitió el resumen final."
+                  }
+                }
+              ' "$log"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
