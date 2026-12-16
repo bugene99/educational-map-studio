@@ -1,0 +1,1018 @@
+{
+  "esquema": "ems-manifiesto-datos/0.1",
+  "titulo": "Manifiesto de fuentes y bloques cartográficos de Educational Map Studio",
+  "estado": "Borrador T2 para revisión. Inventario técnico; no certifica derechos de uso ni autoriza redistribución.",
+  "fecha": "2026-12-12",
+  "convenciones": {
+    "pendiente": "Dato no verificado con evidencia en esta tarea. Nunca se completa por suposición.",
+    "evidencia": "C = comprobado con un script o prueba ejecutados; L = leído en el código o en la interfaz; D = documentado por una auditoría previa del repositorio; H = hipótesis por comprobar.",
+    "medidas": "Campos generados por tools/inventario_datos.py --actualizar a partir de index.html. tools/inventario_datos.py --comprobar falla si no coinciden.",
+    "ubicacion.linea": "Línea de index.html donde empieza el valor. Las herramientas localizan cada bloque por su ancla, no por la línea.",
+    "estado_uso": "visible = se dibuja en algún estado probado; solo_metadatos = solo se usan nombres u otros atributos; sin_referencias = el código no lo menciona; derivable = puede recalcularse sin pérdida desde otro bloque."
+  },
+  "origen": {
+    "archivo": "index.html",
+    "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
+    "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
+    "medidas": {
+      "sha256": "c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835",
+      "bytes": 25211289,
+      "gzip6": 8703754,
+      "lineas": 569,
+      "datos_bytes": 25084347,
+      "resto_bytes": 126942,
+      "resto_gzip6": 39642
+    }
+  },
+  "sistemas_de_referencia": [
+    {
+      "id": "wgs84-grados",
+      "descripcion": "Longitud y latitud en grados decimales, orden x = longitud, y = latitud. Datum asumido WGS 84 (EPSG:4326) por la interfaz (\"GeoJSON en WGS 84\").",
+      "evidencia": "L",
+      "pendiente": "El datum de cada fuente conservada no se ha registrado; la diferencia con WGS 84 se presume submétrica."
+    },
+    {
+      "id": "ems-robinson-svg",
+      "descripcion": "Robinson con meridiano central 10° E, calculado con la tabla projTable (paso de 0,05° de latitud, 1801 filas) e interpolación lineal. Coordenadas del viewBox 0–2000 × 0–1000: x = 1000 + X(lat)·Δlon, y = 500 − Y(lat).",
+      "funcion": "project(lon, lat) en index.html; inversa numérica inverseAt()",
+      "unidad_aproximada": "1 unidad ≈ 20 km en el ecuador",
+      "validacion": "tests/test_cartography.py::test_robinson_matches_proj_including_wrap_and_poles (PROJ como referencia)",
+      "evidencia": "C"
+    },
+    {
+      "id": "ems-epsg9377-svg",
+      "descripcion": "MAGNA-SIRGAS / Origen Nacional (EPSG:9377): Transversa de Mercator, origen 4° N 73° O, k = 0,9992, elipsoide GRS80. La aplicación sustituye los falsos este/norte por una transformación afín: x = 550 + E·0,00005, y = 480 − (N − M(4°))·0,00005, con E y N en metros.",
+      "funcion": "projectCol(lon, lat) en index.html",
+      "unidad_aproximada": "1 unidad = 20 km",
+      "validacion": "tests/test_cartography.py::test_colombia_matches_epsg_9377",
+      "evidencia": "C"
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "natural-earth-10m-cultural",
+      "nombre": "Natural Earth 1:10m Cultural Vectors — Admin 0 Countries",
+      "titular": "Natural Earth (Nathaniel Vaughn Kelso, Tom Patterson y colaboradores)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "capas": [
+        "ne_10m_admin_0_countries (comprobado por códigos y NAME_ES)",
+        "límites terrestres: capa exacta pendiente"
+      ],
+      "version": "pendiente",
+      "notas_version": "Los 258 códigos ADM0_A3 y nombres NAME_ES coinciden con la rama master del repositorio nvkelso/natural-earth-vector (VERSION 5.2.0-pre, consultada el 11-12-2026). No se ha determinado la edición ni el archivo exactos usados para v2.0.",
+      "fecha_extracto": "pendiente",
+      "licencia": "Dominio público según los términos del proyecto",
+      "estado_licencia": "autorizada como fuente; trazabilidad del extracto pendiente",
+      "atribucion": "No obligatoria; recomendada: «Made with Natural Earth»",
+      "transformaciones": [
+        "Simplificación declarada en la interfaz: tolerancia 0,003° antes de proyectar (algoritmo y herramienta pendientes)",
+        "Proyección ems-robinson-svg",
+        "Redondeo a 4 decimales (countries) o hasta 2 decimales (capas SVG)"
+      ],
+      "evidencia": [
+        "docs/audits/REVISION_CLAUDE_TERRITORIAL.md (T-04, §5)",
+        "docs/audits/evidence/claude-territorial/resultados/natural_earth_cotejo.json",
+        "docs/audits/AUDITORIA_LICENCIAS_2026.md"
+      ],
+      "pendientes": [
+        "Edición, fecha y SHA-256 del archivo de origen",
+        "Capa exacta de las fronteras (borderLayer)",
+        "Procedimiento y parámetros de simplificación",
+        "Criterio territorial de facto (H-01): decisión pendiente de Nicolás"
+      ]
+    },
+    {
+      "id": "natural-earth-10m-fisico",
+      "nombre": "Natural Earth 1:10m Physical Vectors — tierra, costa, lagos y ejes fluviales",
+      "titular": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "capas": [
+        "pendiente: probablemente ne_10m_land, ne_10m_coastline, ne_10m_lakes y ne_10m_rivers_lake_centerlines (H)"
+      ],
+      "version": "pendiente",
+      "notas_version": "La investigación hidrográfica midió ne_10m_rivers_lake_centerlines del paquete v5.1.2 (capa 5.0.0) como alternativa, sin establecer que v2.0 use ese archivo.",
+      "fecha_extracto": "pendiente",
+      "licencia": "Dominio público según los términos del proyecto",
+      "estado_licencia": "autorizada como fuente; capas, edición y trazabilidad pendientes",
+      "atribucion": "No obligatoria; recomendada",
+      "transformaciones": [
+        "Simplificación declarada: tolerancia 0,003° antes de proyectar",
+        "Proyección ems-robinson-svg y redondeo hasta 2 decimales (capas SVG)",
+        "Reproyección a ems-epsg9377-svg y recorte a la ventana 86° O–61° O, 9° S–18° N (localContext; procedimiento pendiente)",
+        "riverLines: ejes sin simplificar en grados (hasta 7 decimales) para 9 ríos"
+      ],
+      "evidencia": [
+        "index.html, panel «Información cartográfica» (L)",
+        "docs/architecture/evidencias/relaciones_bloques.json: riverLines proyectado coincide con svg.riverLayer a ≤ 0,022 unidades (C)",
+        "docs/audits/ALTERNATIVAS_HIDROGRAFICAS.md"
+      ],
+      "pendientes": [
+        "Capas, edición y SHA-256 de origen",
+        "Procedimiento de recorte y reproyección de localContext"
+      ]
+    },
+    {
+      "id": "dane-mgn2025-via-ytolosa",
+      "nombre": "Departamentos de Colombia — DANE, Marco Geoestadístico Nacional 2025, vía ytolosa/mapas-colombia",
+      "titular": "Departamento Administrativo Nacional de Estadística (DANE); transformación: Yachay Julián Tolosa Bello (ytolosa/mapas-colombia)",
+      "url": "https://geoportal.dane.gov.co/ · https://github.com/ytolosa/mapas-colombia",
+      "version": "MGN 2025 (declarado en la interfaz); archivo, commit y variante pendientes",
+      "fecha_extracto": "pendiente",
+      "licencia": "Datos derivados de ytolosa: CC BY 4.0 (LICENSE-DATA.md); DANE: Creative Commons con referencia a CC BY 4.0 según el Geoportal; código de ytolosa: MIT (no cubre los datos)",
+      "estado_licencia": "condicionada: confirmar términos del producto descargado, commit y aviso de cambios",
+      "atribucion": "pendiente de texto aprobado; mínimo: «Departamento Administrativo Nacional de Estadística - DANE: www.dane.gov.co», ytolosa/mapas-colombia, CC BY 4.0 e indicación de cambios",
+      "transformaciones": [
+        "Atributos divipola_dep, divipola_dep_n, dpto_nombre, area_km2 y label_point (origen de area_km2 y label_point pendiente)",
+        "Proyección en el navegador con projectCol (sin coordenadas proyectadas almacenadas)",
+        "Simplificación previa: pendiente"
+      ],
+      "evidencia": [
+        "index.html: deptFilename = «Marco Geoestadístico Nacional 2025 (GeoJSON aportado; repositorio ytolosa/mapas-colombia)» (L)",
+        "docs/audits/AUDITORIA_LICENCIAS_2026.md",
+        "tests/test_cartography.py::test_colombia_department_topology (C)"
+      ],
+      "pendientes": [
+        "Commit de ytolosa/mapas-colombia y variante (real o inset)",
+        "Procedencia de embeddedNational: misma fuente u otra (H: contorno del mismo producto)",
+        "Departamento 88 sin cayos septentrionales (REVISION_CLAUDE_TERRITORIAL T-02)",
+        "Malpelo y Gorgona fuera del contorno (XFAIL de T1)"
+      ]
+    },
+    {
+      "id": "osm-waterwaymap-bogota",
+      "nombre": "Río Bogotá — WaterwayMap, datos de OpenStreetMap",
+      "titular": "Colaboradores de OpenStreetMap; WaterwayMap (Amanda McCann y colaboradores)",
+      "url": "https://www.openstreetmap.org/copyright · https://waterwaymap.org/",
+      "version": "pendiente",
+      "fecha_extracto": "pendiente",
+      "licencia": "ODbL 1.0 (datos OSM)",
+      "estado_licencia": "condicionada: obligaciones de base de datos derivada y atribución",
+      "atribucion": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright (WaterwayMap recomendado)",
+      "transformaciones": [
+        "MultiLineString de 4 trazados en grados con hasta 6 decimales",
+        "Proyección en el navegador (bogotaRow)"
+      ],
+      "evidencia": [
+        "Comentario en index.html: «geometry supplied by user from WaterwayMap» (L)",
+        "docs/audits/AUDITORIA_LICENCIAS_2026.md"
+      ],
+      "pendientes": [
+        "Fecha e identificadores OSM del extracto",
+        "Valoración de extracto no sustancial (no presumir exención)"
+      ]
+    },
+    {
+      "id": "ems-propio",
+      "nombre": "Datos derivados y parámetros elaborados para Educational Map Studio",
+      "titular": "Nicolás Rocha (proyecto); la geometría subyacente conserva la licencia de su fuente",
+      "licencia": "Código propio AGPL-3.0-only. Los valores derivados de datos de terceros no se relicencian automáticamente.",
+      "estado_licencia": "pendiente de decisión: qué parte es obra propia (tabla de proyección, posiciones de rótulos, recuadros) y qué parte es derivada",
+      "evidencia": [
+        "DECISIONES.md",
+        "LICENSE"
+      ],
+      "pendientes": [
+        "Método de cálculo de projTable",
+        "Procedencia de las posiciones y rangos de labels (H: LABEL_X/LABEL_Y y LABELRANK de Natural Earth)"
+      ]
+    }
+  ],
+  "bloques": [
+    {
+      "id": "svg.landLayer",
+      "variable": "<g id=\"landLayer\"><path d>",
+      "descripcion": "Superficie terrestre mundial (un trazado con 6829 anillos cerrados).",
+      "formato": "Atributo d de SVG con comandos absolutos M, L y Z",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-fisico"
+      ],
+      "uso": [
+        "Capa «Superficie terrestre» en Robinson (update, applyRegionStyles)",
+        "Se guarda en originals y se restaura al volver de EPSG:9377 (switchProjection)",
+        "Se oculta en vista administrativa de Colombia (adminFill)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Semántico con js.countries: misma línea de costa con otra generalización y precisión; 37,1 % de vértices comunes a 0,01 unidades (docs/audits/evidence/claude-v2/resultados/datos_v2.json)"
+      ],
+      "redistribucion": "dominio público; trazabilidad pendiente",
+      "ubicacion": {
+        "linea": 57,
+        "ancla": "<g id=\"landLayer\"",
+        "tipo_literal": "svg-d"
+      },
+      "medidas": {
+        "bytes": 4119810,
+        "gzip6": 1302252,
+        "gzip9": 1306043,
+        "sha256": "ee31930c7785181ca5d1be16ed8d8278f5c5e3d0fc71727fa50908a57a20a444",
+        "huella_geometrica": "04807d5eef81dfac34d3634588e2d1455707ed1cbc63964e0aa7b5ea43f6e1b7",
+        "numeros": 585082,
+        "decimales": {
+          "0": 5880,
+          "1": 52658,
+          "2": 526544
+        },
+        "escritura": "minimo-hasta-2",
+        "escritura_coordenadas": "minimo-hasta-2",
+        "vertices": 292541,
+        "partes_cerradas": 6829,
+        "partes_abiertas": 0,
+        "extension": [
+          44.23,
+          26.07,
+          1959.72,
+          990.0
+        ]
+      }
+    },
+    {
+      "id": "svg.borderLayer",
+      "variable": "<g id=\"borderLayer\"><path d>",
+      "descripcion": "Fronteras terrestres internacionales (7934 tramos abiertos).",
+      "formato": "Atributo d de SVG",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-cultural"
+      ],
+      "uso": [
+        "Capa «Fronteras» (update)",
+        "Sustituida por localContext.borderLayer en EPSG:9377"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Semántico con los bordes compartidos de js.countries"
+      ],
+      "redistribucion": "dominio público; capa exacta pendiente",
+      "ubicacion": {
+        "linea": 57,
+        "ancla": "<g id=\"borderLayer\"",
+        "tipo_literal": "svg-d"
+      },
+      "medidas": {
+        "bytes": 723930,
+        "gzip6": 232437,
+        "gzip9": 232356,
+        "sha256": "bb9a677214ab47b4f27781271633ab4f8aa92f8310fb269288ac43b166ea701d",
+        "huella_geometrica": "e007ec0a7d6d6532a9d21b0341ee938351d1984d25d16940536a2369e1942f65",
+        "numeros": 100252,
+        "decimales": {
+          "0": 1050,
+          "1": 8937,
+          "2": 90265
+        },
+        "escritura": "minimo-hasta-2",
+        "escritura_coordenadas": "minimo-hasta-2",
+        "vertices": 50126,
+        "partes_cerradas": 0,
+        "partes_abiertas": 7934,
+        "extension": [
+          350.62,
+          86.3,
+          1702.68,
+          832.37
+        ]
+      }
+    },
+    {
+      "id": "svg.riverLayer",
+      "variable": "<g id=\"riverLayer\"><path d>",
+      "descripcion": "Ejes fluviales mundiales (2269 tramos abiertos).",
+      "formato": "Atributo d de SVG",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-fisico"
+      ],
+      "uso": [
+        "Capa «Ríos» en vistas no colombianas (update)",
+        "Oculta cuando regionalHydro() es verdadero (applyHydroStyles)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Contiene, simplificados, los 9 ríos de js.riverLines (≤ 0,022 unidades; relaciones_bloques.json)"
+      ],
+      "redistribucion": "dominio público; trazabilidad pendiente",
+      "ubicacion": {
+        "linea": 57,
+        "ancla": "<g id=\"riverLayer\"",
+        "tipo_literal": "svg-d"
+      },
+      "medidas": {
+        "bytes": 2269593,
+        "gzip6": 765096,
+        "gzip9": 765271,
+        "sha256": "d021c00214515d14c41be4b490efb01899d7ff8953ebbbbeb3f6714c4934146e",
+        "huella_geometrica": "11a1a3457e246df49263f081a09d5224565c6bb8625a2d7f0b7c1d5f199a22fa",
+        "numeros": 316902,
+        "decimales": {
+          "0": 3301,
+          "1": 28798,
+          "2": 284803
+        },
+        "escritura": "minimo-hasta-2",
+        "escritura_coordenadas": "minimo-hasta-2",
+        "vertices": 158451,
+        "partes_cerradas": 0,
+        "partes_abiertas": 2269,
+        "extension": [
+          262.32,
+          58.39,
+          1834.24,
+          815.25
+        ]
+      }
+    },
+    {
+      "id": "svg.lakeLayer",
+      "variable": "<g id=\"lakeLayer\"><path d>",
+      "descripcion": "Lagos (1592 anillos cerrados).",
+      "formato": "Atributo d de SVG",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-fisico"
+      ],
+      "uso": [
+        "Capa «Lagos» (update)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [],
+      "redistribucion": "dominio público; trazabilidad pendiente",
+      "ubicacion": {
+        "linea": 57,
+        "ancla": "<g id=\"lakeLayer\"",
+        "tipo_literal": "svg-d"
+      },
+      "medidas": {
+        "bytes": 1273852,
+        "gzip6": 397070,
+        "gzip9": 398449,
+        "sha256": "592119efc92f8c000428cf7936efa9c21425c0a41c2369a711d56d750695e198",
+        "huella_geometrica": "cc3b7637c1b5cb2505ba22276c1757889c6da28e2a3706dbd019e913b5aba439",
+        "numeros": 179528,
+        "decimales": {
+          "0": 1739,
+          "1": 16377,
+          "2": 161412
+        },
+        "escritura": "minimo-hasta-2",
+        "escritura_coordenadas": "minimo-hasta-2",
+        "vertices": 89764,
+        "partes_cerradas": 1592,
+        "partes_abiertas": 0,
+        "extension": [
+          254.28,
+          32.01,
+          1831.93,
+          806.55
+        ]
+      }
+    },
+    {
+      "id": "svg.coastLayer",
+      "variable": "<g id=\"coastLayer\"><path d>",
+      "descripcion": "Líneas de costa (4148 tramos abiertos).",
+      "formato": "Atributo d de SVG",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-fisico"
+      ],
+      "uso": [
+        "Capa «Costas», activa por defecto (update)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Semántico con svg.landLayer (borde de la tierra) y js.countries"
+      ],
+      "redistribucion": "dominio público; trazabilidad pendiente",
+      "ubicacion": {
+        "linea": 57,
+        "ancla": "<g id=\"coastLayer\"",
+        "tipo_literal": "svg-d"
+      },
+      "medidas": {
+        "bytes": 3854209,
+        "gzip6": 1219756,
+        "gzip9": 1224324,
+        "sha256": "49594d2fb20883fb8f8fcdf809a650c7bd5bf708fc2a7b5db9bcee5da2b07f41",
+        "huella_geometrica": "9cc3812ffaf814f03e5e4d834590b12356215e2f9632f11ce7720d873d3fe628",
+        "numeros": 549448,
+        "decimales": {
+          "0": 5534,
+          "1": 49600,
+          "2": 494314
+        },
+        "escritura": "minimo-hasta-2",
+        "escritura_coordenadas": "minimo-hasta-2",
+        "vertices": 274724,
+        "partes_cerradas": 0,
+        "partes_abiertas": 4148,
+        "extension": [
+          44.23,
+          26.07,
+          1959.72,
+          978.95
+        ]
+      }
+    },
+    {
+      "id": "js.labels",
+      "variable": "const labels",
+      "descripcion": "258 rótulos mundiales [x, y, nombre, rango] en unidades Robinson.",
+      "formato": "Literal JSON (matriz)",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-cultural",
+        "ems-propio"
+      ],
+      "uso": [
+        "renderLabels (versión final, línea 475) en vistas Robinson",
+        "Las dos definiciones anteriores de renderLabels también lo leen, pero quedan reemplazadas"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Posiciones próximas a js.countries[].label (≤ 0,24 unidades); ese campo de countries no se usa"
+      ],
+      "redistribucion": "nombres NAME_ES de Natural Earth (T-03: requieren revisión editorial)",
+      "ubicacion": {
+        "linea": 59,
+        "ancla": "const map=$('map');const labels=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 9351,
+        "gzip6": 4247,
+        "gzip9": 4239,
+        "sha256": "b9ca330e8c8649a167c11ffac24ee787d4850371f0420c5d63edf0e68ff7e35b",
+        "huella_geometrica": "ce2d801671a1d9ce4d2827a1ffd6d8eb992033e1d0b98ee1601690ce01f8eb69",
+        "numeros": 774,
+        "decimales": {
+          "0": 258,
+          "1": 44,
+          "2": 472
+        },
+        "escritura": "mixto",
+        "escritura_coordenadas": null,
+        "vertices": 0,
+        "partes_cerradas": 0,
+        "partes_abiertas": 0,
+        "extension": null
+      }
+    },
+    {
+      "id": "js.countries",
+      "variable": "const countries",
+      "descripcion": "258 entidades Admin 0 con id, code (ADM0_A3), name (NAME_ES), continent, bounds, path y label.",
+      "formato": "Literal JSON; path con comandos M, L y Z",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "natural-earth-10m-cultural"
+      ],
+      "uso": [
+        "Continentes y selector de países (continents, countryItems)",
+        "Recorte, aislamiento, contorno y encuadre (applyRegionStyles, fitRegion)",
+        "Panel Israel/Palestina y superposición territorial",
+        "Puntos territoriales de T1"
+      ],
+      "estado_uso": "visible",
+      "atributos_sin_uso": [
+        "label (el código solo usa label de departamentos)"
+      ],
+      "duplicados": [
+        "Semántico con svg.landLayer, svg.coastLayer y svg.borderLayer"
+      ],
+      "redistribucion": "dominio público; criterio territorial pendiente (H-01)",
+      "ubicacion": {
+        "linea": 77,
+        "ancla": "const countries=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 9057402,
+        "gzip6": 3429484,
+        "gzip9": 3423642,
+        "sha256": "ecb7a584bc1e80e3dfa8dfe4344045f2064aa592d5e0b68b4564d9fe07aa8b06",
+        "huella_geometrica": "f10cccf02a4ffecda7f8adab7bd7695915cccac5b420d40746008f0fa76f3436",
+        "numeros": 982592,
+        "decimales": {
+          "0": 258,
+          "1": 5,
+          "2": 11,
+          "3": 167,
+          "4": 982151
+        },
+        "escritura": "mixto",
+        "escritura_coordenadas": "fijo-4",
+        "vertices": 490393,
+        "partes_cerradas": 4302,
+        "partes_abiertas": 0,
+        "extension": [
+          44.2319,
+          26.0661,
+          1959.7162,
+          990.0
+        ],
+        "entidades": 258
+      }
+    },
+    {
+      "id": "js.projTable",
+      "variable": "projTable (misma declaración que countries)",
+      "descripcion": "Tabla de Robinson: 1801 pares [X, Y] por cada 0,05° de latitud.",
+      "formato": "Literal JSON (matriz)",
+      "crs": "ems-robinson-svg",
+      "fuentes": [
+        "ems-propio"
+      ],
+      "uso": [
+        "project() en Robinson: continentes, importaciones, río Bogotá y riverLines en Robinson, departamentos al cargar",
+        "inverseAt(): escala gráfica y rosa de los vientos"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [],
+      "redistribucion": "método de cálculo pendiente",
+      "ubicacion": {
+        "linea": 77,
+        "ancla": ",projTable=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 49625,
+        "gzip6": 21660,
+        "gzip9": 21659,
+        "sha256": "f4d178a6df5317a18777b6808003ecc82bedfa72baa4e30e06422b4bf65af211",
+        "huella_geometrica": "83f7591061e2426da388cf1192ed6a9977bca2d0bc918e28181231bee84bee7b",
+        "numeros": 3602,
+        "decimales": {
+          "1": 2,
+          "4": 1,
+          "5": 4,
+          "6": 11,
+          "7": 171,
+          "8": 1636,
+          "9": 171,
+          "10": 1606
+        },
+        "escritura": "mixto",
+        "escritura_coordenadas": null,
+        "vertices": 0,
+        "partes_cerradas": 0,
+        "partes_abiertas": 0,
+        "extension": null
+      }
+    },
+    {
+      "id": "js.embeddedDepartments",
+      "variable": "const embeddedDepartments",
+      "descripcion": "FeatureCollection de 33 departamentos (32 y Bogotá D.C.).",
+      "formato": "Literal JSON GeoJSON (Polygon y MultiPolygon)",
+      "crs": "wgs84-grados",
+      "fuentes": [
+        "dane-mgn2025-via-ytolosa"
+      ],
+      "uso": [
+        "initializeDepartments: capa deptLayer, selector de departamentos, rótulos (label_point)",
+        "deptSource y switchProjection"
+      ],
+      "estado_uso": "visible",
+      "atributos_sin_uso": [
+        "divipola_dep_n",
+        "area_km2"
+      ],
+      "duplicados": [
+        "La unión de los 33 coincide con js.embeddedNational (T1, test_colombia_department_topology)"
+      ],
+      "redistribucion": "condicionada (CC BY 4.0 por confirmar)",
+      "ubicacion": {
+        "linea": 103,
+        "ancla": "const embeddedDepartments=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 1652410,
+        "gzip6": 489831,
+        "gzip9": 488701,
+        "sha256": "da9b42ee64de8e6fc25bd0ea42bffd871fd48021255d563130549927d04d7207",
+        "huella_geometrica": "9f89b30fad924fcde23911951a995c7bdfee6dbc770ff303da26ff580bc9564a",
+        "numeros": 183756,
+        "decimales": {
+          "0": 112,
+          "1": 155,
+          "2": 1633,
+          "3": 16545,
+          "4": 165258,
+          "5": 13,
+          "6": 3,
+          "7": 1,
+          "9": 1,
+          "10": 1,
+          "13": 2,
+          "14": 24,
+          "15": 3,
+          "16": 4,
+          "17": 1
+        },
+        "escritura": "minimo-hasta-17",
+        "escritura_coordenadas": "minimo-hasta-4",
+        "vertices": 91779,
+        "partes_cerradas": 59,
+        "partes_abiertas": 0,
+        "extension": [
+          -81.7356,
+          -4.2294,
+          -66.8472,
+          13.3945
+        ],
+        "entidades": 33
+      }
+    },
+    {
+      "id": "js.embeddedNational",
+      "variable": "const embeddedNational",
+      "descripcion": "Contorno nacional de Colombia (MultiPolygon de 28 anillos).",
+      "formato": "Literal JSON GeoJSON",
+      "crs": "wgs84-grados",
+      "fuentes": [
+        "dane-mgn2025-via-ytolosa"
+      ],
+      "uso": [
+        "initializeDepartments: nationalRegion (recorte, contorno, relleno y encuadre de Colombia)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Derivable como unión de js.embeddedDepartments; mantener mientras no se pruebe que la unión calculada da el mismo SVG"
+      ],
+      "redistribucion": "condicionada; procedencia exacta pendiente",
+      "ubicacion": {
+        "linea": 104,
+        "ancla": "const embeddedNational=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 348152,
+        "gzip6": 101598,
+        "gzip9": 101537,
+        "sha256": "97b7d36c97bd1e5b41ee6fe72046cbf823c34ca79da379f829c37eabf4d31e14",
+        "huella_geometrica": "d2a39d9ac60d031ec9696caf3d7f696d2e96efc320d3902a94f04869529d8f31",
+        "numeros": 38408,
+        "decimales": {
+          "1": 34,
+          "2": 330,
+          "3": 3469,
+          "4": 34575
+        },
+        "escritura": "mixto",
+        "escritura_coordenadas": "mixto",
+        "vertices": 19204,
+        "partes_cerradas": 28,
+        "partes_abiertas": 0,
+        "extension": [
+          -81.7356,
+          -4.2294,
+          -66.8472,
+          13.3945
+        ]
+      }
+    },
+    {
+      "id": "js.localContext",
+      "variable": "const localContext",
+      "descripcion": "Versiones en EPSG:9377 de las cinco capas mundiales recortadas a 86° O–61° O, 9° S–18° N.",
+      "formato": "Literal JSON: objeto capa → lista de trazados (5 decimales fijos)",
+      "crs": "ems-epsg9377-svg",
+      "fuentes": [
+        "natural-earth-10m-fisico",
+        "natural-earth-10m-cultural"
+      ],
+      "uso": [
+        "switchProjection: sustituye el contenido de landLayer, coastLayer, borderLayer, riverLayer y lakeLayer en las vistas de Colombia"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Semántico con las capas svg.* (misma fuente, otra proyección y recorte)"
+      ],
+      "redistribucion": "dominio público; procedimiento de reproyección pendiente",
+      "ubicacion": {
+        "linea": 124,
+        "ancla": "const localContext=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 687958,
+        "gzip6": 279950,
+        "gzip9": 280038,
+        "sha256": "42c827a91a6ae1c6fa7393cda977b7578e73d28b6c51daaa10652032a3dc8fa0",
+        "huella_geometrica": "0e6e7ac759721c7690a0eee6cf30b775a52870a65b6526f02b68a41e9469dc94",
+        "numeros": 68700,
+        "decimales": {
+          "5": 68700
+        },
+        "escritura": "fijo-5",
+        "escritura_coordenadas": "fijo-5",
+        "vertices": 34350,
+        "partes_cerradas": 295,
+        "partes_abiertas": 616,
+        "extension": [
+          478.53324,
+          401.54234,
+          617.19754,
+          552.91988
+        ],
+        "entidades": 5
+      }
+    },
+    {
+      "id": "js.bogotaGeometry",
+      "variable": "const bogotaGeometry",
+      "descripcion": "Río Bogotá: MultiLineString de 4 trazados.",
+      "formato": "Literal JSON GeoJSON (sin envoltura Feature)",
+      "crs": "wgs84-grados",
+      "fuentes": [
+        "osm-waterwaymap-bogota"
+      ],
+      "uso": [
+        "bogotaRow: se añade proyectado a los catálogos de ríos (makeRiverCatalog)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [],
+      "redistribucion": "condicionada (ODbL)",
+      "ubicacion": {
+        "linea": 130,
+        "ancla": "const bogotaGeometry=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 125610,
+        "gzip6": 38518,
+        "gzip9": 38472,
+        "sha256": "40eea7c23922e103c125ec5ac97bc0a424eae66f03b92934e9d0eb8261b92248",
+        "huella_geometrica": "2b2178acef51a30673c4b6f9afc89ae65dc4bc4a9ebe224ec3020ae343ca3801",
+        "numeros": 11534,
+        "decimales": {
+          "3": 11,
+          "4": 101,
+          "5": 1079,
+          "6": 10343
+        },
+        "escritura": "minimo-hasta-6",
+        "escritura_coordenadas": "minimo-hasta-6",
+        "vertices": 5767,
+        "partes_cerradas": 0,
+        "partes_abiertas": 4,
+        "extension": [
+          -74.797712,
+          4.287671,
+          -73.528973,
+          5.23693
+        ]
+      }
+    },
+    {
+      "id": "js.COLOMBIA_CONTEXT_PATH",
+      "variable": "const COLOMBIA_CONTEXT_PATH",
+      "descripcion": "Relleno y borde de los países vecinos en EPSG:9377 (258 anillos).",
+      "formato": "Plantilla JS con un atributo d (5 decimales fijos)",
+      "crs": "ems-epsg9377-svg",
+      "fuentes": [
+        "natural-earth-10m-cultural"
+      ],
+      "uso": [
+        "colombiaContextFill y colombiaContextStroke, visibles en la vista nacional con «Mostrar países vecinos» (updateRegionalContext)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Semántico con js.countries y localContext.landLayer"
+      ],
+      "observaciones": [
+        "111 de los 258 anillos y el 50,2 % de los vértices quedan fuera de una ventana amplia alrededor de Colombia (x 440–660, y 380–580): candidatos a recorte en T6"
+      ],
+      "redistribucion": "dominio público; procedimiento pendiente",
+      "ubicacion": {
+        "linea": 223,
+        "ancla": "const COLOMBIA_CONTEXT_PATH=`",
+        "tipo_literal": "template"
+      },
+      "medidas": {
+        "bytes": 806746,
+        "gzip6": 330143,
+        "gzip9": 330179,
+        "sha256": "920d1cb7500ae516bb5880a090f9c932b0b6e39e58fd2eef170885e71a49a5f7",
+        "huella_geometrica": "19b6d53456b000d323718f84e6bd1be03fb07cfbfc5910c456fb2abbe33db0f3",
+        "numeros": 81040,
+        "decimales": {
+          "5": 81040
+        },
+        "escritura": "fijo-5",
+        "escritura_coordenadas": "fijo-5",
+        "vertices": 40520,
+        "partes_cerradas": 258,
+        "partes_abiertas": 0,
+        "extension": [
+          312.1417,
+          29.39461,
+          1971.04345,
+          2161.94865
+        ]
+      }
+    },
+    {
+      "id": "js.SAN_ANDRES_PATH",
+      "variable": "const SAN_ANDRES_PATH (y SAN_ANDRES_BOUNDS)",
+      "descripcion": "San Andrés, Providencia y Santa Catalina en EPSG:9377 (3 anillos).",
+      "formato": "Plantilla JS con un atributo d",
+      "crs": "ems-epsg9377-svg",
+      "fuentes": [
+        "dane-mgn2025-via-ytolosa"
+      ],
+      "uso": [],
+      "estado_uso": "sin_referencias",
+      "duplicados": [
+        "Mismos 156 vértices que js.islandCards con diferencia ≤ 1,3·10⁻⁵ unidades (redondeo a 5 frente a 6 decimales)"
+      ],
+      "redistribucion": "condicionada",
+      "ubicacion": {
+        "linea": 224,
+        "ancla": "const SAN_ANDRES_PATH=`",
+        "tipo_literal": "template"
+      },
+      "medidas": {
+        "bytes": 3123,
+        "gzip6": 1085,
+        "gzip9": 1084,
+        "sha256": "ce29b2b9f73e6cb1d711fa6174378f5b723ea873825e647b6d2d51394aa57181",
+        "huella_geometrica": "0d1d28555e427e1f0a7976186dcc8e9a4f8125cfd0017234eb62371d4c698217",
+        "numeros": 312,
+        "decimales": {
+          "5": 312
+        },
+        "escritura": "fijo-5",
+        "escritura_coordenadas": "fijo-5",
+        "vertices": 156,
+        "partes_cerradas": 3,
+        "partes_abiertas": 0,
+        "extension": [
+          502.39097,
+          427.31601,
+          504.67051,
+          432.35283
+        ]
+      }
+    },
+    {
+      "id": "js.islandCards",
+      "variable": "const islandCards",
+      "descripcion": "Recuadros insulares: Providencia y Santa Catalina, y San Andrés, con trazado, extensión, ancla y caja.",
+      "formato": "Literal JSON; path con 6 decimales fijos",
+      "crs": "ems-epsg9377-svg",
+      "fuentes": [
+        "dane-mgn2025-via-ytolosa",
+        "ems-propio"
+      ],
+      "uso": [
+        "updateSanAndresInset: recuadros «Ampliación · escala propia» en la vista nacional"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Ver js.SAN_ANDRES_PATH"
+      ],
+      "redistribucion": "condicionada",
+      "ubicacion": {
+        "linea": 273,
+        "ancla": "const islandCards=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 3831,
+        "gzip6": 1512,
+        "gzip9": 1512,
+        "sha256": "b4e3bb873d0272c6517b9675e2056628fe624ca8a17675b844017531fe229c01",
+        "huella_geometrica": "3318f1f860529391cc28cf76c16f533203f2be45af5efdc6445b4aea25b13e3f",
+        "numeros": 332,
+        "decimales": {
+          "0": 8,
+          "6": 312,
+          "13": 4,
+          "14": 8
+        },
+        "escritura": "mixto",
+        "escritura_coordenadas": "fijo-6",
+        "vertices": 156,
+        "partes_cerradas": 3,
+        "partes_abiertas": 0,
+        "extension": [
+          502.390967,
+          427.316006,
+          504.670512,
+          432.352828
+        ],
+        "entidades": 2
+      }
+    },
+    {
+      "id": "js.riverLines",
+      "variable": "const riverLines",
+      "descripcion": "Ejes de 9 ríos para la representación «Escolar» (15 líneas).",
+      "formato": "Literal JSON: nombre → lista de líneas [lon, lat]",
+      "crs": "wgs84-grados",
+      "fuentes": [
+        "natural-earth-10m-fisico"
+      ],
+      "uso": [
+        "makeRiverCatalog: proyecta en Robinson y en EPSG:9377 para el catálogo de ríos (Escolar; Detallada desactivada)"
+      ],
+      "estado_uso": "visible",
+      "duplicados": [
+        "Versión sin simplificar de 9 ríos de svg.riverLayer (≤ 0,022 unidades)"
+      ],
+      "redistribucion": "dominio público; capa y edición pendientes",
+      "ubicacion": {
+        "linea": 134,
+        "ancla": "const riverLines=",
+        "tipo_literal": "json"
+      },
+      "medidas": {
+        "bytes": 98745,
+        "gzip6": 36806,
+        "gzip9": 36805,
+        "sha256": "d48102fa2941d4c3b7da58fa8114fe8e72ab5a74a39ccd76ec615aec50d3ceec",
+        "huella_geometrica": "32c0aa4466445686e1b784e3784ee379f4f6c657766c3a3a25b07a3e79a9bc3e",
+        "numeros": 8166,
+        "decimales": {
+          "1": 1,
+          "2": 3,
+          "3": 7,
+          "4": 13,
+          "5": 50,
+          "6": 766,
+          "7": 7326
+        },
+        "escritura": "minimo-hasta-7",
+        "escritura_coordenadas": "minimo-hasta-7",
+        "vertices": 4083,
+        "partes_cerradas": 0,
+        "partes_abiertas": 15,
+        "extension": [
+          -77.13396,
+          -4.444854,
+          -52.711768,
+          11.131952
+        ],
+        "entidades": 9
+      }
+    }
+  ],
+  "parametros_cartograficos": [
+    {
+      "nombre": "frames",
+      "descripcion": "Rectángulos geográficos de los 8 encuadres continentales (grados)",
+      "uso": "geographicFrame → continents",
+      "evidencia": "L"
+    },
+    {
+      "nombre": "SAN_ANDRES_BOUNDS",
+      "descripcion": "Extensión de San Andrés en EPSG:9377",
+      "uso": "sin referencias",
+      "evidencia": "L"
+    },
+    {
+      "nombre": "islandCards[].box y fitRegion (477, 412)",
+      "descripcion": "Posición de los recuadros insulares y ampliación del encuadre nacional",
+      "uso": "updateSanAndresInset, fitRegion",
+      "evidencia": "L"
+    },
+    {
+      "nombre": "deptLabelOffsets, labelShortNames",
+      "descripcion": "Desplazamientos y nombres cortos de rótulos departamentales",
+      "uso": "segunda renderLabels (reemplazada por la versión final, que no los usa)",
+      "evidencia": "L"
+    },
+    {
+      "nombre": "[550, 480, 'Colombia']",
+      "descripcion": "Posición del rótulo nacional en EPSG:9377",
+      "uso": "renderLabels",
+      "evidencia": "L"
+    },
+    {
+      "nombre": "Validación de importación departamental",
+      "descripcion": "Longitud −83 a −65, latitud −6 a 15",
+      "uso": "deptGeometry",
+      "evidencia": "L"
+    }
+  ],
+  "pendientes_generales": [
+    "Ninguna fuente tiene versión, fecha de extracto y SHA-256 de origen registrados.",
+    "Los créditos exigidos no aparecen en PNG ni PDF (H-03).",
+    "La redistribución de dane-mgn2025-via-ytolosa y osm-waterwaymap-bogota está condicionada.",
+    "Los datos del CNMH retirados siguen en el historial de Git y en las referencias de PR; su retirada requiere actuación separada y autorizada (DECISIONES.md; procedimiento en el PR #22).",
+    "La atribución ODbL del río Bogotá no aparece en PNG ni PDF (pendiente registrado en DECISIONES.md)."
+  ],
+  "fuentes_retiradas": [
+    {
+      "id": "cnmh-rios",
+      "estado": "RETIRADA del código y de los datos vigentes (PR #22, decisión de Nicolás Rocha del 12-12-2026, issue #21)",
+      "motivo": "Sin permisos acreditados de redistribución.",
+      "alcance": "Originales, duplicados, simplificaciones y reproyecciones; los dos bloques con 47 trazados cada uno.",
+      "nota": "No se registran aquí enlaces, parámetros ni procedimientos de obtención. La retirada de copias históricas requiere actuación separada (DECISIONES.md)."
+    }
+  ]
+}

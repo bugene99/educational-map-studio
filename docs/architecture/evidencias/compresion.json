@@ -1,0 +1,703 @@
+{
+ "origen_sha256": "c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835",
+ "monolito": {
+  "bytes": 25211289,
+  "gzip6": 8703754,
+  "gzip9": 8706949,
+  "brotli11": 5024998
+ },
+ "codigo_sin_datos": {
+  "bytes": 126942,
+  "gzip6": 39642,
+  "gzip9": 39572,
+  "brotli11": 34292
+ },
+ "bloques": {
+  "svg.landLayer": {
+   "bytes": 4119810,
+   "gzip6": 1302252,
+   "gzip9": 1306043,
+   "brotli11": 800033,
+   "sin_perdida": {
+    "decimales_escala": 2,
+    "escritura": "minimo-hasta-2",
+    "coordenadas": 585082,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 1797798,
+    "recodificado_gzip6": 618434,
+    "recodificado_gzip9": 601668,
+    "recodificado_brotli11": 547871
+   }
+  },
+  "svg.borderLayer": {
+   "bytes": 723930,
+   "gzip6": 232437,
+   "gzip9": 232356,
+   "brotli11": 151943,
+   "sin_perdida": {
+    "decimales_escala": 2,
+    "escritura": "minimo-hasta-2",
+    "coordenadas": 100252,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 391272,
+    "recodificado_gzip6": 143365,
+    "recodificado_gzip9": 141652,
+    "recodificado_brotli11": 122822
+   }
+  },
+  "svg.riverLayer": {
+   "bytes": 2269593,
+   "gzip6": 765096,
+   "gzip9": 765271,
+   "brotli11": 438092,
+   "sin_perdida": {
+    "decimales_escala": 2,
+    "escritura": "minimo-hasta-2",
+    "coordenadas": 316902,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 984637,
+    "recodificado_gzip6": 338607,
+    "recodificado_gzip9": 329256,
+    "recodificado_brotli11": 302099
+   }
+  },
+  "svg.lakeLayer": {
+   "bytes": 1273852,
+   "gzip6": 397070,
+   "gzip9": 398449,
+   "brotli11": 241314,
+   "sin_perdida": {
+    "decimales_escala": 2,
+    "escritura": "minimo-hasta-2",
+    "coordenadas": 179528,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 545694,
+    "recodificado_gzip6": 185451,
+    "recodificado_gzip9": 180363,
+    "recodificado_brotli11": 167213
+   }
+  },
+  "svg.coastLayer": {
+   "bytes": 3854209,
+   "gzip6": 1219756,
+   "gzip9": 1224324,
+   "brotli11": 744706,
+   "sin_perdida": {
+    "decimales_escala": 2,
+    "escritura": "minimo-hasta-2",
+    "coordenadas": 549448,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 1672310,
+    "recodificado_gzip6": 575388,
+    "recodificado_gzip9": 560054,
+    "recodificado_brotli11": 513788
+   }
+  },
+  "js.labels": {
+   "bytes": 9351,
+   "gzip6": 4247,
+   "gzip9": 4239,
+   "brotli11": 3475
+  },
+  "js.countries": {
+   "bytes": 9057402,
+   "gzip6": 3429484,
+   "gzip9": 3423642,
+   "brotli11": 1986213,
+   "sin_perdida": {
+    "decimales_escala": 4,
+    "escritura": "fijo-4",
+    "coordenadas": 980786,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 4744219,
+    "recodificado_gzip6": 2005703,
+    "recodificado_gzip9": 1995459,
+    "recodificado_brotli11": 1789469
+   }
+  },
+  "js.projTable": {
+   "bytes": 49625,
+   "gzip6": 21660,
+   "gzip9": 21659,
+   "brotli11": 15179
+  },
+  "js.embeddedDepartments": {
+   "bytes": 1652410,
+   "gzip6": 489831,
+   "gzip9": 488701,
+   "brotli11": 263476,
+   "sin_perdida": {
+    "decimales_escala": 4,
+    "escritura": "minimo-hasta-4",
+    "coordenadas": 183558,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 615006,
+    "recodificado_gzip6": 216026,
+    "recodificado_gzip9": 211733,
+    "recodificado_brotli11": 193037
+   }
+  },
+  "js.embeddedNational": {
+   "bytes": 348152,
+   "gzip6": 101598,
+   "gzip9": 101537,
+   "brotli11": 56884,
+   "sin_perdida": {
+    "decimales_escala": 4,
+    "escritura": "mixto",
+    "coordenadas": 38408,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 127203,
+    "recodificado_gzip6": 45554,
+    "recodificado_gzip9": 45010,
+    "recodificado_brotli11": 39548
+   }
+  },
+  "js.localContext": {
+   "bytes": 687958,
+   "gzip6": 279950,
+   "gzip9": 280038,
+   "brotli11": 137407,
+   "sin_perdida": {
+    "decimales_escala": 5,
+    "escritura": "fijo-5",
+    "coordenadas": 68700,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 397100,
+    "recodificado_gzip6": 177111,
+    "recodificado_gzip9": 176779,
+    "recodificado_brotli11": 137363
+   }
+  },
+  "js.bogotaGeometry": {
+   "bytes": 125610,
+   "gzip6": 38518,
+   "gzip9": 38472,
+   "brotli11": 22486,
+   "sin_perdida": {
+    "decimales_escala": 6,
+    "escritura": "minimo-hasta-6",
+    "coordenadas": 11534,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 52163,
+    "recodificado_gzip6": 20887,
+    "recodificado_gzip9": 20742,
+    "recodificado_brotli11": 18013
+   }
+  },
+  "js.COLOMBIA_CONTEXT_PATH": {
+   "bytes": 806746,
+   "gzip6": 330143,
+   "gzip9": 330179,
+   "brotli11": 192181,
+   "sin_perdida": {
+    "decimales_escala": 5,
+    "escritura": "fijo-5",
+    "coordenadas": 81040,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 464407,
+    "recodificado_gzip6": 206316,
+    "recodificado_gzip9": 205714,
+    "recodificado_brotli11": 183888
+   }
+  },
+  "js.SAN_ANDRES_PATH": {
+   "bytes": 3123,
+   "gzip6": 1085,
+   "gzip9": 1084,
+   "brotli11": 702,
+   "sin_perdida": {
+    "decimales_escala": 5,
+    "escritura": "fijo-5",
+    "coordenadas": 312,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 1587,
+    "recodificado_gzip6": 773,
+    "recodificado_gzip9": 773,
+    "recodificado_brotli11": 679
+   }
+  },
+  "js.islandCards": {
+   "bytes": 3831,
+   "gzip6": 1512,
+   "gzip9": 1512,
+   "brotli11": 1070,
+   "sin_perdida": {
+    "decimales_escala": 6,
+    "escritura": "fijo-6",
+    "coordenadas": 312,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 2331,
+    "recodificado_gzip6": 1233,
+    "recodificado_gzip9": 1233,
+    "recodificado_brotli11": 1045
+   }
+  },
+  "js.riverLines": {
+   "bytes": 98745,
+   "gzip6": 36806,
+   "gzip9": 36805,
+   "brotli11": 26495,
+   "sin_perdida": {
+    "decimales_escala": 7,
+    "escritura": "minimo-hasta-7",
+    "coordenadas": 8166,
+    "texto_distinto": 0,
+    "valor_distinto": 0,
+    "recodificado_bytes": 56085,
+    "recodificado_gzip6": 21918,
+    "recodificado_gzip9": 21908,
+    "recodificado_brotli11": 20476
+   }
+  }
+ },
+ "escenarios": {
+  "gzip6": {
+   "actual_monolito": 8703754,
+   "T3_separacion_sin_cambios": {
+    "inicial": 7411644,
+    "colombia_bajo_demanda": 1279443,
+    "nota": "SAN_ANDRES_PATH se conserva"
+   },
+   "A_sin_bloques_muertos": {
+    "inicial": 7411644,
+    "colombia_bajo_demanda": 1278358,
+    "nota": "Sin SAN_ANDRES_PATH"
+   },
+   "B_A_mas_recodificacion_sin_perdida": {
+    "inicial": 3932497,
+    "colombia_bajo_demanda": 689045,
+    "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
+   }
+  },
+  "brotli11": {
+   "actual_monolito": 5024998,
+   "T3_separacion_sin_cambios": {
+    "inicial": 4415247,
+    "colombia_bajo_demanda": 700701,
+    "nota": "SAN_ANDRES_PATH se conserva"
+   },
+   "A_sin_bloques_muertos": {
+    "inicial": 4415247,
+    "colombia_bajo_demanda": 699999,
+    "nota": "Sin SAN_ANDRES_PATH"
+   },
+   "B_A_mas_recodificacion_sin_perdida": {
+    "inicial": 3496208,
+    "colombia_bajo_demanda": 593370,
+    "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
+   }
+  }
+ },
+ "niveles_de_detalle": {
+  "mundo_carta": {
+   "epsilon_unidades": 0.771,
+   "decimales": 2,
+   "bloques": {
+    "js.countries": {
+     "vertices": 23467,
+     "vertices_originales": 490393,
+     "bytes": 376607,
+     "gzip6": 148553,
+     "gzip9": 148318,
+     "brotli11": 113136,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 46934,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 268907,
+      "recodificado_gzip6": 110245,
+      "recodificado_gzip9": 109499,
+      "recodificado_brotli11": 90303
+     }
+    },
+    "svg.landLayer": {
+     "vertices": 23859,
+     "vertices_originales": 292541,
+     "bytes": 344918,
+     "gzip6": 137031,
+     "gzip9": 136884,
+     "brotli11": 104581,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 47718,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 242848,
+      "recodificado_gzip6": 96502,
+      "recodificado_gzip9": 95977,
+      "recodificado_brotli11": 79583
+     }
+    },
+    "svg.coastLayer": {
+     "vertices": 20366,
+     "vertices_originales": 274724,
+     "bytes": 286630,
+     "gzip6": 106353,
+     "gzip9": 106284,
+     "brotli11": 81904,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 40732,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 191251,
+      "recodificado_gzip6": 76184,
+      "recodificado_gzip9": 75787,
+      "recodificado_brotli11": 63245
+     }
+    },
+    "svg.borderLayer": {
+     "vertices": 16591,
+     "vertices_originales": 50126,
+     "bytes": 239684,
+     "gzip6": 70502,
+     "gzip9": 70354,
+     "brotli11": 54441,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 33182,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 192953,
+      "recodificado_gzip6": 73809,
+      "recodificado_gzip9": 73620,
+      "recodificado_brotli11": 56515
+     }
+    },
+    "svg.riverLayer": {
+     "vertices": 9821,
+     "vertices_originales": 158451,
+     "bytes": 140328,
+     "gzip6": 57434,
+     "gzip9": 57375,
+     "brotli11": 46574,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 19642,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 101363,
+      "recodificado_gzip6": 42270,
+      "recodificado_gzip9": 42058,
+      "recodificado_brotli11": 37104
+     }
+    },
+    "svg.lakeLayer": {
+     "vertices": 5480,
+     "vertices_originales": 89764,
+     "bytes": 79253,
+     "gzip6": 32796,
+     "gzip9": 32735,
+     "brotli11": 26336,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 10960,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 57340,
+      "recodificado_gzip6": 23902,
+      "recodificado_gzip9": 23790,
+      "recodificado_brotli11": 20527
+     }
+    }
+   },
+   "validacion_countries": {
+    "tolerancia_mm": 0.1,
+    "mm_por_unidad": 0.12969999999999998,
+    "area_minima_mm2": 0.01,
+    "hausdorff_cota_inferior_mm": 0.3280315257023333,
+    "hausdorff_cota_superior_mm": 0.3280315257061081,
+    "entidades_cambiadas": 258,
+    "problemas": 94,
+    "problemas_por_tipo": {
+     "partes_significativas": 72,
+     "hausdorff_supera": 21,
+     "hausdorff_no_concluyente": 0,
+     "extension": 1
+    },
+    "ejemplos": [
+     "js.countries/AND: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)",
+     "js.countries/ARE: partes significativas (2, 0) → (1, 0) (islas, lagos o tramos)",
+     "js.countries/ARG: partes significativas (4, 0) → (2, 0) (islas, lagos o tramos)",
+     "js.countries/ARG: Hausdorff supera 0.1 mm (cota inferior 0.100181 mm)",
+     "js.countries/ATA: partes significativas (101, 0) → (51, 0) (islas, lagos o tramos)",
+     "js.countries/ATA: Hausdorff supera 0.1 mm (cota inferior 0.328032 mm)",
+     "js.countries/ATF: partes significativas (2, 0) → (1, 0) (islas, lagos o tramos)",
+     "js.countries/ATG: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)"
+    ]
+   },
+   "inicial_gzip6": 488461,
+   "inicial_brotli11": 400223
+  },
+  "mundo_60cm": {
+   "epsilon_unidades": 0.3333,
+   "decimales": 2,
+   "bloques": {
+    "js.countries": {
+     "vertices": 45161,
+     "vertices_originales": 490393,
+     "bytes": 683070,
+     "gzip6": 261212,
+     "gzip9": 260758,
+     "brotli11": 189832,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 90322,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 423568,
+      "recodificado_gzip6": 170948,
+      "recodificado_gzip9": 169269,
+      "recodificado_brotli11": 143702
+     }
+    },
+    "svg.landLayer": {
+     "vertices": 40104,
+     "vertices_originales": 292541,
+     "bytes": 572728,
+     "gzip6": 222144,
+     "gzip9": 221959,
+     "brotli11": 163396,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 80208,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 357601,
+      "recodificado_gzip6": 140930,
+      "recodificado_gzip9": 139863,
+      "recodificado_brotli11": 118242
+     }
+    },
+    "svg.coastLayer": {
+     "vertices": 37880,
+     "vertices_originales": 274724,
+     "bytes": 532490,
+     "gzip6": 197849,
+     "gzip9": 197769,
+     "brotli11": 145528,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 75760,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 317487,
+      "recodificado_gzip6": 126618,
+      "recodificado_gzip9": 125604,
+      "recodificado_brotli11": 108575
+     }
+    },
+    "svg.borderLayer": {
+     "vertices": 18149,
+     "vertices_originales": 50126,
+     "bytes": 262172,
+     "gzip6": 79735,
+     "gzip9": 79577,
+     "brotli11": 61356,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 36298,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 204334,
+      "recodificado_gzip6": 78622,
+      "recodificado_gzip9": 78388,
+      "recodificado_brotli11": 60919
+     }
+    },
+    "svg.riverLayer": {
+     "vertices": 18603,
+     "vertices_originales": 158451,
+     "bytes": 266082,
+     "gzip6": 107154,
+     "gzip9": 106931,
+     "brotli11": 80071,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 37206,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 165700,
+      "recodificado_gzip6": 67257,
+      "recodificado_gzip9": 66778,
+      "recodificado_brotli11": 59744
+     }
+    },
+    "svg.lakeLayer": {
+     "vertices": 10984,
+     "vertices_originales": 89764,
+     "bytes": 157357,
+     "gzip6": 61394,
+     "gzip9": 61328,
+     "brotli11": 46181,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 21968,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 95799,
+      "recodificado_gzip6": 38938,
+      "recodificado_gzip9": 38734,
+      "recodificado_brotli11": 34344
+     }
+    }
+   },
+   "inicial_gzip6": 688862,
+   "inicial_brotli11": 578472
+  },
+  "continente_aprox": {
+   "epsilon_unidades": 0.1,
+   "decimales": 2,
+   "bloques": {
+    "js.countries": {
+     "vertices": 117916,
+     "vertices_originales": 490393,
+     "bytes": 1711294,
+     "gzip6": 612338,
+     "gzip9": 611935,
+     "brotli11": 406766,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 235832,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 891932,
+      "recodificado_gzip6": 340101,
+      "recodificado_gzip9": 335512,
+      "recodificado_brotli11": 298892
+     }
+    },
+    "svg.landLayer": {
+     "vertices": 96624,
+     "vertices_originales": 292541,
+     "bytes": 1366437,
+     "gzip6": 491065,
+     "gzip9": 491066,
+     "brotli11": 331978,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 193248,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 721675,
+      "recodificado_gzip6": 271642,
+      "recodificado_gzip9": 267872,
+      "recodificado_brotli11": 234956
+     }
+    },
+    "svg.coastLayer": {
+     "vertices": 93934,
+     "vertices_originales": 274724,
+     "bytes": 1319350,
+     "gzip6": 463664,
+     "gzip9": 463648,
+     "brotli11": 314462,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 187868,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 678135,
+      "recodificado_gzip6": 255843,
+      "recodificado_gzip9": 252233,
+      "recodificado_brotli11": 227473
+     }
+    },
+    "svg.borderLayer": {
+     "vertices": 24667,
+     "vertices_originales": 50126,
+     "bytes": 356249,
+     "gzip6": 114536,
+     "gzip9": 114334,
+     "brotli11": 84869,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 49334,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 246226,
+      "recodificado_gzip6": 94992,
+      "recodificado_gzip9": 94481,
+      "recodificado_brotli11": 77226
+     }
+    },
+    "svg.riverLayer": {
+     "vertices": 50864,
+     "vertices_originales": 158451,
+     "bytes": 728411,
+     "gzip6": 274444,
+     "gzip9": 274233,
+     "brotli11": 179685,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 101728,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 373008,
+      "recodificado_gzip6": 142710,
+      "recodificado_gzip9": 141044,
+      "recodificado_brotli11": 128370
+     }
+    },
+    "svg.lakeLayer": {
+     "vertices": 29880,
+     "vertices_originales": 89764,
+     "bytes": 425134,
+     "gzip6": 150668,
+     "gzip9": 150657,
+     "brotli11": 101084,
+     "sin_perdida": {
+      "decimales_escala": 2,
+      "escritura": "minimo-hasta-2",
+      "coordenadas": 59760,
+      "texto_distinto": 0,
+      "valor_distinto": 0,
+      "recodificado_bytes": 216456,
+      "recodificado_gzip6": 81642,
+      "recodificado_gzip9": 80536,
+      "recodificado_brotli11": 73793
+     }
+    }
+   },
+   "inicial_gzip6": 1252479,
+   "inicial_brotli11": 1093656
+  }
+ },
+ "limitaciones": [
+  "Douglas-Peucker por anillo no comparte vértices entre países vecinos: puede abrir huecos o solapes de hasta ε. Una implementación final debe simplificar arcos compartidos (topología tipo TopoJSON) y conservar islas.",
+  "Los tamaños son de archivos comprimidos por separado con Python (zlib, Brotli); el alojamiento real puede comprimir de otro modo.",
+  "No se mide el decodificador JS ni el tiempo de análisis en el navegador."
+ ]
+}
