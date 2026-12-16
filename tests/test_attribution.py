@@ -1,0 +1,211 @@
+"""Créditos cartográficos visibles en las exportaciones (#34): condicionados a los datos dibujados."""
+
+import re
+import xml.etree.ElementTree as ET
+
+import fitz
+from PIL import Image
+from playwright.sync_api import expect
+import pytest
+
+from support import download, select_region, tab, view_box
+from test_exports import SVG, native_pdf_words, paper_options
+
+DANE = "DANE"
+YTOLOSA = "ytolosa/mapas-colombia"
+CC_BY = "CC BY 4.0"
+OSM = "OpenStreetMap contributors"
+CHANGES = "datos modificados"
+
+
+def credit_text(svg_file):
+    """Texto visible del crédito (`<text id="mapCredits">`) y su geometría dentro del viewBox."""
+    root = ET.parse(svg_file).getroot()
+    node = root.find(f".//{SVG}text[@id='mapCredits']")
+    assert node is not None, "El SVG no incluye el crédito visible"
+    lines = [(float(t.attrib["x"]), float(t.attrib["y"]), t.text or "") for t in node.findall(f"{SVG}tspan")]
+    return root, node, lines, " ".join(line for _, _, line in lines)
+
+
+def prepare(page, scope, label=None, river=None, show_rivers=True):
+    select_region(page, scope, label)
+    if river:
+        tab(page, "water-section")
+        page.locator("#riverMode").select_option("one")
+        page.locator("#riverCatalog").select_option(label=river)
+        page.locator("#showRivers").set_checked(show_rivers)
+    frame = view_box(page)
+    return paper_options(page, "a4", "landscape", 300, ratio=frame[2] / frame[3])
+
+
+SCENARIOS = [
+    # id, ámbito, etiqueta, río, DANE esperado, OSM esperado
+    ("mundo", "world", None, None, False, False),
+    ("europa", "continent", "Europa", None, False, False),
+    ("francia", "country", "Francia", None, False, False),
+    ("colombia", "colombia", None, None, True, False),
+    ("antioquia", "department", "Antioquia", None, True, False),
+    ("san-andres", "department", "Archipiélago de San Andrés, Providencia y Santa Catalina", None, True, False),
+    ("colombia-magdalena", "colombia", None, "Río Magdalena", True, False),
+    ("colombia-bogota", "colombia", None, "Río Bogotá", True, True),
+]
+
+
+@pytest.mark.parametrize(("name", "scope", "label", "river", "dane", "osm"), SCENARIOS,
+                         ids=[case[0] for case in SCENARIOS])
+def test_svg_credit_follows_the_data_that_is_drawn(page, workdir, name, scope, label, river, dane, osm):
+    layout = prepare(page, scope, label, river)
+    root, _, lines, text = credit_text(download(page, "svg", workdir / f"{name}.svg"))
+    assert "Natural Earth" in text and "Nicolás Rocha" in text
+    assert (DANE in text and YTOLOSA in text and CC_BY in text and CHANGES in text) == dane
+    assert (OSM in text and "ODbL" in text and "WaterwayMap" in text) == osm
+    if not osm:
+        assert "OpenStreetMap" not in text
+    # El crédito cabe dentro del marco exportado y no cambia sus medidas.
+    x, y, w, h = map(float, root.attrib["viewBox"].split())
+    for lx, ly, _ in lines:
+        assert x <= lx <= x + w and y <= ly <= y + h
+    assert root.attrib["width"] == f"{layout.map_width}cm".replace(".0cm", "cm") or root.attrib["width"].endswith("cm")
+
+
+def test_svg_credit_is_at_least_five_points_tall(page, workdir):
+    layout = prepare(page, "colombia")
+    root, node, _, _ = credit_text(download(page, "svg", workdir / "size.svg"))
+    _, _, w, _ = map(float, root.attrib["viewBox"].split())
+    points = float(node.attrib["font-size"]) * layout.map_width / w * 72 / 2.54
+    assert 5.0 <= points <= 6.0, points
+
+
+def test_svg_without_credits_keeps_the_cartographic_serialization(page):
+    # El crédito se añade solo a las exportaciones. `svgBlob(w, h)` conserva su huella cartográfica.
+    select_region(page, "colombia")
+    desc = page.evaluate("async () => (await svgBlob('19cm', '19cm').text())")
+    assert 'id="mapCredits"' not in desc and "DANE" not in desc
+
+
+def png_credit_region(file, svg_file):
+    _, _, lines, _ = credit_text(svg_file)
+    root = ET.parse(svg_file).getroot()
+    x, y, w, h = map(float, root.attrib["viewBox"].split())
+    with Image.open(file) as png:
+        scale = png.width / w
+        font = float(root.find(f".//{SVG}text[@id='mapCredits']").attrib["font-size"])
+        top = int((min(ly for _, ly, _ in lines) - font - y) * scale)
+        bottom = int((max(ly for _, ly, _ in lines) + font * .35 - y) * scale)
+        left = int((min(lx for lx, _, _ in lines) - x) * scale)
+        right = png.width
+        gray = png.convert("L").crop((left, max(0, top), right, min(png.height, bottom)))
+        return gray, png
+
+
+def dark_pixels(gray):
+    return sum(1 for value in gray.get_flattened_data() if value < 140)
+
+
+def test_png_credit_is_rasterized_and_has_metadata(page, workdir):
+    prepare(page, "colombia")
+    svg = download(page, "svg", workdir / "frame.svg")
+    png_file = download(page, "png", workdir / "frame.png")
+    gray, png = png_credit_region(png_file, svg)
+    assert dark_pixels(gray) > 400, "No hay texto rasterizado en la región de créditos del PNG"
+    # El metadato es un complemento: contiene las mismas fuentes que el texto visible.
+    meta = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
+    assert "Natural Earth" in meta and DANE in meta and "Nicolás Rocha" in meta
+
+
+@pytest.mark.parametrize("scope", ["world", "colombia"])
+def test_credit_only_changes_the_credit_strip(page, workdir, scope):
+    # El crédito se superpone al borde inferior del marco con halo blanco, sin cambiar el viewBox ni las medidas.
+    # Fuera de su franja, el raster con crédito es idéntico al raster sin crédito, y la franja es pequeña.
+    prepare(page, scope)
+    svg = download(page, "svg", workdir / f"{scope}.svg")
+    root, _, lines, _ = credit_text(svg)
+    x, y, w, h = map(float, root.attrib["viewBox"].split())
+    font = float(root.find(f".//{SVG}text[@id='mapCredits']").attrib["font-size"])
+    top = min(ly for _, ly, _ in lines) - font
+    result = page.evaluate(
+        """async ([svgText, top, y, w, h]) => {
+            const render = async remove => {
+                const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+                if (remove) doc.querySelector('#mapCredits').remove();
+                const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], {type: 'image/svg+xml'}));
+                const img = new Image(); img.src = url; await img.decode();
+                const c = document.createElement('canvas'); c.width = 1600; c.height = Math.round(1600 * h / w);
+                const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                return ctx.getImageData(0, 0, c.width, c.height);
+            };
+            const [withText, plain] = [await render(false), await render(true)];
+            const k = withText.height / h, from = Math.max(0, Math.floor((top - y) * k) - 2);
+            let changedAbove = 0, changedBelow = 0, inkBelow = 0;
+            for (let row = 0; row < withText.height; row++) for (let col = 0; col < withText.width; col++) {
+                const i = (row * withText.width + col) * 4;
+                const same = withText.data[i] === plain.data[i] && withText.data[i + 1] === plain.data[i + 1] && withText.data[i + 2] === plain.data[i + 2];
+                if (row < from && !same) changedAbove++;
+                if (row >= from) { if (!same) changedBelow++; if (plain.data[i] < 235) inkBelow++; }
+            }
+            return {changedAbove, changedBelow, inkBelow, stripShare: (withText.height - from) / withText.height};
+        }""",
+        [svg.read_text(encoding="utf-8"), top, y, w, h],
+    )
+    assert result["changedAbove"] == 0, result
+    assert result["changedBelow"] > 0, "El crédito no se dibuja"
+    assert result["stripShare"] < 0.06, result
+    print(f"[crédito {scope}] franja={result['stripShare']:.3%} píxeles con tinta de mapa bajo ella={result['inkBelow']}")
+
+
+def test_pdf_credit_is_rasterized_and_has_metadata(page, workdir):
+    layout = prepare(page, "colombia")
+    svg = download(page, "svg", workdir / "frame.svg")
+    pdf_file = download(page, "pdfDirect", workdir / "credits.pdf")
+    root = ET.parse(svg).getroot()
+    _, _, lines, _ = credit_text(svg)
+    x, y, w, h = map(float, root.attrib["viewBox"].split())
+    with fitz.open(pdf_file) as pdf:
+        assert len(pdf) == 1
+        assert "Natural Earth" in pdf.metadata["subject"] and DANE in pdf.metadata["subject"]
+        sheet = pdf[0]
+        image, = sheet.get_image_info()
+        x0, y0, x1, y1 = image["bbox"]
+        font = float(root.find(f".//{SVG}text[@id='mapCredits']").attrib["font-size"])
+        k = (x1 - x0) / w
+        clip = fitz.Rect(x0, y0 + (min(ly for _, ly, _ in lines) - font - y) * k, x1, y1)
+        pixmap = sheet.get_pixmap(dpi=200, colorspace=fitz.csGRAY, clip=clip)
+        assert sum(1 for value in pixmap.samples if value < 140) > 150, "No hay texto rasterizado en el PDF"
+
+
+def test_world_export_credit_has_no_dane(page, workdir):
+    prepare(page, "world")
+    _, _, _, text = credit_text(download(page, "svg", workdir / "world.svg"))
+    assert DANE not in text and "ytolosa" not in text
+
+
+def test_native_print_credit_includes_dane_only_for_colombian_data(page):
+    prepare(page, "colombia")
+    colombia = " ".join(native_pdf_words(page)[2].split())
+    assert DANE in colombia and YTOLOSA in colombia and CC_BY in colombia
+    prepare(page, "country", "Francia")
+    france = " ".join(native_pdf_words(page)[2].split())
+    assert DANE not in france and "Natural Earth" in france
+
+
+def test_information_panel_lists_sources_in_both_languages(page):
+    panel = page.locator("#mapCreditsInfo")
+    page.locator("details:has(#mapCreditsInfo) > summary").click()
+    expect(panel).to_be_visible()
+    text = page.locator("details:has(#mapCreditsInfo)").inner_text()
+    for needle in ("DANE", "ytolosa/mapas-colombia", "CC BY 4.0", "WaterwayMap", "OpenStreetMap contributors",
+                   "Data credits", "Créditos de los datos", "Data modified", "Datos modificados"):
+        assert needle in text, needle
+    hrefs = page.locator("details:has(#mapCreditsInfo) a").evaluate_all("els => els.map(e => e.href)")
+    assert any("LICENSE-DATA.md" in href for href in hrefs) and any("geoportal.dane.gov.co" in href for href in hrefs)
+
+
+def test_credits_in_a_mobile_viewport(visit, workdir):
+    # Vista móvil representativa: el panel y la descarga conservan los créditos aplicables.
+    page = visit(390, 844, mobile=True)
+    layout = prepare(page, "colombia")
+    _, _, _, text = credit_text(download(page, "svg", workdir / "mobile.svg"))
+    assert "Natural Earth" in text and DANE in text and CC_BY in text
+    assert page.locator("#mapCreditsInfo").count() == 1
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")

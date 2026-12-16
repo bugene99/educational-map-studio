@@ -12,7 +12,7 @@ from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, MutationAssertion, download, internals, known_defect, select_region, tab, view_box
+from support import MutationAssertion, download, internals, select_region, tab, view_box
 
 PAPERS_CM = {
     "letter": (21.59, 27.94),
@@ -189,7 +189,8 @@ def assert_native_sheet(page, layout):
         assert tuple(v * 2.54 / 72 for v in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
             (layout.width, layout.height), abs=0.05
         )
-        text = sheet.get_text()
+        # Un crédito puede partirse entre dos líneas: se compara el texto con espacios normalizados.
+        text = " ".join(sheet.get_text().split())
         assert "Natural Earth" in text and "Nicolás Rocha" in text
         assert_native_margins(sheet, margin_cm)
         # Check map pixels separately from the attribution, which could survive a blank map.
@@ -391,22 +392,20 @@ def test_credits_in_svg(page, workdir):
     assert "public domain" in svg.findtext(f"{SVG}desc")
 
 
-@known_defect("T5: el PNG de v2.0 no incluye el crédito de Natural Earth en sus metadatos")
 def test_credits_in_png(page, workdir):
+    # #34: el PNG lleva el crédito como metadato (complemento); el crédito rasterizado se prueba en test_attribution.py.
     paper_options(page, "a4", "landscape", 300, ratio=2)
     with Image.open(download(page, "png", workdir / "credits.png")) as png:
         assert png.format == "PNG"
         assert any(low < 210 for low, _ in png.convert("RGB").getextrema()), "Mapa PNG vacío"
         png_text = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
-    if "Natural Earth" not in png_text:
-        raise KnownBaselineFailure("T5: PNG sin crédito de Natural Earth en metadatos")
+    assert "Natural Earth" in png_text, "PNG sin crédito de Natural Earth en metadatos"
 
 
-@known_defect("T5: el PDF de v2.0 no incluye el crédito de Natural Earth en texto ni metadatos")
 def test_credits_in_pdf(page, workdir):
+    # #34: el PDF lleva el crédito en sus metadatos (complemento); el crédito rasterizado se prueba en test_attribution.py.
     paper_options(page, "a4", "landscape", 300, ratio=2)
     with fitz.open(download(page, "pdfDirect", workdir / "credits.pdf")) as pdf:
         assert len(pdf) == 1
         pdf_text = pdf[0].get_text() + " ".join(str(value) for value in pdf.metadata.values())
-    if "Natural Earth" not in pdf_text:
-        raise KnownBaselineFailure("T5: PDF sin crédito de Natural Earth en texto o metadatos")
+    assert "Natural Earth" in pdf_text, "PDF sin crédito de Natural Earth en texto o metadatos"
