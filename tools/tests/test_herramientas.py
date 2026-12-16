@@ -67,7 +67,7 @@ def test_cli_extrae_fuera_del_repo_y_reconstruye(tmp_path, text):
     run = lambda *a: subprocess.run([sys.executable, *a], capture_output=True, text=True)  # noqa: E731
     first = run(str(TOOLS / "extraer_datos.py"), str(out))
     assert first.returncode == 0, first.stderr
-    record = json.loads((out / "extraccion.json").read_text())
+    record = json.loads((out / "extraccion.json").read_text(encoding="utf-8"))
     assert len(record["bloques"]) == 16
     second = run(str(TOOLS / "reconstruir_html.py"), str(out), str(tmp_path / "index.html"))
     assert second.returncode == 0, second.stdout + second.stderr
@@ -98,9 +98,9 @@ def test_reconstruccion_rechaza_esqueleto_y_registro_modificados(tmp_path):
                    check=True, capture_output=True)
     skeleton = source / "esqueleto.html"
     altered = ed.read_text(skeleton) + "<!-- bloque sintético no inventariado -->"
-    skeleton.write_text(altered, encoding="utf-8")
+    skeleton.write_bytes(altered.encode("utf-8"))
     manifest = source / "extraccion.json"
-    record = json.loads(manifest.read_text())
+    record = json.loads(manifest.read_text(encoding="utf-8"))
     record["esqueleto_sha256"] = ed.sha256_text(altered)
     manifest.write_text(json.dumps(record), encoding="utf-8")
 
@@ -115,7 +115,7 @@ def test_reconstruccion_detecta_bloque_alterado(tmp_path, text):
     out = tmp_path / "x"
     subprocess.run([sys.executable, str(TOOLS / "extraer_datos.py"), str(out)], check=True, capture_output=True)
     target = out / "bloques" / "js.labels.json"
-    target.write_text(target.read_text().replace("Indonesia", "Indonesiaa", 1))
+    target.write_text(target.read_text(encoding="utf-8").replace("Indonesia", "Indonesiaa", 1), encoding="utf-8")
     result = subprocess.run([sys.executable, str(TOOLS / "reconstruir_html.py"), str(out), str(tmp_path / "i.html")],
                             capture_output=True, text=True)
     assert result.returncode != 0 and "SHA-256" in result.stderr
@@ -127,7 +127,7 @@ def test_manifiesto_y_huellas_coinciden_con_el_html():
 
 
 def test_manifiesto_no_inventa_fuentes():
-    manifest = json.loads(ed.MANIFEST.read_text())
+    manifest = json.loads(ed.MANIFEST.read_text(encoding="utf-8"))
     ids = {s["id"] for s in manifest["fuentes"]}
     for block in manifest["bloques"]:
         assert block["fuentes"] and set(block["fuentes"]) <= ids, block["id"]
@@ -172,7 +172,7 @@ def _move_first_vertex(raw: str, dx: str) -> str:
 
 
 def test_modo_exacto_localiza_la_entidad_cambiada(blocks):
-    reference = json.loads(ed.FINGERPRINTS.read_text())
+    reference = json.loads(ed.FINGERPRINTS.read_text(encoding="utf-8"))
     candidate = dict(blocks)
     candidate["js.embeddedDepartments"] = _move_first_vertex(blocks["js.embeddedDepartments"], "0.0001")
     ids = ["js.embeddedDepartments", "js.islandCards"]

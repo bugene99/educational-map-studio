@@ -16,18 +16,22 @@ Consecuencia: **cada cambio de `index.html`, aunque solo toque CSS o JavaScript,
 
 Solo después de que el cambio de `index.html` esté revisado y aprobado por Nicolás, y de integrarlo en la rama de trabajo. Debe haber un PR o commit dedicado: «Actualizar la referencia de `index.html`», sin otros cambios.
 
-### Dependencia con el PR #26
+### Aplicación a `main` en `7edd353` (PR #26 y #19 integrados)
 
-El PR #26 (impresión nativa) modifica `index.html` y no toca los 16 bloques cartográficos (comprobado con las herramientas en sus commits `740a09e` y `7a190b7`). Cuando entre en `main`, o cuando esta rama integre `main` después, hay que ejecutar este procedimiento **antes** de cerrar T2. Para el HTML de la rama del PR #26 en el commit `2b4cd77` (valor **informativo**, sin autoridad; el definitivo es el que se calcule tras la integración):
+La rama del PR #16 integró `main` (`7edd353`) con un merge normal y aplicó este procedimiento. El valor informativo que figuraba antes (`d97e7814…`, del commit `2b4cd77` del PR #26) **no era el definitivo**: `main` incorpora cambios posteriores de `index.html`. El valor vigente se calculó sobre el blob de `origin/main`:
 
-| Dato | Valor |
-| --- | --- |
-| SHA-256 | `d97e78141d3e66b25e04a232d596706362ba08130a10ece2c394d8fdaa60eeb7` |
-| Bytes | 25.210.030 |
-| Resto (HTML, CSS, JS) | 125.683 B (39.247 B con gzip -6) |
-| Datos (16 bloques) | 25.084.347 B, sin cambios |
+| Dato | Anterior (`60799e3`, tras el PR #22) | Vigente (`7edd353`) |
+| --- | --- | --- |
+| SHA-256 | `1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4` | `c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835` |
+| Bytes | 25.206.166 | 25.211.289 |
+| Resto (HTML, CSS, JS) | 121.819 B (38.026 B con gzip -6) | 126.942 B (39.642 B con gzip -6) |
+| Datos (16 bloques) | 25.084.347 B | 25.084.347 B, sin cambios |
 
-Si el PR #16 se integra primero, el PR #26 (o `main` tras él) debe añadir este procedimiento a su integración. Si el PR #26 se integra primero, esta rama lo aplica al fusionar `main`. En ningún caso se fusiona uno sin dejar el otro coherente.
+El diff de `index.html` entre ambas referencias es de +94/−12 líneas, sin líneas con coordenadas ni estructuras `Feature`. Los 16 bloques conservan su SHA-256 y su huella geométrica.
+
+### Finales de línea (CRLF) en Windows
+
+El SHA-256 de referencia corresponde a `index.html` con finales de línea LF, tal como está en Git. Con `core.autocrlf=true` (habitual en Windows) el checkout lo convierte a CRLF (25.211.858 B) y las herramientas lo rechazan con el aviso de SHA-256, por diseño. Para trabajar con el archivo en Windows: `git -c core.autocrlf=false checkout -- index.html` en un worktree dedicado, o `git show origin/main:index.html > index.html`. No se relaja la comprobación (§1). El repositorio no tiene `.gitattributes`; añadir `* -text` o `index.html -text` se deja como propuesta a Nicolás y ChatGPT, fuera de este PR.
 
 ## 3. Procedimiento
 

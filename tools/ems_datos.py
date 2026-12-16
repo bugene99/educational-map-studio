@@ -26,7 +26,7 @@ FINGERPRINTS = ROOT / "tools" / "referencia" / "huellas_actuales.json"
 
 # index.html de referencia: main tras la retirada de los datos del CNMH y la opción Detallada (PR #22).
 # La referencia es el estado vigente; no existe ni se admite una copia anterior con esos datos.
-REFERENCE_SHA256 = "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4"
+REFERENCE_SHA256 = "c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835"
 
 PLACEHOLDER = "⟦EMS-DATOS:{id}⟧"  # ⟦EMS-DATOS:id⟧, ausente del HTML original
 

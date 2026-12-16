@@ -15,13 +15,13 @@
     "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
     "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
     "medidas": {
-      "sha256": "1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4",
-      "bytes": 25206166,
-      "gzip6": 8702171,
-      "lineas": 487,
+      "sha256": "c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835",
+      "bytes": 25211289,
+      "gzip6": 8703754,
+      "lineas": 569,
       "datos_bytes": 25084347,
-      "resto_bytes": 121819,
-      "resto_gzip6": 38026
+      "resto_bytes": 126942,
+      "resto_gzip6": 39642
     }
   },
   "sistemas_de_referencia": [
@@ -198,7 +198,7 @@
       ],
       "redistribucion": "dominio público; trazabilidad pendiente",
       "ubicacion": {
-        "linea": 44,
+        "linea": 57,
         "ancla": "<g id=\"landLayer\"",
         "tipo_literal": "svg-d"
       },
@@ -246,7 +246,7 @@
       ],
       "redistribucion": "dominio público; capa exacta pendiente",
       "ubicacion": {
-        "linea": 44,
+        "linea": 57,
         "ancla": "<g id=\"borderLayer\"",
         "tipo_literal": "svg-d"
       },
@@ -294,7 +294,7 @@
       ],
       "redistribucion": "dominio público; trazabilidad pendiente",
       "ubicacion": {
-        "linea": 44,
+        "linea": 57,
         "ancla": "<g id=\"riverLayer\"",
         "tipo_literal": "svg-d"
       },
@@ -339,7 +339,7 @@
       "duplicados": [],
       "redistribucion": "dominio público; trazabilidad pendiente",
       "ubicacion": {
-        "linea": 44,
+        "linea": 57,
         "ancla": "<g id=\"lakeLayer\"",
         "tipo_literal": "svg-d"
       },
@@ -386,7 +386,7 @@
       ],
       "redistribucion": "dominio público; trazabilidad pendiente",
       "ubicacion": {
-        "linea": 44,
+        "linea": 57,
         "ancla": "<g id=\"coastLayer\"",
         "tipo_literal": "svg-d"
       },
@@ -435,7 +435,7 @@
       ],
       "redistribucion": "nombres NAME_ES de Natural Earth (T-03: requieren revisión editorial)",
       "ubicacion": {
-        "linea": 46,
+        "linea": 59,
         "ancla": "const map=$('map');const labels=",
         "tipo_literal": "json"
       },
@@ -483,7 +483,7 @@
       ],
       "redistribucion": "dominio público; criterio territorial pendiente (H-01)",
       "ubicacion": {
-        "linea": 64,
+        "linea": 77,
         "ancla": "const countries=",
         "tipo_literal": "json"
       },
@@ -532,7 +532,7 @@
       "duplicados": [],
       "redistribucion": "método de cálculo pendiente",
       "ubicacion": {
-        "linea": 64,
+        "linea": 77,
         "ancla": ",projTable=",
         "tipo_literal": "json"
       },
@@ -584,7 +584,7 @@
       ],
       "redistribucion": "condicionada (CC BY 4.0 por confirmar)",
       "ubicacion": {
-        "linea": 90,
+        "linea": 103,
         "ancla": "const embeddedDepartments=",
         "tipo_literal": "json"
       },
@@ -644,7 +644,7 @@
       ],
       "redistribucion": "condicionada; procedencia exacta pendiente",
       "ubicacion": {
-        "linea": 91,
+        "linea": 104,
         "ancla": "const embeddedNational=",
         "tipo_literal": "json"
       },
@@ -693,7 +693,7 @@
       ],
       "redistribucion": "dominio público; procedimiento de reproyección pendiente",
       "ubicacion": {
-        "linea": 111,
+        "linea": 124,
         "ancla": "const localContext=",
         "tipo_literal": "json"
       },
@@ -737,7 +737,7 @@
       "duplicados": [],
       "redistribucion": "condicionada (ODbL)",
       "ubicacion": {
-        "linea": 117,
+        "linea": 130,
         "ancla": "const bogotaGeometry=",
         "tipo_literal": "json"
       },
@@ -788,7 +788,7 @@
       ],
       "redistribucion": "dominio público; procedimiento pendiente",
       "ubicacion": {
-        "linea": 189,
+        "linea": 223,
         "ancla": "const COLOMBIA_CONTEXT_PATH=`",
         "tipo_literal": "template"
       },
@@ -831,7 +831,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 190,
+        "linea": 224,
         "ancla": "const SAN_ANDRES_PATH=`",
         "tipo_literal": "template"
       },
@@ -877,7 +877,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 239,
+        "linea": 273,
         "ancla": "const islandCards=",
         "tipo_literal": "json"
       },
@@ -926,7 +926,7 @@
       ],
       "redistribucion": "dominio público; capa y edición pendientes",
       "ubicacion": {
-        "linea": 121,
+        "linea": 134,
         "ancla": "const riverLines=",
         "tipo_literal": "json"
       },

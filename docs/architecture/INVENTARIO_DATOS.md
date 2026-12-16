@@ -4,7 +4,7 @@
 
 | Objeto | Identificador |
 | --- | --- |
-| `index.html` inventariado | `main` tras el PR #22 · SHA-256 `1f2ffcc2…84bfe4` · 25.206.166 B |
+| `index.html` inventariado | `main` en `7edd353` · SHA-256 `c393f09e…113835` · 25.211.289 B |
 | Base de la rama | `main` en `ffd44de` (integrado sin reescribir el historial) |
 | Manifiesto | [data/manifiesto.json](../../data/manifiesto.json) |
 | Herramientas | [tools/](../../tools/README.md) |
@@ -21,8 +21,8 @@
 
 ## 1. Resumen
 
-1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,52 % del archivo. El código, el HTML y el CSS restantes ocupan 121.819 B (38.026 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
-2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `1f2ffcc2…`), desde el checkout y con `tools/tests`. La revisión inicial usó los resultados de `main` (84 aprobadas y 21 XFAIL preexistentes). Consulta la receta T1 para verificar en navegador el HTML vigente y sus 20 referencias.
+1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,50 % del archivo. El código, el HTML y el CSS restantes ocupan 126.942 B (39.642 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
+2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `c393f09e…`), desde el checkout y con `tools/tests`. La revisión inicial usó los resultados de `main` (84 aprobadas y 21 XFAIL preexistentes). Consulta la receta T1 para verificar en navegador el HTML vigente y sus 20 referencias.
 3. **Bloques sin uso o duplicados** **[C]**:
    - `SAN_ANDRES_PATH` y `SAN_ANDRES_BOUNDS` no tienen referencias. Repiten la geometría de `islandCards`, con una diferencia ≤ 9·10⁻⁶ unidades.
    - `coastLayer` comparte el 98,6 % de sus vértices, como texto idéntico, con `landLayer`.
@@ -69,8 +69,8 @@ Los valores completos y los SHA-256 están en `data/manifiesto.json` (`medidas`)
 | `js.islandCards` | 239 | 3.831 | 1.512 | 156 | 3 / 0 | 2 | EPSG:9377 | fijo-6 |
 | `js.SAN_ANDRES_PATH` | 190 | 3.123 | 1.085 | 156 | 3 / 0 | — | EPSG:9377 | fijo-5 |
 | **Datos (16 bloques)** | | **25.084.347** | | | | | | |
-| **Resto (HTML, CSS, JS)** | | **121.819** | **38.026** | | | | | |
-| **`index.html`** | | **25.206.166** | **8.702.171** | | | | | |
+| **Resto (HTML, CSS, JS)** | | **126.942** | **39.642** | | | | | |
+| **`index.html`** | | **25.211.289** | **8.703.754** | | | | | |
 
 **Formatos** **[C]:**
 - Los cinco `svg.*` son el atributo `d` de un único `<path>` dentro de su `<g>`, en la línea 44.

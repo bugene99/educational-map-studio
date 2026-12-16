@@ -59,7 +59,7 @@ Desde la raíz, comprueba el SHA-256 del HTML reconstruido antes de seguir con T
 
 ```sh
 sha256sum -c <<'EOF'
-1f2ffcc2e7413c2edcadc3747bc3fb3a1acfad82982e8a34d54a99a5de84bfe4  /tmp/ems-rebuild/index.html
+c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835  /tmp/ems-rebuild/index.html
 EOF
 ```
 

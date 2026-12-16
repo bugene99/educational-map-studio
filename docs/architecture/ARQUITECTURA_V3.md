@@ -24,8 +24,8 @@ Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](.
 
 | Elemento | Bytes | gzip -6 | Brotli 11 |
 | --- | ---: | ---: | ---: |
-| `index.html` completo (`main` tras el PR #22) | 25.206.166 | 8.702.171 | 5.029.589 |
-| Código, HTML y CSS (sin los 16 bloques) | 121.819 | 38.026 | 32.895 |
+| `index.html` completo (`main` en `7edd353`) | 25.211.289 | 8.703.754 | 5.024.998 |
+| Código, HTML y CSS (sin los 16 bloques) | 126.942 | 39.642 | 34.292 |
 | Datos | 25.084.347 | — | — |
 
 - **Todo se descarga al cargar.** Cambiar a Colombia transfiere 0 B adicionales (BASELINE.md). La primera acción con red móvil simulada tarda unos 12 s, y la descarga domina.
@@ -131,10 +131,10 @@ Tamaños de [compresion.json](evidencias/compresion.json). Se comprime cada bloq
 
 | Escenario | Inicial gzip -6 | Colombia gzip -6 | Inicial Brotli 11 | Colombia Brotli 11 |
 | --- | ---: | ---: | ---: | ---: |
-| Monolito actual (`main` tras el PR #22) | 8.702.171 | 0 | 5.029.589 | 0 |
-| T3b: separación y Colombia bajo demanda | 7.410.028 | 1.279.443 | 4.413.850 | 700.701 |
-| A: + L1 (sin `SAN_ANDRES_PATH`) | 7.410.028 | 1.278.358 | 4.413.850 | 699.999 |
-| B: A + recodificación entera **sin pérdida** | **3.930.881** | **689.045** | 3.494.811 | 593.370 |
+| Monolito actual (`main` en `7edd353`) | 8.703.754 | 0 | 5.024.998 | 0 |
+| T3b: separación y Colombia bajo demanda | 7.411.644 | 1.279.443 | 4.415.247 | 700.701 |
+| A: + L1 (sin `SAN_ANDRES_PATH`) | 7.411.644 | 1.278.358 | 4.415.247 | 699.999 |
+| B: A + recodificación entera **sin pérdida** | **3.932.497** | **689.045** | 3.496.208 | 593.370 |
 | B + nivel de detalle mundial (ε = 0,77 u) para la vista inicial | **≈ 487.000** | 689.045 | ≈ 399.000 | 593.370 |
 
 ### 6.1 Recodificación sin pérdida
