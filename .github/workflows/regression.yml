@@ -18,7 +18,6 @@ jobs:
         shell: bash
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      TMPDIR: ${{ runner.temp }}
 
     steps:
       - name: Obtener el commit de prueba
@@ -53,6 +52,7 @@ jobs:
       - name: Ejecutar la suite funcional
         id: pytest
         run: |
+          export TMPDIR="$RUNNER_TEMP"
           python -m pytest tests -m 'not performance' -v --tb=short --show-capture=no \
             | tee "$RUNNER_TEMP/ems-pytest.log"
 
