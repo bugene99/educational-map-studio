@@ -12,7 +12,7 @@ from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import KnownBaselineFailure, MutationAssertion, download, internals, known_defect, select_region, tab, view_box
+from support import MutationAssertion, download, internals, select_region, tab, view_box
 
 PAPERS_CM = {
     "letter": (21.59, 27.94),
@@ -67,6 +67,12 @@ def svg_root(file, layout):
     return root
 
 
+def export_map_frame(svg):
+    frame = svg.find(f"{SVG}svg[@id='exportMapFrame']")
+    assert frame is not None
+    return frame
+
+
 def validate_png(file, layout):
     with Image.open(file) as png:
         assert png.format == "PNG"
@@ -105,7 +111,10 @@ def test_export_matrix(page, workdir, paper, orientation, dpi):
     layout = paper_options(page, paper, orientation, dpi, ratio=2)
     frame = view_box(page)
     svg = svg_root(download(page, "svg", workdir / "map.svg"), layout)
-    assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(frame)
+    assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(
+        (0, 0, layout.map_width, layout.map_height)
+    )
+    assert tuple(map(float, export_map_frame(svg).attrib["viewBox"].split())) == pytest.approx(frame)
     validate_png(download(page, "png", workdir / "map.png"), layout)
     assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
     assert view_box(page) == pytest.approx(frame)
@@ -149,10 +158,10 @@ def test_auto_and_manual_svg_after_zoom(page, workdir):
     zoomed = view_box(page)
     assert zoomed != initial
     automatic = svg_root(download(page, "svg", workdir / "auto.svg"), layout)
-    assert tuple(map(float, automatic.attrib["viewBox"].split())) == pytest.approx(initial)
+    assert tuple(map(float, export_map_frame(automatic).attrib["viewBox"].split())) == pytest.approx(initial)
     page.locator("#exportFrame").select_option("manual")
     manual = svg_root(download(page, "svg", workdir / "manual.svg"), layout)
-    assert tuple(map(float, manual.attrib["viewBox"].split())) == pytest.approx(zoomed)
+    assert tuple(map(float, export_map_frame(manual).attrib["viewBox"].split())) == pytest.approx(zoomed)
     assert view_box(page) == pytest.approx(zoomed)
 
 
@@ -189,7 +198,8 @@ def assert_native_sheet(page, layout):
         assert tuple(v * 2.54 / 72 for v in (sheet.rect.width, sheet.rect.height)) == pytest.approx(
             (layout.width, layout.height), abs=0.05
         )
-        text = sheet.get_text()
+        # Un crédito puede partirse entre dos líneas: se compara el texto con espacios normalizados.
+        text = " ".join(sheet.get_text().split())
         assert "Natural Earth" in text and "Nicolás Rocha" in text
         assert_native_margins(sheet, margin_cm)
         # Check map pixels separately from the attribution, which could survive a blank map.
@@ -248,7 +258,7 @@ def test_native_print_exact_width_near_limit_matches_panel(page):
     expect(status).to_contain_text("Ancho máximo para imprimir")
     expect(propose).to_be_visible()
     maximum = math.floor(internals(page).print_limit() * 100) / 100
-    assert 13 < maximum < 14.2
+    assert 12.5 < maximum < 14.2
     assert width.input_value() == "14.2"  # solo se propone; no se modifica
     with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
         assert len(pdf) == 1 and "no caben" in pdf[0].get_text()
@@ -339,13 +349,13 @@ def river_credit_state(page, mode, river, show=True):
     ("mode", "river", "show", "bogota"),
     [
         ("one", "Río Magdalena", True, False),
-        ("highlight", "Río Magdalena", True, False),
+        ("highlight", "Río Magdalena", True, True),
         ("one", "Río Bogotá", True, True),
         ("highlight", "Río Bogotá", True, True),
-        ("all", None, True, False),
+        ("all", None, True, True),
         ("one", "Río Bogotá", False, False),
     ],
-    ids=["magdalena", "magdalena-resaltado", "bogota", "bogota-resaltado", "todos-sin-bogota", "ninguno"],
+    ids=["magdalena", "magdalena-resaltado", "bogota", "bogota-resaltado", "todos", "ninguno"],
 )
 def test_native_print_credit_follows_visible_river_layer(page, mode, river, show, bogota):
     text = " ".join(river_credit_state(page, mode, river, show).split())
@@ -391,22 +401,20 @@ def test_credits_in_svg(page, workdir):
     assert "public domain" in svg.findtext(f"{SVG}desc")
 
 
-@known_defect("T5: el PNG de v2.0 no incluye el crédito de Natural Earth en sus metadatos")
 def test_credits_in_png(page, workdir):
+    # #34: el PNG lleva el crédito como metadato (complemento); el crédito rasterizado se prueba en test_attribution.py.
     paper_options(page, "a4", "landscape", 300, ratio=2)
     with Image.open(download(page, "png", workdir / "credits.png")) as png:
         assert png.format == "PNG"
         assert any(low < 210 for low, _ in png.convert("RGB").getextrema()), "Mapa PNG vacío"
         png_text = " ".join(str(value) for value in {**png.info, **getattr(png, "text", {})}.values())
-    if "Natural Earth" not in png_text:
-        raise KnownBaselineFailure("T5: PNG sin crédito de Natural Earth en metadatos")
+    assert "Natural Earth" in png_text, "PNG sin crédito de Natural Earth en metadatos"
 
 
-@known_defect("T5: el PDF de v2.0 no incluye el crédito de Natural Earth en texto ni metadatos")
 def test_credits_in_pdf(page, workdir):
+    # #34: el PDF lleva el crédito en sus metadatos (complemento); el crédito rasterizado se prueba en test_attribution.py.
     paper_options(page, "a4", "landscape", 300, ratio=2)
     with fitz.open(download(page, "pdfDirect", workdir / "credits.pdf")) as pdf:
         assert len(pdf) == 1
         pdf_text = pdf[0].get_text() + " ".join(str(value) for value in pdf.metadata.values())
-    if "Natural Earth" not in pdf_text:
-        raise KnownBaselineFailure("T5: PDF sin crédito de Natural Earth en texto o metadatos")
+    assert "Natural Earth" in pdf_text, "PDF sin crédito de Natural Earth en texto o metadatos"

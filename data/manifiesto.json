@@ -15,13 +15,13 @@
     "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
     "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
     "medidas": {
-      "sha256": "c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835",
-      "bytes": 25211289,
-      "gzip6": 8703754,
-      "lineas": 569,
+      "sha256": "214d64c694467471c7330825193a30ddc7325772fcdd8cf8177db2d914b0b50c",
+      "bytes": 25221417,
+      "gzip6": 8706628,
+      "lineas": 685,
       "datos_bytes": 25084347,
-      "resto_bytes": 126942,
-      "resto_gzip6": 39642
+      "resto_bytes": 137070,
+      "resto_gzip6": 42666
     }
   },
   "sistemas_de_referencia": [
@@ -63,7 +63,7 @@
       "fecha_extracto": "pendiente",
       "licencia": "Dominio público según los términos del proyecto",
       "estado_licencia": "autorizada como fuente; trazabilidad del extracto pendiente",
-      "atribucion": "No obligatoria; recomendada: «Made with Natural Earth»",
+      "atribucion": "No obligatoria. En la aplicación se muestra «Natural Earth (dominio público / public domain)» en el panel y en todas las exportaciones",
       "transformaciones": [
         "Simplificación declarada en la interfaz: tolerancia 0,003° antes de proyectar (algoritmo y herramienta pendientes)",
         "Proyección ems-robinson-svg",
@@ -94,7 +94,7 @@
       "fecha_extracto": "pendiente",
       "licencia": "Dominio público según los términos del proyecto",
       "estado_licencia": "autorizada como fuente; capas, edición y trazabilidad pendientes",
-      "atribucion": "No obligatoria; recomendada",
+      "atribucion": "No obligatoria. En la aplicación se muestra «Natural Earth (dominio público / public domain)» en el panel y en todas las exportaciones",
       "transformaciones": [
         "Simplificación declarada: tolerancia 0,003° antes de proyectar",
         "Proyección ems-robinson-svg y redondeo hasta 2 decimales (capas SVG)",
@@ -113,27 +113,33 @@
     },
     {
       "id": "dane-mgn2025-via-ytolosa",
-      "nombre": "Departamentos de Colombia — DANE, Marco Geoestadístico Nacional 2025, vía ytolosa/mapas-colombia",
+      "nombre": "Contorno nacional, departamentos y ampliaciones de San Andrés y Providencia — DANE, Marco Geoestadístico Nacional 2025, vía ytolosa/mapas-colombia",
       "titular": "Departamento Administrativo Nacional de Estadística (DANE); transformación: Yachay Julián Tolosa Bello (ytolosa/mapas-colombia)",
       "url": "https://geoportal.dane.gov.co/ · https://github.com/ytolosa/mapas-colombia",
-      "version": "MGN 2025 (declarado en la interfaz); archivo, commit y variante pendientes",
+      "version": "MGN 2025 (declarado en la interfaz). Variante «real departamental» de ytolosa/mapas-colombia, comprobada en el commit b54e57b441fbe1d553441c75af6184e58b5304d2; no se afirma que sea el commit existente el día de la descarga original ni se identifica la edición exacta del producto DANE",
       "fecha_extracto": "pendiente",
       "licencia": "Datos derivados de ytolosa: CC BY 4.0 (LICENSE-DATA.md); DANE: Creative Commons con referencia a CC BY 4.0 según el Geoportal; código de ytolosa: MIT (no cubre los datos)",
-      "estado_licencia": "condicionada: confirmar términos del producto descargado, commit y aviso de cambios",
-      "atribucion": "pendiente de texto aprobado; mínimo: «Departamento Administrativo Nacional de Estadística - DANE: www.dane.gov.co», ytolosa/mapas-colombia, CC BY 4.0 e indicación de cambios",
+      "estado_licencia": "condicionada: licencia CC BY 4.0 de los datos de ytolosa verificada en el commit comprobado; faltan el producto DANE original, el texto de atribución aprobado y las condiciones de la base distribuida",
+      "atribucion": "En la aplicación: «DANE, Marco Geoestadístico Nacional 2025, vía ytolosa/mapas-colombia · CC BY 4.0 · datos modificados / data modified», con enlaces a la fuente y a la licencia en el panel «Información cartográfica». Se incluye en SVG, PNG, PDF y la impresión nativa cuando se dibujan estos datos. Texto aprobado: pendiente",
       "transformaciones": [
-        "Atributos divipola_dep, divipola_dep_n, dpto_nombre, area_km2 y label_point (origen de area_km2 y label_point pendiente)",
-        "Proyección en el navegador con projectCol (sin coordenadas proyectadas almacenadas)",
-        "Simplificación previa: pendiente"
+        "Atributos de origen divipola_dep, divipola_dep_n, dpto_nombre y area_km2 sin cambios (33 de 33 entidades, comparación de ChatGPT, #33)",
+        "Propiedad añadida por EMS: label_point (33 de 33; punto interior calculado por un barrido; método exacto de la latitud pendiente de documentar)",
+        "Derivados de los mismos vértices: embeddedNational (19.204 vértices, 100 % coincidentes con los de los departamentos), islandCards y SAN_ANDRES_PATH (sin referencias en el código), proyectados con projectCol y redondeados (informe de Claude, #33)",
+        "Proyección en el navegador con projectCol (sin coordenadas proyectadas almacenadas)"
       ],
       "evidencia": [
         "index.html: deptFilename = «Marco Geoestadístico Nacional 2025 (GeoJSON aportado; repositorio ytolosa/mapas-colombia)» (L)",
+        "Issue #33: original aportado por Nicolás idéntico al blob 5ef4efdd39c01dfdee0ae3391a98df259c5cfd05 de ytolosa/mapas-colombia, variante real departamental (verificación de ChatGPT)",
+        "Licencia de los datos: https://github.com/ytolosa/mapas-colombia/blob/b54e57b441fbe1d553441c75af6184e58b5304d2/LICENSE-DATA.md y condiciones del Geoportal DANE: https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/",
+        "Issue #33, informe de Claude: derivación de embeddedNational, islandCards y SAN_ANDRES_PATH a partir de los departamentos; no demuestra equivalencia topológica de la unión",
         "docs/audits/AUDITORIA_LICENCIAS_2026.md",
-        "tests/test_cartography.py::test_colombia_department_topology (C)"
+        "tests/test_cartography.py::test_colombia_department_topology (C)",
+        "tests/test_attribution.py (#34): crédito visible condicionado a los datos dibujados"
       ],
       "pendientes": [
-        "Commit de ytolosa/mapas-colombia y variante (real o inset)",
-        "Procedencia de embeddedNational: misma fuente u otra (H: contorno del mismo producto)",
+        "Producto y edición exactos del DANE; fecha de la descarga original",
+        "Texto de atribución aprobado por Nicolás y aviso de cambios definitivo",
+        "Método exacto de label_point (regla de la latitud) y origen de area_km2",
         "Departamento 88 sin cayos septentrionales (REVISION_CLAUDE_TERRITORIAL T-02)",
         "Malpelo y Gorgona fuera del contorno (XFAIL de T1)"
       ]
@@ -143,18 +149,21 @@
       "nombre": "Río Bogotá — WaterwayMap, datos de OpenStreetMap",
       "titular": "Colaboradores de OpenStreetMap; WaterwayMap (Amanda McCann y colaboradores)",
       "url": "https://www.openstreetmap.org/copyright · https://waterwaymap.org/",
-      "version": "pendiente",
+      "version": "Trazado de WaterwayMap declarado por la aplicación; fecha y extracto pendientes",
       "fecha_extracto": "pendiente",
       "licencia": "ODbL 1.0 (datos OSM)",
       "estado_licencia": "condicionada: obligaciones de base de datos derivada y atribución",
-      "atribucion": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright (WaterwayMap recomendado)",
+      "atribucion": "En la aplicación: «Río Bogotá: WaterwayMap · © OpenStreetMap contributors (ODbL) · openstreetmap.org/copyright», solo cuando el trazado se dibuja (modos «uno» y «resaltar» con el Bogotá seleccionado y la capa de ríos visible). Se incluye en SVG, PNG, PDF y la impresión nativa. No se declara redistribución certificada",
       "transformaciones": [
         "MultiLineString de 4 trazados en grados con hasta 6 decimales",
         "Proyección en el navegador (bogotaRow)"
       ],
       "evidencia": [
         "Comentario en index.html: «geometry supplied by user from WaterwayMap» (L)",
-        "docs/audits/AUDITORIA_LICENCIAS_2026.md"
+        "Issue #33: original aportado por Nicolás con SHA-256 40eea7c23922e103c125ec5ac97bc0a424eae66f03b92934e9d0eb8261b92248, idéntico al literal vigente de bogotaGeometry (verificación de ChatGPT)",
+        "Origen declarado: https://waterwaymap.org/river/R%C3%ADo%20Bogot%C3%A1%20000277319497/geometry.geojson; licencia de datos de WaterwayMap: https://github.com/amandasaurus/waterwaymap.org/blob/main/DATA_LICENCE; atribución: https://www.openstreetmap.org/copyright",
+        "docs/audits/AUDITORIA_LICENCIAS_2026.md",
+        "tests/test_exports.py::test_native_print_credit_follows_visible_river_layer y tests/test_attribution.py (#34)"
       ],
       "pendientes": [
         "Fecha e identificadores OSM del extracto",
@@ -483,7 +492,7 @@
       ],
       "redistribucion": "dominio público; criterio territorial pendiente (H-01)",
       "ubicacion": {
-        "linea": 77,
+        "linea": 87,
         "ancla": "const countries=",
         "tipo_literal": "json"
       },
@@ -532,7 +541,7 @@
       "duplicados": [],
       "redistribucion": "método de cálculo pendiente",
       "ubicacion": {
-        "linea": 77,
+        "linea": 87,
         "ancla": ",projTable=",
         "tipo_literal": "json"
       },
@@ -584,7 +593,7 @@
       ],
       "redistribucion": "condicionada (CC BY 4.0 por confirmar)",
       "ubicacion": {
-        "linea": 103,
+        "linea": 113,
         "ancla": "const embeddedDepartments=",
         "tipo_literal": "json"
       },
@@ -642,9 +651,9 @@
       "duplicados": [
         "Derivable como unión de js.embeddedDepartments; mantener mientras no se pruebe que la unión calculada da el mismo SVG"
       ],
-      "redistribucion": "condicionada; procedencia exacta pendiente",
+      "redistribucion": "condicionada (CC BY 4.0 por confirmar); derivado de los vértices de los departamentos (#33)",
       "ubicacion": {
-        "linea": 104,
+        "linea": 114,
         "ancla": "const embeddedNational=",
         "tipo_literal": "json"
       },
@@ -693,7 +702,7 @@
       ],
       "redistribucion": "dominio público; procedimiento de reproyección pendiente",
       "ubicacion": {
-        "linea": 124,
+        "linea": 134,
         "ancla": "const localContext=",
         "tipo_literal": "json"
       },
@@ -737,7 +746,7 @@
       "duplicados": [],
       "redistribucion": "condicionada (ODbL)",
       "ubicacion": {
-        "linea": 130,
+        "linea": 140,
         "ancla": "const bogotaGeometry=",
         "tipo_literal": "json"
       },
@@ -788,7 +797,7 @@
       ],
       "redistribucion": "dominio público; procedimiento pendiente",
       "ubicacion": {
-        "linea": 223,
+        "linea": 335,
         "ancla": "const COLOMBIA_CONTEXT_PATH=`",
         "tipo_literal": "template"
       },
@@ -831,7 +840,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 224,
+        "linea": 336,
         "ancla": "const SAN_ANDRES_PATH=`",
         "tipo_literal": "template"
       },
@@ -877,7 +886,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 273,
+        "linea": 385,
         "ancla": "const islandCards=",
         "tipo_literal": "json"
       },
@@ -926,7 +935,7 @@
       ],
       "redistribucion": "dominio público; capa y edición pendientes",
       "ubicacion": {
-        "linea": 134,
+        "linea": 144,
         "ancla": "const riverLines=",
         "tipo_literal": "json"
       },
@@ -1001,10 +1010,10 @@
   ],
   "pendientes_generales": [
     "Ninguna fuente tiene versión, fecha de extracto y SHA-256 de origen registrados.",
-    "Los créditos exigidos no aparecen en PNG ni PDF (H-03).",
+    "H-03: los créditos aplicables se dibujan ahora dentro del área de SVG, PNG, PDF e impresión nativa (#34). Faltan el texto de atribución aprobado por Nicolás y su revisión independiente.",
     "La redistribución de dane-mgn2025-via-ytolosa y osm-waterwaymap-bogota está condicionada.",
     "Los datos del CNMH retirados siguen en el historial de Git y en las referencias de PR; su retirada requiere actuación separada y autorizada (DECISIONES.md; procedimiento en el PR #22).",
-    "La atribución ODbL del río Bogotá no aparece en PNG ni PDF (pendiente registrado en DECISIONES.md)."
+    "La atribución ODbL del río Bogotá se dibuja en las exportaciones cuando su trazado es visible (#34). La redistribución de la base sigue sin certificar (DECISIONES.md)."
   ],
   "fuentes_retiradas": [
     {

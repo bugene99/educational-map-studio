@@ -4,7 +4,7 @@
 
 | Objeto | Identificador |
 | --- | --- |
-| `index.html` inventariado | `main` en `7edd353` · SHA-256 `c393f09e…113835` · 25.211.289 B |
+| `index.html` inventariado | rama de #34 sobre `main` `2a322af` · SHA-256 `214d64c6…b0b50c` · 25.221.417 B |
 | Base de la rama | `main` en `ffd44de` (integrado sin reescribir el historial) |
 | Manifiesto | [data/manifiesto.json](../../data/manifiesto.json) |
 | Herramientas | [tools/](../../tools/README.md) |
@@ -21,8 +21,8 @@
 
 ## 1. Resumen
 
-1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,50 % del archivo. El código, el HTML y el CSS restantes ocupan 126.942 B (39.642 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
-2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `c393f09e…`), desde el checkout y con `tools/tests`. La revisión inicial usó los resultados de `main` (84 aprobadas y 21 XFAIL preexistentes). Consulta la receta T1 para verificar en navegador el HTML vigente y sus 20 referencias.
+1. **Hay 16 bloques de datos geográficos** **[C]**. Suman 25.084.347 B, el 99,46 % del archivo. El código, el HTML y el CSS restantes ocupan 137.070 B (42.666 B con gzip -6). Cada bloque se localiza por un ancla de texto única, sin depender del número de línea.
+2. **La extracción es reproducible y sin pérdida** **[C]**. Al extraer los 16 bloques y reensamblarlos sale un archivo idéntico byte a byte (mismo SHA-256 `214d64c6…`), desde el checkout y con `tools/tests`. La revisión inicial usó los resultados de `main` (84 aprobadas y 21 XFAIL preexistentes). Consulta la receta T1 para verificar en navegador el HTML vigente y sus 20 referencias.
 3. **Bloques sin uso o duplicados** **[C]**:
    - `SAN_ANDRES_PATH` y `SAN_ANDRES_BOUNDS` no tienen referencias. Repiten la geometría de `islandCards`, con una diferencia ≤ 9·10⁻⁶ unidades.
    - `coastLayer` comparte el 98,6 % de sus vértices, como texto idéntico, con `landLayer`.
@@ -52,25 +52,25 @@ Los valores completos y los SHA-256 están en `data/manifiesto.json` (`medidas`)
 
 | Bloque | Línea | Bytes | gzip -6 | Vértices | Partes | Entidades | Sistema | Escritura |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `js.countries` | 64 | 9.057.402 | 3.429.484 | 490.393 | 4.302 / 0 | 258 | Robinson | fijo-4 |
-| `svg.landLayer` | 44 | 4.119.810 | 1.302.252 | 292.541 | 6.829 / 0 | — | Robinson | mínimo-hasta-2 |
-| `svg.coastLayer` | 44 | 3.854.209 | 1.219.756 | 274.724 | 0 / 4.148 | — | Robinson | mínimo-hasta-2 |
-| `svg.riverLayer` | 44 | 2.269.593 | 765.096 | 158.451 | 0 / 2.269 | — | Robinson | mínimo-hasta-2 |
-| `js.embeddedDepartments` | 90 | 1.652.410 | 489.831 | 91.779 | 59 / 0 | 33 | WGS 84 (grados) | mínimo-hasta-4 |
-| `svg.lakeLayer` | 44 | 1.273.852 | 397.070 | 89.764 | 1.592 / 0 | — | Robinson | mínimo-hasta-2 |
-| `js.COLOMBIA_CONTEXT_PATH` | 189 | 806.746 | 330.143 | 40.520 | 258 / 0 | — | EPSG:9377 | fijo-5 |
-| `svg.borderLayer` | 44 | 723.930 | 232.437 | 50.126 | 0 / 7.934 | — | Robinson | mínimo-hasta-2 |
-| `js.localContext` | 111 | 687.958 | 279.950 | 34.350 | 295 / 616 | 5 capas | EPSG:9377 | fijo-5 |
-| `js.embeddedNational` | 91 | 348.152 | 101.598 | 19.204 | 28 / 0 | — | WGS 84 (grados) | mixto (≤ 4) |
-| `js.bogotaGeometry` | 117 | 125.610 | 38.518 | 5.767 | 0 / 4 | — | WGS 84 (grados) | mínimo-hasta-6 |
-| `js.riverLines` | 121 | 98.745 | 36.806 | 4.083 | 0 / 15 | 9 | WGS 84 (grados) | mínimo-hasta-7 |
-| `js.projTable` | 64 | 49.625 | 21.660 | — | — | 1.801 filas | Robinson | tabla |
-| `js.labels` | 46 | 9.351 | 4.247 | — | — | 258 rótulos | Robinson | mixto |
-| `js.islandCards` | 239 | 3.831 | 1.512 | 156 | 3 / 0 | 2 | EPSG:9377 | fijo-6 |
-| `js.SAN_ANDRES_PATH` | 190 | 3.123 | 1.085 | 156 | 3 / 0 | — | EPSG:9377 | fijo-5 |
+| `js.countries` | 87 | 9.057.402 | 3.429.484 | 490.393 | 4.302 / 0 | 258 | Robinson | fijo-4 |
+| `svg.landLayer` | 57 | 4.119.810 | 1.302.252 | 292.541 | 6.829 / 0 | — | Robinson | mínimo-hasta-2 |
+| `svg.coastLayer` | 57 | 3.854.209 | 1.219.756 | 274.724 | 0 / 4.148 | — | Robinson | mínimo-hasta-2 |
+| `svg.riverLayer` | 57 | 2.269.593 | 765.096 | 158.451 | 0 / 2.269 | — | Robinson | mínimo-hasta-2 |
+| `js.embeddedDepartments` | 113 | 1.652.410 | 489.831 | 91.779 | 59 / 0 | 33 | WGS 84 (grados) | mínimo-hasta-4 |
+| `svg.lakeLayer` | 57 | 1.273.852 | 397.070 | 89.764 | 1.592 / 0 | — | Robinson | mínimo-hasta-2 |
+| `js.COLOMBIA_CONTEXT_PATH` | 335 | 806.746 | 330.143 | 40.520 | 258 / 0 | — | EPSG:9377 | fijo-5 |
+| `svg.borderLayer` | 57 | 723.930 | 232.437 | 50.126 | 0 / 7.934 | — | Robinson | mínimo-hasta-2 |
+| `js.localContext` | 134 | 687.958 | 279.950 | 34.350 | 295 / 616 | 5 capas | EPSG:9377 | fijo-5 |
+| `js.embeddedNational` | 114 | 348.152 | 101.598 | 19.204 | 28 / 0 | — | WGS 84 (grados) | mixto (≤ 4) |
+| `js.bogotaGeometry` | 140 | 125.610 | 38.518 | 5.767 | 0 / 4 | — | WGS 84 (grados) | mínimo-hasta-6 |
+| `js.riverLines` | 144 | 98.745 | 36.806 | 4.083 | 0 / 15 | 9 | WGS 84 (grados) | mínimo-hasta-7 |
+| `js.projTable` | 87 | 49.625 | 21.660 | — | — | 1.801 filas | Robinson | tabla |
+| `js.labels` | 59 | 9.351 | 4.247 | — | — | 258 rótulos | Robinson | mixto |
+| `js.islandCards` | 385 | 3.831 | 1.512 | 156 | 3 / 0 | 2 | EPSG:9377 | fijo-6 |
+| `js.SAN_ANDRES_PATH` | 336 | 3.123 | 1.085 | 156 | 3 / 0 | — | EPSG:9377 | fijo-5 |
 | **Datos (16 bloques)** | | **25.084.347** | | | | | | |
-| **Resto (HTML, CSS, JS)** | | **126.942** | **39.642** | | | | | |
-| **`index.html`** | | **25.211.289** | **8.703.754** | | | | | |
+| **Resto (HTML, CSS, JS)** | | **137.070** | **42.666** | | | | | |
+| **`index.html`** | | **25.221.417** | **8.706.628** | | | | | |
 
 **Formatos** **[C]:**
 - Los cinco `svg.*` son el atributo `d` de un único `<path>` dentro de su `<g>`, en la línea 44.
