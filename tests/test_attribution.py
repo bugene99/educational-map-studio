@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 import pytest
 
 from support import download, select_region, tab, upload, view_box
-from test_exports import SVG, native_pdf_words, paper_options
+from test_exports import SVG, PaperLayout, assert_pdf, export_map_frame, native_pdf_words, paper_options, validate_png
 from test_imports import departments
 
 DANE = "DANE"
@@ -70,12 +70,12 @@ def test_svg_credit_follows_the_data_that_is_drawn(page, workdir, name, scope, l
     assert root.attrib["width"] == f"{layout.map_width}cm".replace(".0cm", "cm") or root.attrib["width"].endswith("cm")
 
 
-def test_svg_credit_is_at_least_five_points_tall(page, workdir):
+def test_svg_credit_uses_approved_physical_font_size(page, workdir):
     layout = prepare(page, "colombia")
     root, node, _, _ = credit_text(download(page, "svg", workdir / "size.svg"))
     _, _, w, _ = map(float, root.attrib["viewBox"].split())
     points = float(node.attrib["font-size"]) * layout.map_width / w * 72 / 2.54
-    assert 5.0 <= points <= 6.0, points
+    assert points == pytest.approx(5.5)
 
 
 def test_svg_without_credits_keeps_the_cartographic_serialization(page):
@@ -117,14 +117,12 @@ def test_png_credit_is_rasterized_and_has_metadata(page, workdir):
 
 @pytest.mark.parametrize("scope", ["world", "colombia"])
 def test_credit_only_changes_the_credit_strip(page, workdir, scope):
-    # El crédito se superpone al borde inferior del marco con halo blanco, sin cambiar el viewBox ni las medidas.
-    # Fuera de su franja, el raster con crédito es idéntico al raster sin crédito, y la franja es pequeña.
+    # Quitar solo el texto deja intacto el mapa y hace transparente la franja.
     prepare(page, scope)
     svg = download(page, "svg", workdir / f"{scope}.svg")
     root, _, lines, _ = credit_text(svg)
     x, y, w, h = map(float, root.attrib["viewBox"].split())
-    font = float(root.find(f".//{SVG}text[@id='mapCredits']").attrib["font-size"])
-    top = min(ly for _, ly, _ in lines) - font
+    top = float(export_map_frame(root).attrib["height"])
     result = page.evaluate(
         """async ([svgText, top, y, w, h]) => {
             const render = async remove => {
@@ -133,7 +131,7 @@ def test_credit_only_changes_the_credit_strip(page, workdir, scope):
                 const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], {type: 'image/svg+xml'}));
                 const img = new Image(); img.src = url; await img.decode();
                 const c = document.createElement('canvas'); c.width = 1600; c.height = Math.round(1600 * h / w);
-                const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+                const ctx = c.getContext('2d');
                 ctx.drawImage(img, 0, 0, c.width, c.height);
                 return ctx.getImageData(0, 0, c.width, c.height);
             };
@@ -142,9 +140,12 @@ def test_credit_only_changes_the_credit_strip(page, workdir, scope):
             let changedAbove = 0, changedBelow = 0, inkBelow = 0;
             for (let row = 0; row < withText.height; row++) for (let col = 0; col < withText.width; col++) {
                 const i = (row * withText.width + col) * 4;
-                const same = withText.data[i] === plain.data[i] && withText.data[i + 1] === plain.data[i + 1] && withText.data[i + 2] === plain.data[i + 2];
+                const same = [0, 1, 2, 3].every(channel => withText.data[i + channel] === plain.data[i + channel]);
                 if (row < from && !same) changedAbove++;
-                if (row >= from) { if (!same) changedBelow++; if (plain.data[i] < 235) inkBelow++; }
+                if (row >= from) {
+                    if (!same) changedBelow++;
+                    if (row > Math.ceil((top - y) * k) && plain.data[i + 3] !== 0) inkBelow++;
+                }
             }
             return {changedAbove, changedBelow, inkBelow, stripShare: (withText.height - from) / withText.height};
         }""",
@@ -152,8 +153,114 @@ def test_credit_only_changes_the_credit_strip(page, workdir, scope):
     )
     assert result["changedAbove"] == 0, result
     assert result["changedBelow"] > 0, "El crédito no se dibuja"
-    assert result["stripShare"] < 0.06, result
+    assert result["inkBelow"] == 0, result
+    assert result["stripShare"] < 0.08, result
     print(f"[crédito {scope}] franja={result['stripShare']:.3%} píxeles con tinta de mapa bajo ella={result['inkBelow']}")
+
+
+@pytest.mark.parametrize(("scope", "width", "ratio"), [
+    ("world", 25, 2),
+    ("colombia", 15, 1),
+    ("colombia", 5, 1),
+])
+def test_credit_strip_measured_text_bounds_and_scale(page, workdir, scope, width, ratio):
+    prepare(page, scope, river="Río Bogotá" if scope == "colombia" else None)
+    page.evaluate("""width => {
+        document.querySelector('#sizeMode').value = 'exact';
+        document.querySelector('#widthCm').value = width;
+        for (const id of ['showMapTitle', 'showMapScale', 'showNumericScale', 'showCompass']) {
+            document.getElementById(id).checked = true;
+        }
+        update();
+    }""", width)
+    editor = page.locator("#mapDecorations [aria-label^='Escala gráfica'] text").last.text_content()
+    root, credit, _, text = credit_text(download(page, "svg", workdir / "composed.svg"))
+    assert ("OpenStreetMap" in text) == (scope == "colombia")
+    frame = export_map_frame(root)
+    map_width = float(frame.attrib["width"])
+    map_height = float(frame.attrib["height"])
+    assert map_width >= width / 2
+    assert map_width / map_height == pytest.approx(ratio)
+    assert float(frame.attrib["x"]) == pytest.approx((width - map_width) / 2)
+
+    adornments = frame.find(f"{SVG}g[@id='mapDecorations']")
+    scale = adornments.find(f"{SVG}g[@aria-label='Escala gráfica aproximada al centro del mapa']")
+    denominator = lambda value: int(re.sub(r"\D", "", value.split(":")[1]))
+    assert denominator(scale.findall(f"{SVG}text")[-1].text) == pytest.approx(
+        denominator(editor) * width / map_width, abs=2
+    )
+    # Montar solo el crédito en un SVG aislado para medir toda la caja de cada tspan.
+    boxes = page.evaluate(
+        """([markup, viewBox]) => {
+            const ns = 'http://www.w3.org/2000/svg';
+            const host = document.createElement('div');
+            const shadow = host.attachShadow({mode:'open'});
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', viewBox);
+            svg.innerHTML = markup;
+            shadow.append(svg);
+            document.body.append(host);
+            try {
+                return Array.from(svg.querySelectorAll('tspan'), line => {
+                    const b = line.getBBox();
+                    return [b.x, b.y, b.x + b.width, b.y + b.height];
+                });
+            } finally {
+                host.remove();
+            }
+        }""",
+        [ET.tostring(credit, encoding="unicode", default_namespace=None).replace("ns0:", "").replace(
+            "xmlns:ns0", "xmlns"
+        ), root.attrib["viewBox"]],
+    )
+    assert boxes
+    for left, top, right, bottom in boxes:
+        assert 0 <= left < right <= width
+        assert map_height <= top < bottom <= width / ratio
+    assert all(first[3] <= second[1] + 1e-6 for first, second in zip(boxes, boxes[1:]))
+
+
+def test_credit_minimum_shared_by_digital_outputs(page, workdir):
+    prepare(page, "colombia", river="Río Bogotá")
+    page.locator("#sizeMode").select_option("exact")
+    field = page.locator("#widthCm")
+    field.fill("2")
+    status = page.locator("#status")
+    for control in ("svg", "png", "quickPNG", "print", "quickPreview", "pdfDirect"):
+        page.locator(f"#{control}").click()
+        expect(status).to_contain_text("necesitan un ancho mínimo")
+        expect(page.locator("#printDialog")).to_be_hidden()
+        expect(field).to_have_value("2")
+    matches = re.search(r"mínimo de ([\d,]+) cm", status.text_content())
+    minimum = float(matches[1].replace(",", "."))
+    assert 2 < minimum < 5
+    field.fill(f"{minimum - .01:.2f}")
+    page.locator("#quickPreview").click()
+    expect(status).to_contain_text("necesitan un ancho mínimo")
+    expect(page.locator("#printDialog")).to_be_hidden()
+    field.fill(f"{minimum:.2f}")
+    root = ET.parse(download(page, "svg", workdir / "minimum.svg")).getroot()
+    assert float(export_map_frame(root).attrib["width"]) >= minimum / 2 - 1e-9
+    field.fill(f"{minimum + .01:.2f}")
+    page.locator("#quickPreview").click()
+    expect(page.locator("#printDialog")).to_be_visible()
+    print(f"Ancho mínimo comunicado para Colombia con Bogotá: {minimum:.2f} cm")
+
+
+@pytest.mark.parametrize(("control", "dpi"), [("png", 300), ("quickPNG", 600)])
+def test_small_credit_raster_outputs_keep_size_and_margins(page, workdir, control, dpi):
+    prepare(page, "colombia", river="Río Bogotá")
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("5")
+    page.locator("#marginCm").fill("2")
+    page.locator("#dpi").select_option(str(dpi))
+    layout = PaperLayout(29.7, 21, 5, 5, dpi)
+    svg = download(page, "svg", workdir / "small.svg")
+    png = download(page, control, workdir / "small.png")
+    validate_png(png, layout)
+    gray, _ = png_credit_region(png, svg)
+    assert dark_pixels(gray) > 400
+    assert_pdf(download(page, "pdfDirect", workdir / "small.pdf"), layout)
 
 
 def test_pdf_credit_is_rasterized_and_has_metadata(page, workdir):

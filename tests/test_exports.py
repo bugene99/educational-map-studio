@@ -67,6 +67,12 @@ def svg_root(file, layout):
     return root
 
 
+def export_map_frame(svg):
+    frame = svg.find(f"{SVG}svg[@id='exportMapFrame']")
+    assert frame is not None
+    return frame
+
+
 def validate_png(file, layout):
     with Image.open(file) as png:
         assert png.format == "PNG"
@@ -105,7 +111,10 @@ def test_export_matrix(page, workdir, paper, orientation, dpi):
     layout = paper_options(page, paper, orientation, dpi, ratio=2)
     frame = view_box(page)
     svg = svg_root(download(page, "svg", workdir / "map.svg"), layout)
-    assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(frame)
+    assert tuple(map(float, svg.attrib["viewBox"].split())) == pytest.approx(
+        (0, 0, layout.map_width, layout.map_height)
+    )
+    assert tuple(map(float, export_map_frame(svg).attrib["viewBox"].split())) == pytest.approx(frame)
     validate_png(download(page, "png", workdir / "map.png"), layout)
     assert_pdf(download(page, "pdfDirect", workdir / "map.pdf"), layout)
     assert view_box(page) == pytest.approx(frame)
@@ -149,10 +158,10 @@ def test_auto_and_manual_svg_after_zoom(page, workdir):
     zoomed = view_box(page)
     assert zoomed != initial
     automatic = svg_root(download(page, "svg", workdir / "auto.svg"), layout)
-    assert tuple(map(float, automatic.attrib["viewBox"].split())) == pytest.approx(initial)
+    assert tuple(map(float, export_map_frame(automatic).attrib["viewBox"].split())) == pytest.approx(initial)
     page.locator("#exportFrame").select_option("manual")
     manual = svg_root(download(page, "svg", workdir / "manual.svg"), layout)
-    assert tuple(map(float, manual.attrib["viewBox"].split())) == pytest.approx(zoomed)
+    assert tuple(map(float, export_map_frame(manual).attrib["viewBox"].split())) == pytest.approx(zoomed)
     assert view_box(page) == pytest.approx(zoomed)
 
 
