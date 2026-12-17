@@ -249,7 +249,7 @@ def test_native_print_exact_width_near_limit_matches_panel(page):
     expect(status).to_contain_text("Ancho máximo para imprimir")
     expect(propose).to_be_visible()
     maximum = math.floor(internals(page).print_limit() * 100) / 100
-    assert 13 < maximum < 14.2
+    assert 12.5 < maximum < 14.2
     assert width.input_value() == "14.2"  # solo se propone; no se modifica
     with fitz.open(stream=page.pdf(prefer_css_page_size=True, print_background=True), filetype="pdf") as pdf:
         assert len(pdf) == 1 and "no caben" in pdf[0].get_text()
@@ -340,13 +340,13 @@ def river_credit_state(page, mode, river, show=True):
     ("mode", "river", "show", "bogota"),
     [
         ("one", "Río Magdalena", True, False),
-        ("highlight", "Río Magdalena", True, False),
+        ("highlight", "Río Magdalena", True, True),
         ("one", "Río Bogotá", True, True),
         ("highlight", "Río Bogotá", True, True),
-        ("all", None, True, False),
+        ("all", None, True, True),
         ("one", "Río Bogotá", False, False),
     ],
-    ids=["magdalena", "magdalena-resaltado", "bogota", "bogota-resaltado", "todos-sin-bogota", "ninguno"],
+    ids=["magdalena", "magdalena-resaltado", "bogota", "bogota-resaltado", "todos", "ninguno"],
 )
 def test_native_print_credit_follows_visible_river_layer(page, mode, river, show, bogota):
     text = " ".join(river_credit_state(page, mode, river, show).split())

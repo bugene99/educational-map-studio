@@ -8,8 +8,9 @@ from PIL import Image
 from playwright.sync_api import expect
 import pytest
 
-from support import download, select_region, tab, view_box
+from support import download, select_region, tab, upload, view_box
 from test_exports import SVG, native_pdf_words, paper_options
+from test_imports import departments
 
 DANE = "DANE"
 YTOLOSA = "ytolosa/mapas-colombia"
@@ -43,8 +44,9 @@ SCENARIOS = [
     ("mundo", "world", None, None, False, False),
     ("europa", "continent", "Europa", None, False, False),
     ("francia", "country", "Francia", None, False, False),
-    ("colombia", "colombia", None, None, True, False),
+    ("colombia", "colombia", None, None, True, True),
     ("antioquia", "department", "Antioquia", None, True, False),
+    ("cundinamarca", "department", "Cundinamarca", None, True, True),
     ("san-andres", "department", "Archipiélago de San Andrés, Providencia y Santa Catalina", None, True, False),
     ("colombia-magdalena", "colombia", None, "Río Magdalena", True, False),
     ("colombia-bogota", "colombia", None, "Río Bogotá", True, True),
@@ -209,3 +211,92 @@ def test_credits_in_a_mobile_viewport(visit, workdir):
     assert "Natural Earth" in text and DANE in text and CC_BY in text
     assert page.locator("#mapCreditsInfo").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+
+
+def bogota_outputs(page, workdir, name):
+    """Texto visible, <desc>, trazos incluidos y metadatos PNG/PDF de la misma vista."""
+    tab(page, "export-section")
+    svg = download(page, "svg", workdir / f"{name}.svg")
+    root, _, _, text = credit_text(svg)
+    # Trazos del Bogotá incluidos en el archivo: capa base y, si es el río elegido, la capa resaltada.
+    paths = [p for p in root.iter(f"{SVG}path") if p.get("data-river") == "RÍO BOGOTÁ"]
+    if page.locator("#riverCatalog").evaluate("e => e.selectedOptions[0].text") == "Río Bogotá":
+        paths += root.findall(f".//{SVG}g[@id='catalogHighlight']/{SVG}path")
+    with Image.open(download(page, "png", workdir / f"{name}.png")) as png:
+        png_meta = png.text["Copyright"]
+    with fitz.open(download(page, "pdfDirect", workdir / f"{name}.pdf")) as pdf:
+        pdf_meta = pdf.metadata["subject"]
+    return {"texto": text, "desc": root.find(f"{SVG}desc").text, "png": png_meta, "pdf": pdf_meta}, paths
+
+
+def assert_osm(outputs, expected):
+    assert {key: OSM in value for key, value in outputs.items()} == dict.fromkeys(outputs, expected), outputs
+
+
+def river_state(page, mode, river=None, show=True):
+    tab(page, "water-section")
+    page.locator("#riverMode").select_option(mode)
+    if river:
+        page.locator("#riverCatalog").select_option(label=river)
+    page.locator("#showRivers").set_checked(show)
+
+
+@pytest.mark.parametrize(("mode", "river", "show", "osm"), [
+    ("all", None, True, True),
+    ("highlight", "Río Magdalena", True, True),
+    ("one", "Río Magdalena", True, False),
+    ("one", "Río Bogotá", True, True),
+    ("all", None, False, False),
+], ids=["todos", "resaltar-otro", "uno-otro", "uno-bogota", "rios-ocultos"])
+def test_bogota_credit_follows_every_river_mode(page, workdir, mode, river, show, osm):
+    select_region(page, "colombia")
+    river_state(page, mode, river, show)
+    outputs, paths = bogota_outputs(page, workdir, "mode")
+    assert_osm(outputs, osm)
+    assert bool(paths) == osm
+
+
+@pytest.mark.parametrize(("mode", "river"), [("one", "Río Bogotá"), ("all", None)], ids=["uno", "todos"])
+def test_bogota_clipped_out_by_isolation_is_neither_credited_nor_included(page, workdir, mode, river):
+    select_region(page, "department", "Antioquia")
+    river_state(page, mode, river)
+    outputs, paths = bogota_outputs(page, workdir, "clipped")
+    assert_osm(outputs, False)
+    assert paths == [] and "río Bogotá" not in outputs["desc"]
+
+
+def test_bogota_credit_follows_the_exported_frame_not_the_editor_view(page, workdir):
+    select_region(page, "colombia")
+    box = page.locator("#map").bounding_box()
+    page.locator("#lockMap").click()
+    for _ in range(8):
+        page.locator("#plus").click()
+    # Se arrastra la vista hasta una esquina sin el río.
+    for _ in range(4):
+        page.mouse.move(box["x"] + 20, box["y"] + 20)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"] - 20, box["y"] + box["height"] - 20)
+        page.mouse.up()
+    tab(page, "export-section")
+    # Encuadre automático: se exporta el territorio completo, que sí contiene el río.
+    assert_osm(bogota_outputs(page, workdir, "auto")[0], True)
+    # Vista personalizada: solo lo que se ve.
+    page.locator("#exportFrame").select_option("manual")
+    assert_osm(bogota_outputs(page, workdir, "manual")[0], False)
+
+
+def test_island_insets_keep_dane_credit_with_imported_departments(page, workdir):
+    select_region(page, "colombia")
+    upload(page, "deptFile", departments())
+    expect(page.locator("#deptStatus")).to_contain_text("33 unidades cargadas")
+    tab(page, "export-section")
+    expect(page.locator("#sanAndresInsetLayer > g")).to_have_count(2)
+    root, _, _, text = credit_text(download(page, "svg", workdir / "imported.svg"))
+    assert DANE in text and CC_BY in text
+    assert DANE in root.find(f"{SVG}desc").text
+    assert DANE in " ".join(native_pdf_words(page)[2].split())
+    tab(page, "area")
+    page.locator("#showIslandInsets").uncheck()
+    tab(page, "export-section")
+    root, _, _, text = credit_text(download(page, "svg", workdir / "no-insets.svg"))
+    assert DANE not in text and DANE not in root.find(f"{SVG}desc").text
