@@ -247,6 +247,25 @@ def test_credit_minimum_shared_by_digital_outputs(page, workdir):
     print(f"Ancho mínimo comunicado para Colombia con Bogotá: {minimum:.2f} cm")
 
 
+@pytest.mark.parametrize("control", ["quickPreview", "pdfDirect"])
+def test_minimum_credit_warning_is_visible_outside_export_tab(page, control):
+    prepare(page, "colombia", river="Río Bogotá")
+    page.locator("#sizeMode").select_option("exact")
+    page.locator("#widthCm").fill("2")
+    if control == "quickPreview":
+        tab(page, "area")
+    page.locator(f"#{control}").click()
+    if control == "pdfDirect":
+        tab(page, "area")
+
+    expect(page.locator("#tab-area")).to_have_attribute("aria-selected", "true")
+    expect(page.locator("#status")).to_be_hidden()
+    warning = page.locator("#quickStatus")
+    expect(warning).to_be_visible()
+    expect(warning).to_contain_text("necesitan un ancho mínimo")
+    expect(page.locator("#printDialog")).to_be_hidden()
+
+
 @pytest.mark.parametrize(("control", "dpi"), [("png", 300), ("quickPNG", 600)])
 def test_small_credit_raster_outputs_keep_size_and_margins(page, workdir, control, dpi):
     prepare(page, "colombia", river="Río Bogotá")
