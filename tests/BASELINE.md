@@ -194,3 +194,7 @@ Rama `fix/cartographic-attribution` sobre `main` `2a322af`; `index.html` SHA-256
 - 62 pruebas dirigidas aprobadas, 63 deseleccionadas, incluidas las 20 huellas SVG sin créditos. Se verificaron el mapamundi de 25 cm con ambas escalas, Colombia de 15 y 5 cm con Bogotá, los recuadros insulares con departamentos importados, la transparencia de la franja SVG, PNG rápido y del panel a 300/600 DPI, vista previa, PDF con márgenes y dos pruebas de impresión nativa de una página.
 - Para Colombia cuadrada con Bogotá, los seis controles informaron el mínimo a 2 cm. La vista previa rechazó 4,19 cm, SVG permitió 4,20 cm y la vista previa abrió a 4,21 cm. Los créditos conservaron 5,5 pt y las cajas de texto quedaron dentro de la franja.
 - No se probaron Firefox, WebKit, dispositivos reales ni impresoras físicas.
+
+### Aviso de ancho mínimo fuera de Guardar (#35)
+
+`index.html` SHA-256 `214d64c6…b0b50c` (LF, 25.221.417 B). Chromium 151.0.7922.34, Windows 11. Las dos variantes de la prueba de visibilidad reprodujeron el aviso oculto en `b84a642`. Con la corrección pasaron las dos variantes, la validación compartida del mínimo y la prueba de vista previa/PDF con ajuste de hoja (4 aprobadas, 91 deseleccionadas).

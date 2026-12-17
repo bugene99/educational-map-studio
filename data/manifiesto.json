@@ -15,13 +15,13 @@
     "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
     "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
     "medidas": {
-      "sha256": "c5eebf8aaccaa6d30659544ffbc1b705052fc40838c52a61c4fec01262f96bc3",
-      "bytes": 25221397,
-      "gzip6": 8706630,
+      "sha256": "214d64c694467471c7330825193a30ddc7325772fcdd8cf8177db2d914b0b50c",
+      "bytes": 25221417,
+      "gzip6": 8706628,
       "lineas": 685,
       "datos_bytes": 25084347,
-      "resto_bytes": 137050,
-      "resto_gzip6": 42667
+      "resto_bytes": 137070,
+      "resto_gzip6": 42666
     }
   },
   "sistemas_de_referencia": [

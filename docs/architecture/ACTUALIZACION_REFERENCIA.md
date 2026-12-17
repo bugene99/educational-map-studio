@@ -53,13 +53,22 @@ El cambio es solo de código (criterio de atribución). Los 16 literales son id�
 
 #### Franja de créditos dentro del tamaño de exportación (#35)
 
-| Dato | Anterior (`9c7c3b9`) | Vigente (rama `fix/cartographic-attribution`) |
+| Dato | Anterior (`9c7c3b9`) | Posterior (`b84a642`) |
 | --- | --- | --- |
 | SHA-256 | `c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f` | `c5eebf8aaccaa6d30659544ffbc1b705052fc40838c52a61c4fec01262f96bc3` |
 | Bytes | 25.218.896 | 25.221.397 |
 | Datos (16 bloques) | 25.084.347 B | 25.084.347 B |
 
 Los literales son idénticos byte a byte. Se midieron el HTML y el código sin datos y se trasladó la diferencia a los escenarios de compresión, que conservan los paquetes medidos [en la revisión anterior](https://github.com/bugene99/educational-map-studio/pull/35#issuecomment-7791771465).
+
+#### Aviso de ancho mínimo visible fuera de Guardar (#35)
+
+| Dato | Anterior (`b84a642`) | Vigente (rama `fix/cartographic-attribution`) |
+| --- | --- | --- |
+| SHA-256 | `c5eebf8aaccaa6d30659544ffbc1b705052fc40838c52a61c4fec01262f96bc3` | `214d64c694467471c7330825193a30ddc7325772fcdd8cf8177db2d914b0b50c` |
+| Bytes | 25.221.397 | 25.221.417 |
+
+El cambio añade el prefijo de error a dos avisos. Los 16 literales, sus posiciones de línea y sus huellas coinciden. Se midieron de nuevo el HTML y el código sin datos y se conservaron las mediciones por bloque.
 
 ### Finales de línea (CRLF) en Windows
 
