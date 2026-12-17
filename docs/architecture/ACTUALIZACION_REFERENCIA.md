@@ -31,7 +31,7 @@ La columna «Anterior» es un **registro histórico** de la referencia previa ap
 
 ### Transición de #34 (atribuciones cartográficas), sobre `main` `2a322af`
 
-| Dato | Anterior (`2a322af`) | Vigente (rama `fix/cartographic-attribution`) |
+| Dato | Anterior (`2a322af`) | Siguiente (`9c7c3b9`) |
 | --- | --- | --- |
 | SHA-256 | `c393f09ef6cfc460bb1c920a43a2613ed09468956b0e047adaa4fb9339113835` | `c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a` |
 | Bytes | 25.211.289 | 25.216.992 |
@@ -43,13 +43,23 @@ El diff de `index.html` entre ambas referencias es de +94/−12 líneas, sin lí
 
 #### Correcciones tras la revisión de Codex (#34)
 
-| Dato | Anterior (`f6100a0`) | Vigente (rama `fix/cartographic-attribution`) |
+| Dato | Anterior (`f6100a0`) | Siguiente (`9c7c3b9`) |
 | --- | --- | --- |
 | SHA-256 | `c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a` | `c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f` |
 | Bytes | 25.216.992 | 25.218.896 |
 | Datos (16 bloques) | 25.084.347 B | 25.084.347 B, sin cambios |
 
 El cambio es solo de código (criterio de atribución). Los 16 literales son idénticos a los de `2a322af`.
+
+#### Franja de créditos dentro del tamaño de exportación (#35)
+
+| Dato | Anterior (`9c7c3b9`) | Vigente (rama `fix/cartographic-attribution`) |
+| --- | --- | --- |
+| SHA-256 | `c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f` | `c5eebf8aaccaa6d30659544ffbc1b705052fc40838c52a61c4fec01262f96bc3` |
+| Bytes | 25.218.896 | 25.221.397 |
+| Datos (16 bloques) | 25.084.347 B | 25.084.347 B |
+
+Los literales son idénticos byte a byte. Se midieron el HTML y el código sin datos y se trasladó la diferencia a los escenarios de compresión, que conservan los paquetes medidos [en la revisión anterior](https://github.com/bugene99/educational-map-studio/pull/35#issuecomment-7791771465).
 
 ### Finales de línea (CRLF) en Windows
 

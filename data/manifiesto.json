@@ -15,13 +15,13 @@
     "version": "main tras el PR #22 (retirada de los datos del CNMH y de la opción Detallada)",
     "referencia_pruebas": "tests/BASELINE.md (histórico) y tests/svg-after-cnmh.json",
     "medidas": {
-      "sha256": "c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f",
-      "bytes": 25218896,
-      "gzip6": 8705763,
-      "lineas": 594,
+      "sha256": "c5eebf8aaccaa6d30659544ffbc1b705052fc40838c52a61c4fec01262f96bc3",
+      "bytes": 25221397,
+      "gzip6": 8706630,
+      "lineas": 685,
       "datos_bytes": 25084347,
-      "resto_bytes": 134549,
-      "resto_gzip6": 41906
+      "resto_bytes": 137050,
+      "resto_gzip6": 42667
     }
   },
   "sistemas_de_referencia": [
@@ -492,7 +492,7 @@
       ],
       "redistribucion": "dominio público; criterio territorial pendiente (H-01)",
       "ubicacion": {
-        "linea": 78,
+        "linea": 87,
         "ancla": "const countries=",
         "tipo_literal": "json"
       },
@@ -541,7 +541,7 @@
       "duplicados": [],
       "redistribucion": "método de cálculo pendiente",
       "ubicacion": {
-        "linea": 78,
+        "linea": 87,
         "ancla": ",projTable=",
         "tipo_literal": "json"
       },
@@ -593,7 +593,7 @@
       ],
       "redistribucion": "condicionada (CC BY 4.0 por confirmar)",
       "ubicacion": {
-        "linea": 104,
+        "linea": 113,
         "ancla": "const embeddedDepartments=",
         "tipo_literal": "json"
       },
@@ -653,7 +653,7 @@
       ],
       "redistribucion": "condicionada (CC BY 4.0 por confirmar); derivado de los vértices de los departamentos (#33)",
       "ubicacion": {
-        "linea": 105,
+        "linea": 114,
         "ancla": "const embeddedNational=",
         "tipo_literal": "json"
       },
@@ -702,7 +702,7 @@
       ],
       "redistribucion": "dominio público; procedimiento de reproyección pendiente",
       "ubicacion": {
-        "linea": 125,
+        "linea": 134,
         "ancla": "const localContext=",
         "tipo_literal": "json"
       },
@@ -746,7 +746,7 @@
       "duplicados": [],
       "redistribucion": "condicionada (ODbL)",
       "ubicacion": {
-        "linea": 131,
+        "linea": 140,
         "ancla": "const bogotaGeometry=",
         "tipo_literal": "json"
       },
@@ -797,7 +797,7 @@
       ],
       "redistribucion": "dominio público; procedimiento pendiente",
       "ubicacion": {
-        "linea": 245,
+        "linea": 335,
         "ancla": "const COLOMBIA_CONTEXT_PATH=`",
         "tipo_literal": "template"
       },
@@ -840,7 +840,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 246,
+        "linea": 336,
         "ancla": "const SAN_ANDRES_PATH=`",
         "tipo_literal": "template"
       },
@@ -886,7 +886,7 @@
       ],
       "redistribucion": "condicionada",
       "ubicacion": {
-        "linea": 295,
+        "linea": 385,
         "ancla": "const islandCards=",
         "tipo_literal": "json"
       },
@@ -935,7 +935,7 @@
       ],
       "redistribucion": "dominio público; capa y edición pendientes",
       "ubicacion": {
-        "linea": 135,
+        "linea": 144,
         "ancla": "const riverLines=",
         "tipo_literal": "json"
       },
