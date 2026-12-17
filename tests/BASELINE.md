@@ -177,3 +177,13 @@ Rama `fix/cartographic-attribution` sobre `main` `2a322af`; `index.html` SHA-256
 - `tools/tests`: 27 passed. `inventario_datos.py --comprobar`, reconstrucción byte a byte y equivalencia exacta/tolerancia: correctas. Los 16 literales de datos son idénticos antes y después.
 - Limitación: el crédito se superpone con halo blanco en el borde inferior del marco; en el mapamundi puede tocar el océano o la Antártida.
 
+### Correcciones tras la revisión de Codex (`f6100a0`)
+
+`index.html` SHA-256 `c1ef52ae…aafa6f` (LF, 25.218.896 B). Chromium 151, Windows 11; Firefox, WebKit y dispositivos reales no probados.
+
+- Bogotá: se acredita según su visibilidad efectiva (capa base y resaltada, modos, aislamiento y encuadre). Si no es visible, sus trazos tampoco se incluyen en la copia exportada. Texto visible, `<desc>`, PNG y PDF usan el mismo criterio.
+- DANE: las ampliaciones insulares mantienen el crédito con una capa departamental importada.
+- Con Colombia por defecto el crédito ahora incluye OSM; el ancho máximo de impresión nativa en A4 horizontal 3:4 pasa de más de 13 cm a 12,99 cm (mismo cálculo).
+- Pruebas dirigidas: `test_attribution.py` 28 passed. Junto con `test_exports.py`, `test_guards.py`, `test_cartography.py` y `test_imports.py`, sus fallos de la primera pasada se corrigieron y se repitieron los casos afectados; la regresión completa la ejecuta la CI. `tools/tests` y las comprobaciones T2: ver el PR.
+- Pendiente de decisión (hallazgo 3): recorte y superposición del crédito. Sin cambios.
+

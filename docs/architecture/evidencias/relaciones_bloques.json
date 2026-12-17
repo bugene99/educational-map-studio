@@ -1,5 +1,5 @@
 {
- "origen_sha256": "c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a",
+ "origen_sha256": "c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f",
  "riverLines_frente_a_riverLayer_unidades": {
   "RÍO MAGDALENA": {
    "n": 528,
@@ -92,8 +92,8 @@
   "divipola_dep_n": 0,
   "continent": 1,
   "count": 0,
-  "anchor": 1,
-  "box": 1
+  "anchor": 2,
+  "box": 2
  },
  "referencias_en_codigo_nota": "Número de accesos .atributo en el código. «label» cuenta los de departamentos (d.label); countries[].label no se lee. area_km2 y divipola_dep_n no tienen accesos.",
  "variables_sin_referencias": {

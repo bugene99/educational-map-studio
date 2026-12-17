@@ -1,16 +1,16 @@
 {
- "origen_sha256": "c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a",
+ "origen_sha256": "c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f",
  "monolito": {
-  "bytes": 25216992,
-  "gzip6": 8705164,
-  "gzip9": 8708779,
-  "brotli11": 5026815
+  "bytes": 25218896,
+  "gzip6": 8705763,
+  "gzip9": 8709545,
+  "brotli11": 5028772
  },
  "codigo_sin_datos": {
-  "bytes": 132645,
-  "gzip6": 41217,
-  "gzip9": 41140,
-  "brotli11": 35511
+  "bytes": 134549,
+  "gzip6": 41906,
+  "gzip9": 41824,
+  "brotli11": 36119
  },
  "bloques": {
   "svg.landLayer": {
@@ -266,37 +266,37 @@
  },
  "escenarios": {
   "gzip6": {
-   "actual_monolito": 8705164,
+   "actual_monolito": 8705763,
    "T3_separacion_sin_cambios": {
-    "inicial": 7413219,
+    "inicial": 7413908,
     "colombia_bajo_demanda": 1279443,
     "nota": "SAN_ANDRES_PATH se conserva"
    },
    "A_sin_bloques_muertos": {
-    "inicial": 7413219,
+    "inicial": 7413908,
     "colombia_bajo_demanda": 1278358,
     "nota": "Sin SAN_ANDRES_PATH"
    },
    "B_A_mas_recodificacion_sin_perdida": {
-    "inicial": 3934072,
+    "inicial": 3934761,
     "colombia_bajo_demanda": 689045,
     "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
    }
   },
   "brotli11": {
-   "actual_monolito": 5026815,
+   "actual_monolito": 5028772,
    "T3_separacion_sin_cambios": {
-    "inicial": 4416466,
+    "inicial": 4417074,
     "colombia_bajo_demanda": 700701,
     "nota": "SAN_ANDRES_PATH se conserva"
    },
    "A_sin_bloques_muertos": {
-    "inicial": 4416466,
+    "inicial": 4417074,
     "colombia_bajo_demanda": 699999,
     "nota": "Sin SAN_ANDRES_PATH"
    },
    "B_A_mas_recodificacion_sin_perdida": {
-    "inicial": 3497427,
+    "inicial": 3498035,
     "colombia_bajo_demanda": 593370,
     "nota": "Enteros diferenciales a la precisión almacenada; requiere decodificador en JS (no medido)"
    }
@@ -447,8 +447,8 @@
      "js.countries/ATG: partes significativas (1, 0) → (0, 0) (islas, lagos o tramos)"
     ]
    },
-   "inicial_gzip6": 490036,
-   "inicial_brotli11": 401442
+   "inicial_gzip6": 490725,
+   "inicial_brotli11": 402050
   },
   "mundo_60cm": {
    "epsilon_unidades": 0.3333,
@@ -569,8 +569,8 @@
      }
     }
    },
-   "inicial_gzip6": 690437,
-   "inicial_brotli11": 579691
+   "inicial_gzip6": 691126,
+   "inicial_brotli11": 580299
   },
   "continente_aprox": {
    "epsilon_unidades": 0.1,
@@ -691,8 +691,8 @@
      }
     }
    },
-   "inicial_gzip6": 1254054,
-   "inicial_brotli11": 1094875
+   "inicial_gzip6": 1254743,
+   "inicial_brotli11": 1095483
   }
  },
  "limitaciones": [

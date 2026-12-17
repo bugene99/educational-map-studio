@@ -1,6 +1,6 @@
 {
  "descripcion": "Huellas de la forma normal geométrica del index.html vigente (tools/ems_datos.py). Las de entidad son los 16 primeros caracteres hexadecimales del SHA-256. No contienen coordenadas.",
- "origen_sha256": "c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a",
+ "origen_sha256": "c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f",
  "bloques": {
   "svg.landLayer": {
    "bloque": "04807d5eef81dfac34d3634588e2d1455707ed1cbc63964e0aa7b5ea43f6e1b7"

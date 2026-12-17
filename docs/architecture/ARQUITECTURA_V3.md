@@ -26,8 +26,8 @@ Se apoya en [INVENTARIO_DATOS.md](INVENTARIO_DATOS.md), [data/manifiesto.json](.
 
 | Elemento | Bytes | gzip -6 | Brotli 11 |
 | --- | ---: | ---: | ---: |
-| `index.html` completo (rama de #34 sobre `main` `2a322af`) | 25.216.992 | 8.705.164 | 5.026.815 |
-| Código, HTML y CSS (sin los 16 bloques) | 132.645 | 41.217 | 35.511 |
+| `index.html` completo (rama de #34 sobre `main` `2a322af`) | 25.218.896 | 8.705.763 | 5.028.772 |
+| Código, HTML y CSS (sin los 16 bloques) | 134.549 | 41.906 | 36.119 |
 | Datos | 25.084.347 | — | — |
 
 - **Todo se descarga al cargar.** Cambiar a Colombia transfiere 0 B adicionales (BASELINE.md). La primera acción con red móvil simulada tarda unos 12 s, y la descarga domina.

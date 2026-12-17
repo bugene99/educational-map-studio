@@ -41,6 +41,16 @@ Antes de rotar se extrajeron los 16 bloques del HTML anterior y del nuevo con `e
 
 El diff de `index.html` entre ambas referencias es de +94/−12 líneas, sin líneas con coordenadas ni estructuras `Feature`. Los 16 bloques conservan su SHA-256 y su huella geométrica.
 
+#### Correcciones tras la revisión de Codex (#34)
+
+| Dato | Anterior (`f6100a0`) | Vigente (rama `fix/cartographic-attribution`) |
+| --- | --- | --- |
+| SHA-256 | `c0f3c15a55e98b216e9889b0abe64b7e96923b21929feea4311210ee1f65613a` | `c1ef52ae7aef1c5228620535a663a05c57ae7f057130ac753faca3a1afaafa6f` |
+| Bytes | 25.216.992 | 25.218.896 |
+| Datos (16 bloques) | 25.084.347 B | 25.084.347 B, sin cambios |
+
+El cambio es solo de código (criterio de atribución). Los 16 literales son idénticos a los de `2a322af`.
+
 ### Finales de línea (CRLF) en Windows
 
 El SHA-256 de referencia corresponde a `index.html` con finales de línea LF, tal como está en Git. Con `core.autocrlf=true` (habitual en Windows) el checkout lo convierte a CRLF (25.211.858 B) y las herramientas lo rechazan con el aviso de SHA-256, por diseño. No se relaja esa comprobación (§1), no se edita ni normaliza el `index.html` del árbol de trabajo y no se cambia la configuración global de Git.
